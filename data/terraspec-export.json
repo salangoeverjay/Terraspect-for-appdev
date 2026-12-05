@@ -1,0 +1,3347 @@
+{
+    "barangays": [
+        {
+            "id": 12,
+            "name": "A.O. Floirendo",
+            "unit_type": "Rural",
+            "area_ha": 3867,
+            "population_2020": 4165,
+            "density": 108,
+            "tier": "Minor_Growth"
+        },
+        {
+            "id": 14,
+            "name": "Buenavista",
+            "unit_type": "Rural",
+            "area_ha": 411,
+            "population_2020": 794,
+            "density": 193,
+            "tier": "Satellite"
+        },
+        {
+            "id": 15,
+            "name": "Cacao",
+            "unit_type": "Rural",
+            "area_ha": 774,
+            "population_2020": 1304,
+            "density": 168,
+            "tier": "Satellite"
+        },
+        {
+            "id": 2,
+            "name": "Cagangohan",
+            "unit_type": "Urban",
+            "area_ha": 412,
+            "population_2020": 13224,
+            "density": 3210,
+            "tier": "CBD"
+        },
+        {
+            "id": 16,
+            "name": "Consolacion",
+            "unit_type": "Rural",
+            "area_ha": 280,
+            "population_2020": 1509,
+            "density": 539,
+            "tier": "Satellite"
+        },
+        {
+            "id": 17,
+            "name": "Dapco",
+            "unit_type": "Rural",
+            "area_ha": 934,
+            "population_2020": 4199,
+            "density": 450,
+            "tier": "Satellite"
+        },
+        {
+            "id": 13,
+            "name": "Datu Abdul Dadia",
+            "unit_type": "Rural",
+            "area_ha": 875,
+            "population_2020": 7394,
+            "density": 845,
+            "tier": "Emerging"
+        },
+        {
+            "id": 3,
+            "name": "Gredu",
+            "unit_type": "Urban",
+            "area_ha": 109,
+            "population_2020": 16252,
+            "density": 14910,
+            "tier": "CBD"
+        },
+        {
+            "id": 4,
+            "name": "J.P. Laurel",
+            "unit_type": "Urban",
+            "area_ha": 609,
+            "population_2020": 9458,
+            "density": 1553,
+            "tier": "CBD"
+        },
+        {
+            "id": 18,
+            "name": "Kasilak",
+            "unit_type": "Rural",
+            "area_ha": 821,
+            "population_2020": 2730,
+            "density": 333,
+            "tier": "Satellite"
+        },
+        {
+            "id": 19,
+            "name": "Katipunan",
+            "unit_type": "Rural",
+            "area_ha": 829,
+            "population_2020": 2449,
+            "density": 295,
+            "tier": "Satellite"
+        },
+        {
+            "id": 20,
+            "name": "Katualan",
+            "unit_type": "Rural",
+            "area_ha": 658,
+            "population_2020": 606,
+            "density": 92,
+            "tier": "Satellite"
+        },
+        {
+            "id": 21,
+            "name": "Kauswagan",
+            "unit_type": "Rural",
+            "area_ha": 921,
+            "population_2020": 1799,
+            "density": 195,
+            "tier": "Emerging"
+        },
+        {
+            "id": 22,
+            "name": "Kiotoy",
+            "unit_type": "Rural",
+            "area_ha": 696,
+            "population_2020": 1503,
+            "density": 216,
+            "tier": "Satellite"
+        },
+        {
+            "id": 23,
+            "name": "Little Panay",
+            "unit_type": "Rural",
+            "area_ha": 732,
+            "population_2020": 2736,
+            "density": 374,
+            "tier": "Satellite"
+        },
+        {
+            "id": 24,
+            "name": "Lower Panaga",
+            "unit_type": "Rural",
+            "area_ha": 1249,
+            "population_2020": 1598,
+            "density": 128,
+            "tier": "Satellite"
+        },
+        {
+            "id": 25,
+            "name": "Mabunao",
+            "unit_type": "Rural",
+            "area_ha": 100,
+            "population_2020": 2116,
+            "density": 2116,
+            "tier": "Emerging"
+        },
+        {
+            "id": 26,
+            "name": "Maduao",
+            "unit_type": "Rural",
+            "area_ha": 528,
+            "population_2020": 3720,
+            "density": 705,
+            "tier": "Satellite"
+        },
+        {
+            "id": 27,
+            "name": "Malativas",
+            "unit_type": "Rural",
+            "area_ha": 911,
+            "population_2020": 2582,
+            "density": 283,
+            "tier": "Emerging"
+        },
+        {
+            "id": 28,
+            "name": "Manay",
+            "unit_type": "Rural",
+            "area_ha": 770,
+            "population_2020": 6353,
+            "density": 825,
+            "tier": "Satellite"
+        },
+        {
+            "id": 29,
+            "name": "Nanyo",
+            "unit_type": "Rural",
+            "area_ha": 582,
+            "population_2020": 3979,
+            "density": 684,
+            "tier": "Satellite"
+        },
+        {
+            "id": 30,
+            "name": "New Malaga",
+            "unit_type": "Rural",
+            "area_ha": 376,
+            "population_2020": 2088,
+            "density": 555,
+            "tier": "Satellite"
+        },
+        {
+            "id": 31,
+            "name": "New Malitbog",
+            "unit_type": "Rural",
+            "area_ha": 821,
+            "population_2020": 4236,
+            "density": 516,
+            "tier": "Satellite"
+        },
+        {
+            "id": 6,
+            "name": "New Pandan",
+            "unit_type": "Urban",
+            "area_ha": 138,
+            "population_2020": 8550,
+            "density": 6196,
+            "tier": "CBD"
+        },
+        {
+            "id": 5,
+            "name": "New Visayas",
+            "unit_type": "Urban",
+            "area_ha": 368,
+            "population_2020": 18987,
+            "density": 5160,
+            "tier": "Minor_Growth"
+        },
+        {
+            "id": 7,
+            "name": "Quezon",
+            "unit_type": "Urban",
+            "area_ha": 260,
+            "population_2020": 6933,
+            "density": 2667,
+            "tier": "Minor_Growth"
+        },
+        {
+            "id": 8,
+            "name": "Salvacion",
+            "unit_type": "Urban",
+            "area_ha": 152,
+            "population_2020": 10748,
+            "density": 7071,
+            "tier": "Minor_Growth"
+        },
+        {
+            "id": 9,
+            "name": "San Francisco",
+            "unit_type": "Urban",
+            "area_ha": 192,
+            "population_2020": 13953,
+            "density": 7267,
+            "tier": "CBD"
+        },
+        {
+            "id": 32,
+            "name": "San Nicolas",
+            "unit_type": "Rural",
+            "area_ha": 625,
+            "population_2020": 2948,
+            "density": 472,
+            "tier": "Satellite"
+        },
+        {
+            "id": 11,
+            "name": "San Pedro",
+            "unit_type": "Urban",
+            "area_ha": 224,
+            "population_2020": 3408,
+            "density": 1521,
+            "tier": "CBD"
+        },
+        {
+            "id": 33,
+            "name": "San Roque",
+            "unit_type": "Rural",
+            "area_ha": 543,
+            "population_2020": 656,
+            "density": 121,
+            "tier": "Satellite"
+        },
+        {
+            "id": 10,
+            "name": "San Vicente",
+            "unit_type": "Urban",
+            "area_ha": 470,
+            "population_2020": 19334,
+            "density": 4114,
+            "tier": "Minor_Growth"
+        },
+        {
+            "id": 34,
+            "name": "Santa Cruz",
+            "unit_type": "Rural",
+            "area_ha": 760,
+            "population_2020": 1175,
+            "density": 155,
+            "tier": "Satellite"
+        },
+        {
+            "id": 1,
+            "name": "Santo Nino",
+            "unit_type": "Urban",
+            "area_ha": 98,
+            "population_2020": 5156,
+            "density": 5261,
+            "tier": "CBD"
+        },
+        {
+            "id": 35,
+            "name": "Sindaton",
+            "unit_type": "Rural",
+            "area_ha": 383,
+            "population_2020": 4312,
+            "density": 525,
+            "tier": "Satellite"
+        },
+        {
+            "id": 36,
+            "name": "Southern Davao",
+            "unit_type": "Rural",
+            "area_ha": 690,
+            "population_2020": 9899,
+            "density": 1435,
+            "tier": "Emerging"
+        },
+        {
+            "id": 37,
+            "name": "Tagpore",
+            "unit_type": "Rural",
+            "area_ha": 616,
+            "population_2020": 1773,
+            "density": 288,
+            "tier": "Emerging"
+        },
+        {
+            "id": 38,
+            "name": "Tibungol",
+            "unit_type": "Rural",
+            "area_ha": 548,
+            "population_2020": 2037,
+            "density": 372,
+            "tier": "Satellite"
+        },
+        {
+            "id": 39,
+            "name": "Upper Licanan",
+            "unit_type": "Rural",
+            "area_ha": 397,
+            "population_2020": 1598,
+            "density": 403,
+            "tier": "Satellite"
+        },
+        {
+            "id": 40,
+            "name": "Waterfall",
+            "unit_type": "Rural",
+            "area_ha": 394,
+            "population_2020": 969,
+            "density": 246,
+            "tier": "Satellite"
+        }
+    ],
+    "assessments": [
+        {
+            "barangay_id": 3,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.7467,
+                "slope": 1,
+                "liquefaction": 0.4979,
+                "population": 1,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.6848
+            },
+            "excluded": false,
+            "available_share": 0.9636,
+            "available_ha": 105.03,
+            "total_pct": 74.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 32,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9932,
+                "slope": 1,
+                "liquefaction": 0.8216,
+                "population": 0.0317,
+                "saturation": 0.9,
+                "soil": 0.8155,
+                "zoning": 0.552
+            },
+            "excluded": false,
+            "available_share": 0.1301,
+            "available_ha": 81.29,
+            "total_pct": 71.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 22,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9802,
+                "slope": 1,
+                "liquefaction": 0.9627,
+                "population": 0.0145,
+                "saturation": 0.9,
+                "soil": 0.6395,
+                "zoning": 0.5419
+            },
+            "excluded": false,
+            "available_share": 0.057,
+            "available_ha": 39.69,
+            "total_pct": 71.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 16,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9993,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0362,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.5653
+            },
+            "excluded": false,
+            "available_share": 0.1586,
+            "available_ha": 44.4,
+            "total_pct": 70.1,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 15,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9966,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0113,
+                "saturation": 0.9,
+                "soil": 0.5758,
+                "zoning": 0.5794
+            },
+            "excluded": false,
+            "available_share": 0.0798,
+            "available_ha": 61.77,
+            "total_pct": 69.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 30,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.8983,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0372,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.6358
+            },
+            "excluded": false,
+            "available_share": 0.0679,
+            "available_ha": 25.53,
+            "total_pct": 67.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 18,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.8619,
+                "slope": 1,
+                "liquefaction": 0.798,
+                "population": 0.0223,
+                "saturation": 0.9,
+                "soil": 0.604,
+                "zoning": 0.5171
+            },
+            "excluded": false,
+            "available_share": 0.132,
+            "available_ha": 108.37,
+            "total_pct": 66.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 21,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9998,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0131,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.451
+            },
+            "excluded": false,
+            "available_share": 0.1384,
+            "available_ha": 127.44,
+            "total_pct": 66.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 19,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9135,
+                "slope": 1,
+                "liquefaction": 0.575,
+                "population": 0.0198,
+                "saturation": 0.9,
+                "soil": 0.7585,
+                "zoning": 0.45
+            },
+            "excluded": false,
+            "available_share": 0.1632,
+            "available_ha": 135.25,
+            "total_pct": 66.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 38,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9314,
+                "slope": 1,
+                "liquefaction": 0.449,
+                "population": 0.0249,
+                "saturation": 0.9,
+                "soil": 0.8145,
+                "zoning": 0.5481
+            },
+            "excluded": false,
+            "available_share": 0.0548,
+            "available_ha": 30.01,
+            "total_pct": 66,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 28,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.8701,
+                "slope": 1,
+                "liquefaction": 0.5962,
+                "population": 0.0553,
+                "saturation": 0.9,
+                "soil": 0.6707,
+                "zoning": 0.6278
+            },
+            "excluded": false,
+            "available_share": 0.179,
+            "available_ha": 137.81,
+            "total_pct": 66,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 31,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.8826,
+                "slope": 1,
+                "liquefaction": 0.4316,
+                "population": 0.0346,
+                "saturation": 0.9,
+                "soil": 0.7773,
+                "zoning": 0.5297
+            },
+            "excluded": false,
+            "available_share": 0.3679,
+            "available_ha": 302.04,
+            "total_pct": 64.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 37,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9262,
+                "slope": 1,
+                "liquefaction": 0.4509,
+                "population": 0.0193,
+                "saturation": 0.7,
+                "soil": 0.85,
+                "zoning": 0.3503
+            },
+            "excluded": false,
+            "available_share": 0.2868,
+            "available_ha": 176.7,
+            "total_pct": 62.9,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 26,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9423,
+                "slope": 1,
+                "liquefaction": 0.0142,
+                "population": 0.0473,
+                "saturation": 0.9,
+                "soil": 0.845,
+                "zoning": 0.4353
+            },
+            "excluded": false,
+            "available_share": 0.2811,
+            "available_ha": 148.41,
+            "total_pct": 62.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 5,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.7837,
+                "slope": 1,
+                "liquefaction": 0.0266,
+                "population": 0.3461,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.577
+            },
+            "excluded": false,
+            "available_share": 0.9676,
+            "available_ha": 356.07,
+            "total_pct": 59.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 8,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.659,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.4742,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.6206
+            },
+            "excluded": false,
+            "available_share": 0.9365,
+            "available_ha": 142.34,
+            "total_pct": 59.3,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 29,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.809,
+                "slope": 1,
+                "liquefaction": 0.0161,
+                "population": 0.0459,
+                "saturation": 0.9,
+                "soil": 0.8222,
+                "zoning": 0.6326
+            },
+            "excluded": false,
+            "available_share": 0.315,
+            "available_ha": 183.31,
+            "total_pct": 59.1,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 35,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.7181,
+                "slope": 1,
+                "liquefaction": 0.0641,
+                "population": 0.0352,
+                "saturation": 0.9,
+                "soil": 0.8999,
+                "zoning": 0.5651
+            },
+            "excluded": false,
+            "available_share": 0.1481,
+            "available_ha": 56.71,
+            "total_pct": 57.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 7,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.8774,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.1789,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.5134
+            },
+            "excluded": false,
+            "available_share": 0.5763,
+            "available_ha": 149.83,
+            "total_pct": 57.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 36,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.7938,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.0962,
+                "saturation": 0.7,
+                "soil": 0.85,
+                "zoning": 0.6583
+            },
+            "excluded": false,
+            "available_share": 0.4199,
+            "available_ha": 289.74,
+            "total_pct": 57,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 9,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.7028,
+                "slope": 1,
+                "liquefaction": 0.1146,
+                "population": 0.4874,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.6273
+            },
+            "excluded": false,
+            "available_share": 0.9623,
+            "available_ha": 184.75,
+            "total_pct": 56.7,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 39,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9325,
+                "slope": 0.5,
+                "liquefaction": 0.4483,
+                "population": 0.027,
+                "saturation": 0.9,
+                "soil": 0.8034,
+                "zoning": 0.5555
+            },
+            "excluded": false,
+            "available_share": 0.0794,
+            "available_ha": 31.52,
+            "total_pct": 56,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 23,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.7196,
+                "slope": 1,
+                "liquefaction": 0.0171,
+                "population": 0.0251,
+                "saturation": 0.9,
+                "soil": 0.7112,
+                "zoning": 0.5837
+            },
+            "excluded": false,
+            "available_share": 0.2177,
+            "available_ha": 159.35,
+            "total_pct": 55.8,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 13,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.7706,
+                "slope": 1,
+                "liquefaction": 0.0073,
+                "population": 0.0567,
+                "saturation": 0.7,
+                "soil": 0.7838,
+                "zoning": 0.5415
+            },
+            "excluded": false,
+            "available_share": 0.6322,
+            "available_ha": 553.15,
+            "total_pct": 55.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 10,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.4837,
+                "slope": 1,
+                "liquefaction": 0.412,
+                "population": 0.2759,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.6253
+            },
+            "excluded": false,
+            "available_share": 0.9665,
+            "available_ha": 454.25,
+            "total_pct": 54.1,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 6,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.4878,
+                "slope": 1,
+                "liquefaction": 0.5741,
+                "population": 0.4156,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.7362
+            },
+            "excluded": false,
+            "available_share": 0.9141,
+            "available_ha": 126.14,
+            "total_pct": 54.1,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 2,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.4444,
+                "slope": 1,
+                "liquefaction": 0.8912,
+                "population": 0.2153,
+                "saturation": 0.1,
+                "soil": 0.8487,
+                "zoning": 0.6914
+            },
+            "excluded": false,
+            "available_share": 0.9611,
+            "available_ha": 395.99,
+            "total_pct": 51.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 1,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.3104,
+                "slope": 1,
+                "liquefaction": 0.5085,
+                "population": 0.3529,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.9266
+            },
+            "excluded": false,
+            "available_share": 0.9316,
+            "available_ha": 91.3,
+            "total_pct": 47.4,
+            "level": "Low Suitability"
+        },
+        {
+            "barangay_id": 4,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.4736,
+                "slope": 1,
+                "liquefaction": 0.7102,
+                "population": 0.1042,
+                "saturation": 0.1,
+                "soil": 0.7502,
+                "zoning": 0.5967
+            },
+            "excluded": false,
+            "available_share": 0.657,
+            "available_ha": 400.13,
+            "total_pct": 46.8,
+            "level": "Low Suitability"
+        },
+        {
+            "barangay_id": 11,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.2107,
+                "slope": 1,
+                "liquefaction": 0.9554,
+                "population": 0.102,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.8568
+            },
+            "excluded": false,
+            "available_share": 0.8636,
+            "available_ha": 193.44,
+            "total_pct": 43.1,
+            "level": "Low Suitability"
+        },
+        {
+            "barangay_id": 12,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.8985,
+                "slope": 1,
+                "liquefaction": 0.1724,
+                "population": 0.0072,
+                "saturation": 0.45,
+                "soil": 0.7922,
+                "zoning": 0.4057
+            },
+            "excluded": true,
+            "available_share": 0.0146,
+            "available_ha": 56.45,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 14,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9896,
+                "slope": 0.5,
+                "liquefaction": 0.9386,
+                "population": 0.0129,
+                "saturation": 0.9,
+                "soil": 0.6081,
+                "zoning": 0.675
+            },
+            "excluded": true,
+            "available_share": 0.0152,
+            "available_ha": 6.26,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 17,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.5022,
+                "slope": 1,
+                "liquefaction": 0.1122,
+                "population": 0.0302,
+                "saturation": 0.9,
+                "soil": 0.85,
+                "zoning": 0.4891
+            },
+            "excluded": true,
+            "available_share": 0.0457,
+            "available_ha": 42.65,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 20,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 1,
+                "slope": 0.1,
+                "liquefaction": 1,
+                "population": 0.0062,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.3293
+            },
+            "excluded": true,
+            "available_share": 0.0181,
+            "available_ha": 11.92,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 24,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.7187,
+                "slope": 1,
+                "liquefaction": 0.3722,
+                "population": 0.0086,
+                "saturation": 0.9,
+                "soil": 0.9,
+                "zoning": 0.4042
+            },
+            "excluded": true,
+            "available_share": 0.0478,
+            "available_ha": 59.66,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 25,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9991,
+                "slope": 0.5,
+                "liquefaction": 1,
+                "population": 0.1419,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.5216
+            },
+            "excluded": true,
+            "available_share": 0.024,
+            "available_ha": 2.4,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 27,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9942,
+                "slope": 1,
+                "liquefaction": 0.9077,
+                "population": 0.019,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.6537
+            },
+            "excluded": true,
+            "available_share": 0.0436,
+            "available_ha": 39.68,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 33,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 1,
+                "slope": 1,
+                "liquefaction": 1,
+                "population": 0.0081,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.3893
+            },
+            "excluded": true,
+            "available_share": 0.0185,
+            "available_ha": 10.07,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 34,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9877,
+                "slope": 0.1,
+                "liquefaction": 1,
+                "population": 0.0104,
+                "saturation": 0.9,
+                "soil": 0.5552,
+                "zoning": 0.4196
+            },
+            "excluded": true,
+            "available_share": 0.0082,
+            "available_ha": 6.22,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 40,
+            "land_use": "commercial",
+            "scores": {
+                "flood": 0.9712,
+                "slope": 1,
+                "liquefaction": 0.8862,
+                "population": 0.0165,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.4861
+            },
+            "excluded": true,
+            "available_share": 0.0449,
+            "available_ha": 17.68,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 22,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9802,
+                "slope": 1,
+                "liquefaction": 0.9627,
+                "population": 0.0145,
+                "saturation": 0.9,
+                "soil": 0.6395,
+                "zoning": 0.9007
+            },
+            "excluded": false,
+            "available_share": 0.057,
+            "available_ha": 39.69,
+            "total_pct": 81.2,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 32,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9932,
+                "slope": 1,
+                "liquefaction": 0.8216,
+                "population": 0.0317,
+                "saturation": 0.9,
+                "soil": 0.8155,
+                "zoning": 0.5517
+            },
+            "excluded": false,
+            "available_share": 0.1301,
+            "available_ha": 81.29,
+            "total_pct": 78.9,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 16,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9993,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0362,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.821
+            },
+            "excluded": false,
+            "available_share": 0.1586,
+            "available_ha": 44.4,
+            "total_pct": 78.9,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 15,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9966,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0113,
+                "saturation": 0.9,
+                "soil": 0.5758,
+                "zoning": 0.6735
+            },
+            "excluded": false,
+            "available_share": 0.0798,
+            "available_ha": 61.77,
+            "total_pct": 77.8,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 3,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.7467,
+                "slope": 1,
+                "liquefaction": 0.4979,
+                "population": 1,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.817
+            },
+            "excluded": false,
+            "available_share": 0.9636,
+            "available_ha": 105.03,
+            "total_pct": 77.4,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 21,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9998,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0131,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.5491
+            },
+            "excluded": false,
+            "available_share": 0.1384,
+            "available_ha": 127.44,
+            "total_pct": 76.2,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 30,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.8983,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0372,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.7611
+            },
+            "excluded": false,
+            "available_share": 0.0679,
+            "available_ha": 25.53,
+            "total_pct": 75.1,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 19,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9135,
+                "slope": 1,
+                "liquefaction": 0.575,
+                "population": 0.0198,
+                "saturation": 0.9,
+                "soil": 0.7585,
+                "zoning": 0.9311
+            },
+            "excluded": false,
+            "available_share": 0.1632,
+            "available_ha": 135.25,
+            "total_pct": 73.8,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 38,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9314,
+                "slope": 1,
+                "liquefaction": 0.449,
+                "population": 0.0249,
+                "saturation": 0.9,
+                "soil": 0.8145,
+                "zoning": 0.8663
+            },
+            "excluded": false,
+            "available_share": 0.0548,
+            "available_ha": 30.01,
+            "total_pct": 72.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 18,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.8619,
+                "slope": 1,
+                "liquefaction": 0.798,
+                "population": 0.0223,
+                "saturation": 0.9,
+                "soil": 0.604,
+                "zoning": 0.4858
+            },
+            "excluded": false,
+            "available_share": 0.132,
+            "available_ha": 108.37,
+            "total_pct": 72.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 28,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.8701,
+                "slope": 1,
+                "liquefaction": 0.5962,
+                "population": 0.0553,
+                "saturation": 0.9,
+                "soil": 0.6707,
+                "zoning": 0.6769
+            },
+            "excluded": false,
+            "available_share": 0.179,
+            "available_ha": 137.81,
+            "total_pct": 71.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 37,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9262,
+                "slope": 1,
+                "liquefaction": 0.4509,
+                "population": 0.0193,
+                "saturation": 0.7,
+                "soil": 0.85,
+                "zoning": 0.3467
+            },
+            "excluded": false,
+            "available_share": 0.2868,
+            "available_ha": 176.7,
+            "total_pct": 69,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 31,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.8826,
+                "slope": 1,
+                "liquefaction": 0.4316,
+                "population": 0.0346,
+                "saturation": 0.9,
+                "soil": 0.7773,
+                "zoning": 0.2742
+            },
+            "excluded": false,
+            "available_share": 0.3679,
+            "available_ha": 302.04,
+            "total_pct": 67.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 26,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9423,
+                "slope": 1,
+                "liquefaction": 0.0142,
+                "population": 0.0473,
+                "saturation": 0.9,
+                "soil": 0.845,
+                "zoning": 0.5396
+            },
+            "excluded": false,
+            "available_share": 0.2811,
+            "available_ha": 148.41,
+            "total_pct": 65.3,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 7,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.8774,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.1789,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.9161
+            },
+            "excluded": false,
+            "available_share": 0.5763,
+            "available_ha": 149.83,
+            "total_pct": 64.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 5,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.7837,
+                "slope": 1,
+                "liquefaction": 0.0266,
+                "population": 0.3461,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.7773
+            },
+            "excluded": false,
+            "available_share": 0.9676,
+            "available_ha": 356.07,
+            "total_pct": 63.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 39,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9325,
+                "slope": 0.5,
+                "liquefaction": 0.4483,
+                "population": 0.027,
+                "saturation": 0.9,
+                "soil": 0.8034,
+                "zoning": 0.8444
+            },
+            "excluded": false,
+            "available_share": 0.0794,
+            "available_ha": 31.52,
+            "total_pct": 62.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 9,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.7028,
+                "slope": 1,
+                "liquefaction": 0.1146,
+                "population": 0.4874,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.8105
+            },
+            "excluded": false,
+            "available_share": 0.9623,
+            "available_ha": 184.75,
+            "total_pct": 62.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 8,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.659,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.4742,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.8621
+            },
+            "excluded": false,
+            "available_share": 0.9365,
+            "available_ha": 142.34,
+            "total_pct": 61,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 36,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.7938,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.0962,
+                "saturation": 0.7,
+                "soil": 0.85,
+                "zoning": 0.7524
+            },
+            "excluded": false,
+            "available_share": 0.4199,
+            "available_ha": 289.74,
+            "total_pct": 60.7,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 29,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.809,
+                "slope": 1,
+                "liquefaction": 0.0161,
+                "population": 0.0459,
+                "saturation": 0.9,
+                "soil": 0.8222,
+                "zoning": 0.5061
+            },
+            "excluded": false,
+            "available_share": 0.315,
+            "available_ha": 183.31,
+            "total_pct": 60.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 35,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.7181,
+                "slope": 1,
+                "liquefaction": 0.0641,
+                "population": 0.0352,
+                "saturation": 0.9,
+                "soil": 0.8999,
+                "zoning": 0.9385
+            },
+            "excluded": false,
+            "available_share": 0.1481,
+            "available_ha": 56.71,
+            "total_pct": 60.3,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 6,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.4878,
+                "slope": 1,
+                "liquefaction": 0.5741,
+                "population": 0.4156,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.6802
+            },
+            "excluded": false,
+            "available_share": 0.9141,
+            "available_ha": 126.14,
+            "total_pct": 60.1,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 13,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.7706,
+                "slope": 1,
+                "liquefaction": 0.0073,
+                "population": 0.0567,
+                "saturation": 0.7,
+                "soil": 0.7838,
+                "zoning": 0.924
+            },
+            "excluded": false,
+            "available_share": 0.6322,
+            "available_ha": 553.15,
+            "total_pct": 60,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 2,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.4444,
+                "slope": 1,
+                "liquefaction": 0.8912,
+                "population": 0.2153,
+                "saturation": 0.1,
+                "soil": 0.8487,
+                "zoning": 0.5491
+            },
+            "excluded": false,
+            "available_share": 0.9611,
+            "available_ha": 395.99,
+            "total_pct": 59.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 23,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.7196,
+                "slope": 1,
+                "liquefaction": 0.0171,
+                "population": 0.0251,
+                "saturation": 0.9,
+                "soil": 0.7112,
+                "zoning": 0.7746
+            },
+            "excluded": false,
+            "available_share": 0.2177,
+            "available_ha": 159.35,
+            "total_pct": 57.8,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 10,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.4837,
+                "slope": 1,
+                "liquefaction": 0.412,
+                "population": 0.2759,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.7533
+            },
+            "excluded": false,
+            "available_share": 0.9665,
+            "available_ha": 454.25,
+            "total_pct": 57.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 4,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.4736,
+                "slope": 1,
+                "liquefaction": 0.7102,
+                "population": 0.1042,
+                "saturation": 0.1,
+                "soil": 0.7502,
+                "zoning": 0.4645
+            },
+            "excluded": false,
+            "available_share": 0.657,
+            "available_ha": 400.13,
+            "total_pct": 55.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 1,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.3104,
+                "slope": 1,
+                "liquefaction": 0.5085,
+                "population": 0.3529,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.6339
+            },
+            "excluded": false,
+            "available_share": 0.9316,
+            "available_ha": 91.3,
+            "total_pct": 51.7,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 11,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.2107,
+                "slope": 1,
+                "liquefaction": 0.9554,
+                "population": 0.102,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.4874
+            },
+            "excluded": false,
+            "available_share": 0.8636,
+            "available_ha": 193.44,
+            "total_pct": 50.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 12,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.8985,
+                "slope": 1,
+                "liquefaction": 0.1724,
+                "population": 0.0072,
+                "saturation": 0.45,
+                "soil": 0.7922,
+                "zoning": 0.4358
+            },
+            "excluded": true,
+            "available_share": 0.0146,
+            "available_ha": 56.45,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 14,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9896,
+                "slope": 0.5,
+                "liquefaction": 0.9386,
+                "population": 0.0129,
+                "saturation": 0.9,
+                "soil": 0.6081,
+                "zoning": 0.8264
+            },
+            "excluded": true,
+            "available_share": 0.0152,
+            "available_ha": 6.26,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 17,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.5022,
+                "slope": 1,
+                "liquefaction": 0.1122,
+                "population": 0.0302,
+                "saturation": 0.9,
+                "soil": 0.85,
+                "zoning": 0.7028
+            },
+            "excluded": true,
+            "available_share": 0.0457,
+            "available_ha": 42.65,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 20,
+            "land_use": "residential",
+            "scores": {
+                "flood": 1,
+                "slope": 0.1,
+                "liquefaction": 1,
+                "population": 0.0062,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.6353
+            },
+            "excluded": true,
+            "available_share": 0.0181,
+            "available_ha": 11.92,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 24,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.7187,
+                "slope": 1,
+                "liquefaction": 0.3722,
+                "population": 0.0086,
+                "saturation": 0.9,
+                "soil": 0.9,
+                "zoning": 0.9862
+            },
+            "excluded": true,
+            "available_share": 0.0478,
+            "available_ha": 59.66,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 25,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9991,
+                "slope": 0.5,
+                "liquefaction": 1,
+                "population": 0.1419,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.8716
+            },
+            "excluded": true,
+            "available_share": 0.024,
+            "available_ha": 2.4,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 27,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9942,
+                "slope": 1,
+                "liquefaction": 0.9077,
+                "population": 0.019,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.764
+            },
+            "excluded": true,
+            "available_share": 0.0436,
+            "available_ha": 39.68,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 33,
+            "land_use": "residential",
+            "scores": {
+                "flood": 1,
+                "slope": 1,
+                "liquefaction": 1,
+                "population": 0.0081,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.9207
+            },
+            "excluded": true,
+            "available_share": 0.0185,
+            "available_ha": 10.07,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 34,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9877,
+                "slope": 0.1,
+                "liquefaction": 1,
+                "population": 0.0104,
+                "saturation": 0.9,
+                "soil": 0.5552,
+                "zoning": 0.7936
+            },
+            "excluded": true,
+            "available_share": 0.0082,
+            "available_ha": 6.22,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 40,
+            "land_use": "residential",
+            "scores": {
+                "flood": 0.9712,
+                "slope": 1,
+                "liquefaction": 0.8862,
+                "population": 0.0165,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.8749
+            },
+            "excluded": true,
+            "available_share": 0.0449,
+            "available_ha": 17.68,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 32,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9932,
+                "slope": 1,
+                "liquefaction": 0.8216,
+                "population": 0.0317,
+                "saturation": 0.9,
+                "soil": 0.8155,
+                "zoning": 0.3735
+            },
+            "excluded": false,
+            "available_share": 0.1301,
+            "available_ha": 81.29,
+            "total_pct": 83.7,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 22,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9802,
+                "slope": 1,
+                "liquefaction": 0.9627,
+                "population": 0.0145,
+                "saturation": 0.9,
+                "soil": 0.6395,
+                "zoning": 0.0596
+            },
+            "excluded": false,
+            "available_share": 0.057,
+            "available_ha": 39.69,
+            "total_pct": 80.4,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 21,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9998,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0131,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.413
+            },
+            "excluded": false,
+            "available_share": 0.1384,
+            "available_ha": 127.44,
+            "total_pct": 80.2,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 15,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9966,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0113,
+                "saturation": 0.9,
+                "soil": 0.5758,
+                "zoning": 0.1916
+            },
+            "excluded": false,
+            "available_share": 0.0798,
+            "available_ha": 61.77,
+            "total_pct": 79.1,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 37,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9262,
+                "slope": 1,
+                "liquefaction": 0.4509,
+                "population": 0.0193,
+                "saturation": 0.7,
+                "soil": 0.85,
+                "zoning": 0.6307
+            },
+            "excluded": false,
+            "available_share": 0.2868,
+            "available_ha": 176.7,
+            "total_pct": 78,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 16,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9993,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0362,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.0566
+            },
+            "excluded": false,
+            "available_share": 0.1586,
+            "available_ha": 44.4,
+            "total_pct": 77.7,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 31,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.8826,
+                "slope": 1,
+                "liquefaction": 0.4316,
+                "population": 0.0346,
+                "saturation": 0.9,
+                "soil": 0.7773,
+                "zoning": 0.7054
+            },
+            "excluded": false,
+            "available_share": 0.3679,
+            "available_ha": 302.04,
+            "total_pct": 77.5,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 18,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.8619,
+                "slope": 1,
+                "liquefaction": 0.798,
+                "population": 0.0223,
+                "saturation": 0.9,
+                "soil": 0.604,
+                "zoning": 0.376
+            },
+            "excluded": false,
+            "available_share": 0.132,
+            "available_ha": 108.37,
+            "total_pct": 77.2,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 30,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.8983,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0372,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.1343
+            },
+            "excluded": false,
+            "available_share": 0.0679,
+            "available_ha": 25.53,
+            "total_pct": 75.5,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 28,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.8701,
+                "slope": 1,
+                "liquefaction": 0.5962,
+                "population": 0.0553,
+                "saturation": 0.9,
+                "soil": 0.6707,
+                "zoning": 0.2489
+            },
+            "excluded": false,
+            "available_share": 0.179,
+            "available_ha": 137.81,
+            "total_pct": 74,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 19,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9135,
+                "slope": 1,
+                "liquefaction": 0.575,
+                "population": 0.0198,
+                "saturation": 0.9,
+                "soil": 0.7585,
+                "zoning": 0.0413
+            },
+            "excluded": false,
+            "available_share": 0.1632,
+            "available_ha": 135.25,
+            "total_pct": 73.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 38,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9314,
+                "slope": 1,
+                "liquefaction": 0.449,
+                "population": 0.0249,
+                "saturation": 0.9,
+                "soil": 0.8145,
+                "zoning": 0.063
+            },
+            "excluded": false,
+            "available_share": 0.0548,
+            "available_ha": 30.01,
+            "total_pct": 73.1,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 26,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9423,
+                "slope": 1,
+                "liquefaction": 0.0142,
+                "population": 0.0473,
+                "saturation": 0.9,
+                "soil": 0.845,
+                "zoning": 0.4231
+            },
+            "excluded": false,
+            "available_share": 0.2811,
+            "available_ha": 148.41,
+            "total_pct": 70.9,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 3,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.7467,
+                "slope": 1,
+                "liquefaction": 0.4979,
+                "population": 1,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.1595
+            },
+            "excluded": false,
+            "available_share": 0.9636,
+            "available_ha": 105.03,
+            "total_pct": 70.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 29,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.809,
+                "slope": 1,
+                "liquefaction": 0.0161,
+                "population": 0.0459,
+                "saturation": 0.9,
+                "soil": 0.8222,
+                "zoning": 0.4585
+            },
+            "excluded": false,
+            "available_share": 0.315,
+            "available_ha": 183.31,
+            "total_pct": 67.1,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 2,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.4444,
+                "slope": 1,
+                "liquefaction": 0.8912,
+                "population": 0.2153,
+                "saturation": 0.1,
+                "soil": 0.8487,
+                "zoning": 0.3736
+            },
+            "excluded": false,
+            "available_share": 0.9611,
+            "available_ha": 395.99,
+            "total_pct": 65.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 7,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.8774,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.1789,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.058
+            },
+            "excluded": false,
+            "available_share": 0.5763,
+            "available_ha": 149.83,
+            "total_pct": 63.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 36,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.7938,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.0962,
+                "saturation": 0.7,
+                "soil": 0.85,
+                "zoning": 0.209
+            },
+            "excluded": false,
+            "available_share": 0.4199,
+            "available_ha": 289.74,
+            "total_pct": 63.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 4,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.4736,
+                "slope": 1,
+                "liquefaction": 0.7102,
+                "population": 0.1042,
+                "saturation": 0.1,
+                "soil": 0.7502,
+                "zoning": 0.4676
+            },
+            "excluded": false,
+            "available_share": 0.657,
+            "available_ha": 400.13,
+            "total_pct": 63.1,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 5,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.7837,
+                "slope": 1,
+                "liquefaction": 0.0266,
+                "population": 0.3461,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.1427
+            },
+            "excluded": false,
+            "available_share": 0.9676,
+            "available_ha": 356.07,
+            "total_pct": 62.8,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 35,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.7181,
+                "slope": 1,
+                "liquefaction": 0.0641,
+                "population": 0.0352,
+                "saturation": 0.9,
+                "soil": 0.8999,
+                "zoning": 0.0241
+            },
+            "excluded": false,
+            "available_share": 0.1481,
+            "available_ha": 56.71,
+            "total_pct": 61.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 6,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.4878,
+                "slope": 1,
+                "liquefaction": 0.5741,
+                "population": 0.4156,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.1882
+            },
+            "excluded": false,
+            "available_share": 0.9141,
+            "available_ha": 126.14,
+            "total_pct": 61.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 39,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9325,
+                "slope": 0.5,
+                "liquefaction": 0.4483,
+                "population": 0.027,
+                "saturation": 0.9,
+                "soil": 0.8034,
+                "zoning": 0.0714
+            },
+            "excluded": false,
+            "available_share": 0.0794,
+            "available_ha": 31.52,
+            "total_pct": 60.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 9,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.7028,
+                "slope": 1,
+                "liquefaction": 0.1146,
+                "population": 0.4874,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.1186
+            },
+            "excluded": false,
+            "available_share": 0.9623,
+            "available_ha": 184.75,
+            "total_pct": 60.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 10,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.4837,
+                "slope": 1,
+                "liquefaction": 0.412,
+                "population": 0.2759,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.2377
+            },
+            "excluded": false,
+            "available_share": 0.9665,
+            "available_ha": 454.25,
+            "total_pct": 60.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 13,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.7706,
+                "slope": 1,
+                "liquefaction": 0.0073,
+                "population": 0.0567,
+                "saturation": 0.7,
+                "soil": 0.7838,
+                "zoning": 0.0339
+            },
+            "excluded": false,
+            "available_share": 0.6322,
+            "available_ha": 553.15,
+            "total_pct": 60.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 11,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.2107,
+                "slope": 1,
+                "liquefaction": 0.9554,
+                "population": 0.102,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.471
+            },
+            "excluded": false,
+            "available_share": 0.8636,
+            "available_ha": 193.44,
+            "total_pct": 59.9,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 23,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.7196,
+                "slope": 1,
+                "liquefaction": 0.0171,
+                "population": 0.0251,
+                "saturation": 0.9,
+                "soil": 0.7112,
+                "zoning": 0.092
+            },
+            "excluded": false,
+            "available_share": 0.2177,
+            "available_ha": 159.35,
+            "total_pct": 59.5,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 8,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.659,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.4742,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.101
+            },
+            "excluded": false,
+            "available_share": 0.9365,
+            "available_ha": 142.34,
+            "total_pct": 58.9,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 1,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.3104,
+                "slope": 1,
+                "liquefaction": 0.5085,
+                "population": 0.3529,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.2841
+            },
+            "excluded": false,
+            "available_share": 0.9316,
+            "available_ha": 91.3,
+            "total_pct": 55.6,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 12,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.8985,
+                "slope": 1,
+                "liquefaction": 0.1724,
+                "population": 0.0072,
+                "saturation": 0.45,
+                "soil": 0.7922,
+                "zoning": 0.2312
+            },
+            "excluded": true,
+            "available_share": 0.0146,
+            "available_ha": 56.45,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 14,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9896,
+                "slope": 0.5,
+                "liquefaction": 0.9386,
+                "population": 0.0129,
+                "saturation": 0.9,
+                "soil": 0.6081,
+                "zoning": 0.0913
+            },
+            "excluded": true,
+            "available_share": 0.0152,
+            "available_ha": 6.26,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 17,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.5022,
+                "slope": 1,
+                "liquefaction": 0.1122,
+                "population": 0.0302,
+                "saturation": 0.9,
+                "soil": 0.85,
+                "zoning": 0.156
+            },
+            "excluded": true,
+            "available_share": 0.0457,
+            "available_ha": 42.65,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 20,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 1,
+                "slope": 0.1,
+                "liquefaction": 1,
+                "population": 0.0062,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0
+            },
+            "excluded": true,
+            "available_share": 0.0181,
+            "available_ha": 11.92,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 24,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.7187,
+                "slope": 1,
+                "liquefaction": 0.3722,
+                "population": 0.0086,
+                "saturation": 0.9,
+                "soil": 0.9,
+                "zoning": 0
+            },
+            "excluded": true,
+            "available_share": 0.0478,
+            "available_ha": 59.66,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 25,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9991,
+                "slope": 0.5,
+                "liquefaction": 1,
+                "population": 0.1419,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.0397
+            },
+            "excluded": true,
+            "available_share": 0.024,
+            "available_ha": 2.4,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 27,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9942,
+                "slope": 1,
+                "liquefaction": 0.9077,
+                "population": 0.019,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.0733
+            },
+            "excluded": true,
+            "available_share": 0.0436,
+            "available_ha": 39.68,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 33,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 1,
+                "slope": 1,
+                "liquefaction": 1,
+                "population": 0.0081,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.0091
+            },
+            "excluded": true,
+            "available_share": 0.0185,
+            "available_ha": 10.07,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 34,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9877,
+                "slope": 0.1,
+                "liquefaction": 1,
+                "population": 0.0104,
+                "saturation": 0.9,
+                "soil": 0.5552,
+                "zoning": 0.0322
+            },
+            "excluded": true,
+            "available_share": 0.0082,
+            "available_ha": 6.22,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 40,
+            "land_use": "industrial",
+            "scores": {
+                "flood": 0.9712,
+                "slope": 1,
+                "liquefaction": 0.8862,
+                "population": 0.0165,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.0379
+            },
+            "excluded": true,
+            "available_share": 0.0449,
+            "available_ha": 17.68,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 32,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9932,
+                "slope": 1,
+                "liquefaction": 0.8216,
+                "population": 0.0317,
+                "saturation": 0.9,
+                "soil": 0.8155,
+                "zoning": 0.9946
+            },
+            "excluded": false,
+            "available_share": 0.8617,
+            "available_ha": 538.55,
+            "total_pct": 90.6,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 37,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9262,
+                "slope": 1,
+                "liquefaction": 0.4509,
+                "population": 0.0193,
+                "saturation": 0.7,
+                "soil": 0.85,
+                "zoning": 0.985
+            },
+            "excluded": false,
+            "available_share": 0.7374,
+            "available_ha": 454.27,
+            "total_pct": 88.8,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 38,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9314,
+                "slope": 1,
+                "liquefaction": 0.449,
+                "population": 0.0249,
+                "saturation": 0.9,
+                "soil": 0.8145,
+                "zoning": 0.9971
+            },
+            "excluded": false,
+            "available_share": 0.9024,
+            "available_ha": 494.49,
+            "total_pct": 87.5,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 26,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9423,
+                "slope": 1,
+                "liquefaction": 0.0142,
+                "population": 0.0473,
+                "saturation": 0.9,
+                "soil": 0.845,
+                "zoning": 0.9939
+            },
+            "excluded": false,
+            "available_share": 0.7244,
+            "available_ha": 382.48,
+            "total_pct": 86.9,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 24,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.7187,
+                "slope": 1,
+                "liquefaction": 0.3722,
+                "population": 0.0086,
+                "saturation": 0.9,
+                "soil": 0.9,
+                "zoning": 0.9993
+            },
+            "excluded": false,
+            "available_share": 0.59,
+            "available_ha": 736.93,
+            "total_pct": 86.7,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 7,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.8774,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.1789,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.9738
+            },
+            "excluded": false,
+            "available_share": 0.4349,
+            "available_ha": 113.09,
+            "total_pct": 85.4,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 19,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9135,
+                "slope": 1,
+                "liquefaction": 0.575,
+                "population": 0.0198,
+                "saturation": 0.9,
+                "soil": 0.7585,
+                "zoning": 0.9989
+            },
+            "excluded": false,
+            "available_share": 0.8307,
+            "available_ha": 688.64,
+            "total_pct": 85.3,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 35,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.7181,
+                "slope": 1,
+                "liquefaction": 0.0641,
+                "population": 0.0352,
+                "saturation": 0.9,
+                "soil": 0.8999,
+                "zoning": 0.9962
+            },
+            "excluded": false,
+            "available_share": 0.8561,
+            "available_ha": 327.9,
+            "total_pct": 85.1,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 31,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.8826,
+                "slope": 1,
+                "liquefaction": 0.4316,
+                "population": 0.0346,
+                "saturation": 0.9,
+                "soil": 0.7773,
+                "zoning": 0.9909
+            },
+            "excluded": false,
+            "available_share": 0.55,
+            "available_ha": 451.52,
+            "total_pct": 84.7,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 12,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.8985,
+                "slope": 1,
+                "liquefaction": 0.1724,
+                "population": 0.0072,
+                "saturation": 0.45,
+                "soil": 0.7922,
+                "zoning": 0.9967
+            },
+            "excluded": false,
+            "available_share": 0.9907,
+            "available_ha": 3831.15,
+            "total_pct": 84.4,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 36,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.7938,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.0962,
+                "saturation": 0.7,
+                "soil": 0.85,
+                "zoning": 1
+            },
+            "excluded": false,
+            "available_share": 0.5801,
+            "available_ha": 400.26,
+            "total_pct": 84.1,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 22,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9802,
+                "slope": 1,
+                "liquefaction": 0.9627,
+                "population": 0.0145,
+                "saturation": 0.9,
+                "soil": 0.6395,
+                "zoning": 1
+            },
+            "excluded": false,
+            "available_share": 0.9328,
+            "available_ha": 649.24,
+            "total_pct": 83.2,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 29,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.809,
+                "slope": 1,
+                "liquefaction": 0.0161,
+                "population": 0.0459,
+                "saturation": 0.9,
+                "soil": 0.8222,
+                "zoning": 0.9859
+            },
+            "excluded": false,
+            "available_share": 0.6946,
+            "available_ha": 404.24,
+            "total_pct": 83.1,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 28,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.8701,
+                "slope": 1,
+                "liquefaction": 0.5962,
+                "population": 0.0553,
+                "saturation": 0.9,
+                "soil": 0.6707,
+                "zoning": 0.9854
+            },
+            "excluded": false,
+            "available_share": 0.8274,
+            "available_ha": 637.11,
+            "total_pct": 80.4,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 13,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.7706,
+                "slope": 1,
+                "liquefaction": 0.0073,
+                "population": 0.0567,
+                "saturation": 0.7,
+                "soil": 0.7838,
+                "zoning": 0.9413
+            },
+            "excluded": false,
+            "available_share": 0.3572,
+            "available_ha": 312.54,
+            "total_pct": 79.8,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 15,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9966,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0113,
+                "saturation": 0.9,
+                "soil": 0.5758,
+                "zoning": 0.9953
+            },
+            "excluded": false,
+            "available_share": 0.9175,
+            "available_ha": 710.13,
+            "total_pct": 79.8,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 33,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 1,
+                "slope": 1,
+                "liquefaction": 1,
+                "population": 0.0081,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.9991
+            },
+            "excluded": false,
+            "available_share": 0.9826,
+            "available_ha": 533.55,
+            "total_pct": 79.7,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 39,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9325,
+                "slope": 0.5,
+                "liquefaction": 0.4483,
+                "population": 0.027,
+                "saturation": 0.9,
+                "soil": 0.8034,
+                "zoning": 0.9984
+            },
+            "excluded": false,
+            "available_share": 0.9122,
+            "available_ha": 362.16,
+            "total_pct": 79.5,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 27,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9942,
+                "slope": 1,
+                "liquefaction": 0.9077,
+                "population": 0.019,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.9965
+            },
+            "excluded": false,
+            "available_share": 0.9607,
+            "available_ha": 875.17,
+            "total_pct": 79.1,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 17,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.5022,
+                "slope": 1,
+                "liquefaction": 0.1122,
+                "population": 0.0302,
+                "saturation": 0.9,
+                "soil": 0.85,
+                "zoning": 0.9923
+            },
+            "excluded": false,
+            "available_share": 0.9665,
+            "available_ha": 902.73,
+            "total_pct": 78.7,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 21,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9998,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0131,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.9985
+            },
+            "excluded": false,
+            "available_share": 0.8563,
+            "available_ha": 788.64,
+            "total_pct": 78.7,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 40,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9712,
+                "slope": 1,
+                "liquefaction": 0.8862,
+                "population": 0.0165,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.9972
+            },
+            "excluded": false,
+            "available_share": 0.9523,
+            "available_ha": 375.19,
+            "total_pct": 78.6,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 16,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9993,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0362,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.9829
+            },
+            "excluded": false,
+            "available_share": 0.8601,
+            "available_ha": 240.82,
+            "total_pct": 78.5,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 18,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.8619,
+                "slope": 1,
+                "liquefaction": 0.798,
+                "population": 0.0223,
+                "saturation": 0.9,
+                "soil": 0.604,
+                "zoning": 0.9878
+            },
+            "excluded": false,
+            "available_share": 0.8759,
+            "available_ha": 719.1,
+            "total_pct": 78.2,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 30,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.8983,
+                "slope": 1,
+                "liquefaction": 0.8,
+                "population": 0.0372,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.9959
+            },
+            "excluded": false,
+            "available_share": 0.8501,
+            "available_ha": 319.65,
+            "total_pct": 76.7,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 23,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.7196,
+                "slope": 1,
+                "liquefaction": 0.0171,
+                "population": 0.0251,
+                "saturation": 0.9,
+                "soil": 0.7112,
+                "zoning": 0.9877
+            },
+            "excluded": false,
+            "available_share": 0.7931,
+            "available_ha": 580.56,
+            "total_pct": 76.3,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 9,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.7028,
+                "slope": 1,
+                "liquefaction": 0.1146,
+                "population": 0.4874,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.5415
+            },
+            "excluded": false,
+            "available_share": 0.0523,
+            "available_ha": 10.05,
+            "total_pct": 76,
+            "level": "Highly Suitable"
+        },
+        {
+            "barangay_id": 14,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9896,
+                "slope": 0.5,
+                "liquefaction": 0.9386,
+                "population": 0.0129,
+                "saturation": 0.9,
+                "soil": 0.6081,
+                "zoning": 1
+            },
+            "excluded": false,
+            "available_share": 0.9839,
+            "available_ha": 404.39,
+            "total_pct": 74.4,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 25,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9991,
+                "slope": 0.5,
+                "liquefaction": 1,
+                "population": 0.1419,
+                "saturation": 0.7,
+                "soil": 0.55,
+                "zoning": 0.9977
+            },
+            "excluded": false,
+            "available_share": 0.9768,
+            "available_ha": 97.68,
+            "total_pct": 72.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 6,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.4878,
+                "slope": 1,
+                "liquefaction": 0.5741,
+                "population": 0.4156,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.4103
+            },
+            "excluded": false,
+            "available_share": 0.1432,
+            "available_ha": 19.76,
+            "total_pct": 72,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 34,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.9877,
+                "slope": 0.1,
+                "liquefaction": 1,
+                "population": 0.0104,
+                "saturation": 0.9,
+                "soil": 0.5552,
+                "zoning": 0.999
+            },
+            "excluded": false,
+            "available_share": 0.9929,
+            "available_ha": 754.58,
+            "total_pct": 66.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 20,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 1,
+                "slope": 0.1,
+                "liquefaction": 1,
+                "population": 0.0062,
+                "saturation": 0.9,
+                "soil": 0.55,
+                "zoning": 0.994
+            },
+            "excluded": false,
+            "available_share": 0.9874,
+            "available_ha": 649.69,
+            "total_pct": 66.2,
+            "level": "Moderately Suitable"
+        },
+        {
+            "barangay_id": 1,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.3104,
+                "slope": 1,
+                "liquefaction": 0.5085,
+                "population": 0.3529,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.2
+            },
+            "excluded": true,
+            "available_share": 0.0043,
+            "available_ha": 0.42,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 2,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.4444,
+                "slope": 1,
+                "liquefaction": 0.8912,
+                "population": 0.2153,
+                "saturation": 0.1,
+                "soil": 0.8487,
+                "zoning": 0.5318
+            },
+            "excluded": true,
+            "available_share": 0.0446,
+            "available_ha": 18.4,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 3,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.7467,
+                "slope": 1,
+                "liquefaction": 0.4979,
+                "population": 1,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.9124
+            },
+            "excluded": true,
+            "available_share": 0.032,
+            "available_ha": 3.48,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 4,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.4736,
+                "slope": 1,
+                "liquefaction": 0.7102,
+                "population": 0.1042,
+                "saturation": 0.1,
+                "soil": 0.7502,
+                "zoning": 0.2449
+            },
+            "excluded": true,
+            "available_share": 0.0433,
+            "available_ha": 26.37,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 5,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.7837,
+                "slope": 1,
+                "liquefaction": 0.0266,
+                "population": 0.3461,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.4906
+            },
+            "excluded": true,
+            "available_share": 0.044,
+            "available_ha": 16.18,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 8,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.659,
+                "slope": 1,
+                "liquefaction": 0,
+                "population": 0.4742,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.8926
+            },
+            "excluded": true,
+            "available_share": 0.0424,
+            "available_ha": 6.45,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 10,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.4837,
+                "slope": 1,
+                "liquefaction": 0.412,
+                "population": 0.2759,
+                "saturation": 0.45,
+                "soil": 0.85,
+                "zoning": 0.7454
+            },
+            "excluded": true,
+            "available_share": 0.0266,
+            "available_ha": 12.52,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 11,
+            "land_use": "agricultural",
+            "scores": {
+                "flood": 0.2107,
+                "slope": 1,
+                "liquefaction": 0.9554,
+                "population": 0.102,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.6651
+            },
+            "excluded": true,
+            "available_share": 0.0221,
+            "available_ha": 4.95,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 4,
+            "land_use": "reforestation",
+            "scores": {
+                "flood": 0.4736,
+                "slope": 1,
+                "liquefaction": 0.7102,
+                "population": 0.1042,
+                "saturation": 0.1,
+                "soil": 0.7502,
+                "zoning": 0.6576
+            },
+            "excluded": true,
+            "available_share": 0.0483,
+            "available_ha": 29.41,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        },
+        {
+            "barangay_id": 11,
+            "land_use": "reforestation",
+            "scores": {
+                "flood": 0.2107,
+                "slope": 1,
+                "liquefaction": 0.9554,
+                "population": 0.102,
+                "saturation": 0.1,
+                "soil": 0.85,
+                "zoning": 0.4442
+            },
+            "excluded": true,
+            "available_share": 0.0148,
+            "available_ha": 3.31,
+            "total_pct": 0,
+            "level": "Not Suitable"
+        }
+    ],
+    "criteria": [
+        {
+            "criteria_id": 1,
+            "criteria_name": "Flood Risk",
+            "commercial_weight": "0.2500",
+            "residential_weight": "0.3500",
+            "industrial_weight": "0.3000",
+            "agricultural_weight": "0.2000",
+            "reforestation_weight": "0.1500"
+        },
+        {
+            "criteria_id": 2,
+            "criteria_name": "Slope Suitability",
+            "commercial_weight": "0.2000",
+            "residential_weight": "0.2000",
+            "industrial_weight": "0.2500",
+            "agricultural_weight": "0.1500",
+            "reforestation_weight": "0.2000"
+        },
+        {
+            "criteria_id": 3,
+            "criteria_name": "Liquefaction Risk",
+            "commercial_weight": "0.1000",
+            "residential_weight": "0.1500",
+            "industrial_weight": "0.1500",
+            "agricultural_weight": "0.0500",
+            "reforestation_weight": "0.0500"
+        },
+        {
+            "criteria_id": 4,
+            "criteria_name": "Population Density",
+            "commercial_weight": "0.2500",
+            "residential_weight": "0.1500",
+            "industrial_weight": "0.0500",
+            "agricultural_weight": "0.0000",
+            "reforestation_weight": "0.0000"
+        },
+        {
+            "criteria_id": 5,
+            "criteria_name": "Market Saturation",
+            "commercial_weight": "0.1500",
+            "residential_weight": "0.0500",
+            "industrial_weight": "0.0500",
+            "agricultural_weight": "0.0000",
+            "reforestation_weight": "0.0000"
+        },
+        {
+            "criteria_id": 6,
+            "criteria_name": "Soil Suitability",
+            "commercial_weight": "0.0500",
+            "residential_weight": "0.0500",
+            "industrial_weight": "0.1000",
+            "agricultural_weight": "0.4500",
+            "reforestation_weight": "0.4000"
+        },
+        {
+            "criteria_id": 7,
+            "criteria_name": "Zoning Compliance",
+            "commercial_weight": "0.0000",
+            "residential_weight": "0.0500",
+            "industrial_weight": "0.1000",
+            "agricultural_weight": "0.1500",
+            "reforestation_weight": "0.2000"
+        }
+    ]
+}
