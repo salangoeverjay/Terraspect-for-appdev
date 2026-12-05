@@ -1,2 +1,12 @@
-# The Laravel capstone is kept in the repo for reference; Vercel does not need it.
-laravel/
+# Never upload local secrets.
+.env*
+!.env.example
+laravel/.env*
+!laravel/.env.example
+
+# Local installs and build output of the Laravel app (Vercel installs and builds it itself).
+laravel/vendor
+laravel/node_modules
+laravel/public/build
+laravel/public/hot
+laravel/storage/logs
