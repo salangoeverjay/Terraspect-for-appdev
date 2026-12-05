@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The original Laravel capstone, kept for reference; not part of this app.
+    "laravel/**",
+    // Minified MapLibre worker copied from node_modules at build time.
+    "public/maplibre-gl-worker.mjs",
   ]),
 ]);
 

@@ -1,0 +1,705 @@
+import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { getJson } from './http.js';
+import {
+  Map, MapControls, MapMarker, MarkerContent,
+  MapPopup, MarkerTooltip, useMap, useResolvedTheme,
+} from '../../components/ui/map';
+import { PANABO, BARANGAY_COORDS, ZONING_LEGEND, fetchSuitabilitySummary, findBarangayAt } from './data.js';
+import {
+  ZoningLayer, FloodLayer, LandslideLayer, SuitabilityLayer, QueryBarangayLayer, BarangayLabelLayer, MangroveSitesLayer, MANGROVE_LEGEND,
+  FLOOD_LEGEND, LANDSLIDE_LEGEND, SUITABILITY_LEGEND, SUITABILITY_USES, MAP_VIEWS, hatchSwatch,
+} from './map-layers.jsx';
+import { Icon, Card, CardHeader, CardBody, Badge, levelStyle } from './components.jsx';
+import { ZoningQueryPanel, ZONING_QUERY_PRESETS, EMPTY_QUERY, runZoningQuery, barangayBounds } from './zoning-query.jsx';
+import { AskTheMap } from './ask-the-map.jsx';
+
+// Basemaps drawn under the TerraSpec layers. "carto" uses CARTO's light or dark map to follow the app theme.
+const BASEMAPS = {
+  osm: { label: 'Street', title: 'OpenStreetMap' },
+  satellite: { label: 'Satellite', title: 'Esri World Imagery' },
+  carto: { label: 'Light', title: 'CARTO light / dark (follows the app theme)' },
+};
+
+// maxzoom is the deepest tile level requested; deeper map zooms stretch those tiles. Esri has imagery
+// over all of Panabo at level 18, but about half the city gets "Map data not yet available" placeholder
+// tiles at level 19 (checked on a 35-point grid), so satellite stops at 18.
+const BASEMAP_SOURCES = {
+  'basemap-osm': { tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors', maxzoom: 19 },
+  'basemap-satellite': { tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attribution: 'Imagery © Esri, Maxar, Earthstar Geographics', maxzoom: 18 },
+};
+
+/**
+ * Street and Satellite share one small style (both themes): image tiles that are only shown or
+ * hidden, so switching between them never reloads the style or re-adds the TerraSpec layers, and
+ * CARTO's vector map is not downloaded under them. The tile layers start hidden, so the TerraSpec
+ * layers are drawn without waiting for basemap tiles. Glyphs are CARTO's fonts (barangay names).
+ * Light is CARTO's own vector style (light or dark with the app theme).
+ */
+const RASTER_STYLE = {
+  version: 8,
+  glyphs: 'https://tiles.basemaps.cartocdn.com/fonts/{fontstack}/{range}.pbf',
+  sources: Object.fromEntries(Object.entries(BASEMAP_SOURCES).map(([id, s]) => [id, { type: 'raster', tileSize: 256, ...s }])),
+  layers: [
+    { id: 'basemap-background', type: 'background', paint: { 'background-color': '#eef0ec' } },
+    ...Object.keys(BASEMAP_SOURCES).map(id => ({ id, type: 'raster', source: id, layout: { visibility: 'none' } })),
+  ],
+};
+const RASTER_STYLES = { light: RASTER_STYLE, dark: RASTER_STYLE };
+const CARTO_STYLES = {
+  light: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+  dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+};
+
+function BasemapLayer({ basemap }) {
+  const ctx = useMap();
+  const map = ctx?.map;
+  const ready = !!ctx?.isLoaded;
+  const theme = useResolvedTheme();
+  useEffect(() => {
+    // Nothing to switch under CARTO's own style
+    if (!map || !ready || !map.getLayer('basemap-background')) return;
+    try {
+      for (const id of Object.keys(BASEMAP_SOURCES)) map.setLayoutProperty(id, 'visibility', id === `basemap-${basemap}` ? 'visible' : 'none');
+      map.setPaintProperty('basemap-background', 'background-color', theme === 'dark' ? '#1a1c1e' : '#eef0ec');
+    } catch (e) { console.warn('BasemapLayer error', e); }
+  }, [map, ready, basemap, theme]);
+  return null;
+}
+
+const sectionLabel = { fontSize: 12, fontWeight: 500, color: 'hsl(var(--muted-foreground))', marginBottom: 6 };
+
+// Segmented control: the chosen option is filled with ink; colour stays on the map's data
+const chip = active => ({
+  flex: '1 1 auto', fontSize: 12, height: 28, padding: '0 8px', borderRadius: 6, cursor: 'pointer',
+  border: `1px solid ${active ? 'hsl(var(--foreground))' : 'hsl(var(--border))'}`,
+  background: active ? 'hsl(var(--foreground))' : 'hsl(var(--background))',
+  color: active ? 'hsl(var(--background))' : 'hsl(var(--foreground))',
+  fontWeight: 500,
+});
+
+function LegendGroup({ title, children }) {
+  return (
+    <>
+      <div style={{ fontSize: 12, fontWeight: 500, color: 'hsl(var(--muted-foreground))', marginTop: 6, marginBottom: 2 }}>{title}</div>
+      {children}
+    </>
+  );
+}
+
+function LegendItem({ label, swatch, border, note, hidden, onClick }) {
+  return (
+    <div className="row" style={{ gap: 7, cursor: 'pointer', userSelect: 'none', opacity: hidden ? 0.35 : 1, transition: 'opacity .15s' }} onClick={onClick} title={hidden ? `Show ${label}` : `Hide ${label}`}>
+      <span style={{ width: 14, height: 10, borderRadius: 2, background: swatch, border: border ? `1px solid ${border}` : 'none', flexShrink: 0, filter: hidden ? 'grayscale(1)' : 'none' }}/>
+      <span style={{ fontSize: 12.5, textDecoration: hidden ? 'line-through' : 'none' }}>{label}</span>
+      {note && <span className="muted mono" style={{ fontSize: 10, marginLeft: 'auto' }}>{note}</span>}
+    </div>
+  );
+}
+
+// Registers one map click listener for the map's lifetime; the latest callback is used on each click
+function MapClickHandler({ onMapClick }) {
+  const ctx = useMap();
+  const map = ctx?.map;
+  const callback = useRef(onMapClick);
+  callback.current = onMapClick;
+  useEffect(() => {
+    if (!map) return;
+    const handler = e => callback.current(e, map);
+    map.on('click', handler);
+    return () => map.off('click', handler);
+  }, [map]);
+  return null;
+}
+
+function FlyToHighlight({ zones }) {
+  const ctx = useMap();
+  const done = useRef(false);
+  useEffect(() => {
+    if (!ctx?.map || !ctx.isLoaded || done.current || !zones.length) return;
+    const coords = zones.map(z => BARANGAY_COORDS[z.unit_name]).filter(Boolean);
+    if (!coords.length) return;
+    done.current = true;
+    const lngs = coords.map(c => c[0]);
+    const lats = coords.map(c => c[1]);
+    ctx.map.fitBounds(
+      [[Math.min(...lngs) - 0.02, Math.min(...lats) - 0.02], [Math.max(...lngs) + 0.02, Math.max(...lats) + 0.02]],
+      { padding: 80, duration: 1200, maxZoom: 14 },
+    );
+  }, [ctx, zones]);
+  return null;
+}
+
+const USE_LABELS = {
+  commercial: 'Commercial', residential: 'Residential', industrial: 'Industrial',
+  agricultural: 'Agricultural', reforestation: 'Reforestation',
+};
+
+// Chat context for a barangay: real zoning class (if a point was clicked) and stored suitability results.
+function buildMapContext(barangay, zoning, summary) {
+  const scores = summary.find(z => z.unit_name === barangay)?.scores ?? null;
+  const parts = scores
+    ? Object.entries(USE_LABELS).filter(([k]) => scores[k]).map(([k, l]) => `${l} ${scores[k].pct}% (${scores[k].level})`)
+    : [];
+  return {
+    barangay,
+    zone: zoning?.label ?? null,
+    score: null,
+    scores,
+    selection: [
+      `Barangay ${barangay}`,
+      zoning ? `zoning ${zoning.label}` : null,
+      parts.length ? `suitability: ${parts.join(', ')}` : null,
+    ].filter(Boolean).join('; ').slice(0, 255),
+  };
+}
+
+export function MapScreen({ go, barangay, search, setSearch, highlightZones = [], setMapContext, askResult = null }) {
+  const mapRef = useRef(null);
+
+  // Opened from a barangay profile ("Show on map"): fly to that barangay
+  useEffect(() => {
+    const coords = barangay ? BARANGAY_COORDS[barangay] : null;
+    if (!coords) return;
+    const timer = setTimeout(() => mapRef.current?.flyTo({ center: coords, zoom: 14, duration: 1000 }), 600);
+    return () => clearTimeout(timer);
+  }, [barangay]);
+
+  const [summary, setSummary] = useState([]);
+  useEffect(() => {
+    fetchSuitabilitySummary().then(setSummary).catch(e => console.warn('Suitability summary error', e));
+  }, []);
+
+  const [showSearch, setShowSearch] = useState(false);
+
+  useEffect(() => { setShowSearch(!!search); }, [search]);
+  // Map view: one theme at a time (zoning by default); manual layer changes switch to 'custom'
+  const [view, setView] = useState('zoning');
+  const [layers, setLayers] = useState(MAP_VIEWS.zoning.layers);
+  const [suitUse, setSuitUse] = useState('reforestation');
+  function chooseView(key) {
+    setView(key);
+    setLayers(MAP_VIEWS[key].layers);
+    if (key === 'reforestation') zoomToStudyArea();
+  }
+
+  // Reforestation study area: barangays with verified reforestation or mangrove sites
+  const [studyArea, setStudyArea] = useState({ barangays: [], note: '' });
+  useEffect(() => {
+    getJson('/reforestation')
+      .then(json => setStudyArea(json.study_area ?? { barangays: [], note: '' }))
+      .catch(() => {});
+  }, []);
+  const reforestationView = view === 'reforestation';
+
+  async function zoomToStudyArea() {
+    const bounds = studyArea.barangays.length ? await barangayBounds(studyArea.barangays).catch(() => null) : null;
+    // Union with the mangrove sites, most of which lie seaward of the barangay boundaries
+    const [[w, s2], [e, n]] = bounds ?? [[125.6772, 7.2548], [125.7012, 7.2940]];
+    mapRef.current?.fitBounds([[Math.min(w, 125.6772), Math.min(s2, 7.2548)], [Math.max(e, 125.7012), Math.max(n, 7.2940)]], { padding: { top: 60, bottom: 90, left: 250, right: 60 }, duration: 1000 });
+  }
+  function toggleLayer(key, on) { setView('custom'); setLayers(l => ({ ...l, [key]: on })); }
+  const [basemap, setBasemap] = useState(() => {
+    try { const saved = localStorage.getItem('terraspec-basemap'); return BASEMAPS[saved] ? saved : 'osm'; } catch { return 'osm'; }
+  });
+  function chooseBasemap(key) {
+    setBasemap(key);
+    try { localStorage.setItem('terraspec-basemap', key); } catch {}
+  }
+  const [hiddenZones, setHiddenZones] = useState(new Set());
+  function toggleZone(id) { setHiddenZones(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; }); }
+  const [hiddenLevels, setHiddenLevels] = useState(new Set());
+  function toggleLevel(level) { setHiddenLevels(prev => { const n = new Set(prev); n.has(level) ? n.delete(level) : n.add(level); return n; }); }
+  const [hiddenLandslide, setHiddenLandslide] = useState(new Set());
+  function toggleLandslide(label) { setHiddenLandslide(prev => { const n = new Set(prev); n.has(label) ? n.delete(label) : n.add(label); return n; }); }
+  const [hiddenFlood, setHiddenFlood] = useState(new Set());
+  function toggleFlood(level) { setHiddenFlood(prev => { const n = new Set(prev); n.has(level) ? n.delete(level) : n.add(level); return n; }); }
+  const [selectedPoint, setSelectedPoint]     = useState(null);
+
+  // Barangay names and boundaries on top of the map (on by default, remembered per browser)
+  const [showBarangays, setShowBarangays] = useState(() => {
+    try { return localStorage.getItem('terraspec-barangay-labels') !== 'off'; } catch { return true; }
+  });
+  function toggleBarangays(on) {
+    setShowBarangays(on);
+    try { localStorage.setItem('terraspec-barangay-labels', on ? 'on' : 'off'); } catch {}
+  }
+
+  // Actual mangrove reforestation sites (on by default, remembered per browser)
+  const [showMangrove, setShowMangrove] = useState(() => {
+    try { return localStorage.getItem('terraspec-mangrove-sites') !== 'off'; } catch { return true; }
+  });
+  function toggleMangrove(on) {
+    setShowMangrove(on);
+    try { localStorage.setItem('terraspec-mangrove-sites', on ? 'on' : 'off'); } catch {}
+  }
+  const [hiddenMangrove, setHiddenMangrove] = useState(new Set());
+  function toggleMangroveStatus(status) { setHiddenMangrove(prev => { const n = new Set(prev); n.has(status) ? n.delete(status) : n.add(status); return n; }); }
+  function zoomToMangroveSites() {
+    mapRef.current?.fitBounds([[125.6772, 7.2548], [125.7012, 7.2940]], { padding: { top: 60, bottom: 90, left: 250, right: 60 }, duration: 1000 });
+  }
+
+  // Zoning query: filters, last result and the barangays it outlines on the map
+  const [queryOpen, setQueryOpen] = useState(false);
+  // On a phone the Layers panel starts folded so the map stays visible
+  const [layersOpen, setLayersOpen] = useState(() => window.innerWidth > 900);
+  const [queryFilters, setQueryFilters] = useState(EMPTY_QUERY);
+  const [queryResult, setQueryResult] = useState(null);
+  const [queryLoading, setQueryLoading] = useState(false);
+  const queryRequest = useRef(0);
+  const [queryError, setQueryError] = useState(null);
+  const queryNames = useMemo(() => queryResult?.by_barangay.map(b => b.barangay) ?? [], [queryResult]);
+  // Zoning is faded under other themes, but not while a query shows its hazard on top of it
+  const zoningFaded = layers.suitability || ((layers.flood || layers.landslide) && !queryResult);
+
+  async function fitBarangays(names) {
+    const bounds = names.length ? await barangayBounds(names).catch(() => null) : null;
+    if (bounds) mapRef.current?.fitBounds(bounds, { padding: { top: 60, bottom: 90, left: 250, right: 390 }, duration: 1000, maxZoom: 15 });
+  }
+
+  async function runQuery(filters = queryFilters) {
+    // Only the latest query may update the map: an earlier one finishing late is ignored
+    const request = ++queryRequest.current;
+    setQueryLoading(true);
+    setQueryError(null);
+    try {
+      const result = await runZoningQuery(filters);
+      if (request !== queryRequest.current) return;
+      setQueryResult(result);
+      // Show the queried zoning classes, with the hazard class the condition refers to
+      const flood = ['flood', 'hazard_free'].includes(filters.hazard);
+      const landslide = ['landslide', 'hazard_free'].includes(filters.hazard);
+      setView('custom');
+      setLayers({ zoning: true, suitability: false, flood, landslide });
+      setHiddenZones(new Set(filters.zones.length ? ZONING_LEGEND.map(z => z.id).filter(id => !filters.zones.includes(id)) : []));
+      setHiddenFlood(new Set(FLOOD_LEGEND.map(l => l.val).filter(v => v !== 'Very High')));
+      setHiddenLandslide(new Set(LANDSLIDE_LEGEND.map(l => l.val).filter(v => v !== 'High')));
+      fitBarangays(result.by_barangay.map(b => b.barangay));
+    } catch {
+      if (request === queryRequest.current) setQueryError('Could not run the zoning query.');
+    } finally {
+      if (request === queryRequest.current) setQueryLoading(false);
+    }
+  }
+
+  function runPreset(preset) {
+    const filters = { ...EMPTY_QUERY, ...preset.filters };
+    setQueryOpen(true);
+    setQueryFilters(filters);
+    runQuery(filters);
+  }
+
+  // Leave query mode: a query still running is cancelled so its late answer cannot reapply its filters
+  function dropQueryResult() {
+    queryRequest.current++;
+    setQueryLoading(false);
+    setQueryResult(null);
+  }
+
+  // Apply map filters extracted by the AI from a plain-language question (validated on the server)
+  function applyAskResult(result) {
+    if (result.view === 'suitability') {
+      dropQueryResult();
+      chooseView('suitability');
+      if (result.land_use) setSuitUse(result.land_use);
+      return;
+    }
+    if (result.view === 'reforestation') {
+      dropQueryResult();
+      chooseView('reforestation');
+      return;
+    }
+    if (result.action === 'query') {
+      const filters = {
+        ...EMPTY_QUERY,
+        zones: result.filters.zones,
+        barangays: result.filters.barangays.map(b => b.id),
+        hazard: result.filters.hazard,
+        minArea: result.filters.min_area_ha ?? '',
+      };
+      setQueryOpen(true);
+      setQueryFilters(filters);
+      runQuery(filters);
+      return;
+    }
+    dropQueryResult();
+    chooseView(result.view);
+  }
+
+  // A question asked in the AI Assistant chat ("Show on map"): apply its filters after the map loads
+  useEffect(() => {
+    if (!askResult?.understood) return;
+    const timer = setTimeout(() => applyAskResult(askResult), 700);
+    return () => clearTimeout(timer);
+  }, [askResult]);
+
+  function clearQuery() {
+    setQueryFilters(EMPTY_QUERY);
+    dropQueryResult();
+    setQueryError(null);
+    chooseView('zoning');
+    setHiddenZones(new Set());
+    setHiddenFlood(new Set());
+    setHiddenLandslide(new Set());
+  }
+
+  const summaryRef = useRef(summary);
+  summaryRef.current = summary;
+
+  async function handleMapClick(e, map) {
+    const [lng, lat] = [e.lngLat?.lng ?? 0, e.lngLat?.lat ?? 0];
+
+    // Zoning class under the click, from the rendered Integrated Zoning Map layer
+    const zoningFeature = map.getLayer('zoning-fill')
+      ? map.queryRenderedFeatures(e.point, { layers: ['zoning-fill'] })[0]
+      : null;
+    const zoning = zoningFeature ? ZONING_LEGEND.find(z => z.id === zoningFeature.properties.zone) ?? null : null;
+
+    // Mangrove reforestation site under the click (most lie seaward of the barangay boundaries)
+    const siteFeature = map.getLayer('mangrove-fill')
+      ? map.queryRenderedFeatures(e.point, { layers: ['mangrove-fill'] })[0]
+      : null;
+    const site = siteFeature ? siteFeature.properties : null;
+
+    // Barangay containing the click (PSA boundaries), or the barangay the site belongs to
+    const barangay = (await findBarangayAt(lng, lat).catch(() => null)) ?? site?.barangay ?? null;
+    const scores = summaryRef.current.find(z => z.unit_name === barangay)?.scores ?? null;
+
+    setSelectedPoint({ coords: [lng, lat], barangay, zoning, scores, site });
+    if (setMapContext && barangay) {
+      setMapContext(buildMapContext(barangay, zoning, summaryRef.current));
+    }
+  }
+
+
+  const filteredBarangays = useMemo(() => {
+    if (!search) return [];
+    const q = search.toLowerCase();
+    return PANABO.barangays.filter(b => b.toLowerCase().includes(q) && BARANGAY_COORDS[b]).slice(0, 4);
+  }, [search]);
+  const hasResults = filteredBarangays.length > 0;
+
+  return (
+    <div style={{ position: 'relative', height: '100%', overflow: 'hidden' }}>
+      {/* Map fills full area */}
+      <div style={{ position: 'absolute', inset: 0 }}>
+        <Map ref={mapRef} styles={basemap === 'carto' ? CARTO_STYLES : RASTER_STYLES}center={[125.6847, 7.307]} zoom={12.5} minZoom={10} maxZoom={18} className="h-full w-full">
+          <MapControls showCompass showFullscreen position="top-right"/>
+          <BasemapLayer basemap={basemap}/>
+          <MapClickHandler onMapClick={handleMapClick}/>
+          <ZoningLayer visible={layers.zoning} hiddenZones={hiddenZones} faded={zoningFaded}/>
+          <SuitabilityLayer visible={layers.suitability} use={suitUse} hiddenLevels={hiddenLevels}/>
+          <LandslideLayer visible={layers.landslide} hiddenLandslide={hiddenLandslide}/>
+          <FloodLayer visible={layers.flood} hiddenFlood={hiddenFlood}/>
+          <QueryBarangayLayer names={queryNames}/>
+          <MangroveSitesLayer visible={showMangrove || reforestationView} hiddenStatuses={hiddenMangrove}/>
+          <BarangayLabelLayer visible={showBarangays || reforestationView} only={reforestationView ? studyArea.barangays : null}/>
+          {highlightZones.length > 0 && <FlyToHighlight zones={highlightZones}/>}
+          {highlightZones.map((z, i) => {
+            const coords = BARANGAY_COORDS[z.unit_name];
+            if (!coords) return null;
+            const color = levelStyle(z.suitability_level).hex;
+            return (
+              <MapMarker key={z.zone_unit_id} longitude={coords[0]} latitude={coords[1]}>
+                <MarkerContent className="translate-y-[-12px]">
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                    <div style={{
+                      background: color, color: 'white',
+                      padding: '3px 9px', borderRadius: 999, fontSize: 11, fontWeight: 700,
+                      boxShadow: `0 2px 8px ${color}66`,
+                      display: 'flex', alignItems: 'center', gap: 5,
+                      whiteSpace: 'nowrap',
+                    }}>
+                      <span style={{ opacity: 0.8, fontSize: 10 }}>#{i + 1}</span>
+                      <span>{z.unit_name}</span>
+                      <span style={{ opacity: 0.9 }}>{z.total_pct}%</span>
+                    </div>
+                    <div style={{
+                      width: 12, height: 12, borderRadius: '50%',
+                      background: color, border: '2.5px solid white',
+                      boxShadow: `0 0 0 6px ${color}33`,
+                    }}/>
+                  </div>
+                </MarkerContent>
+                <MarkerTooltip>{z.unit_name} · {z.suitability_level} · {z.total_pct}%</MarkerTooltip>
+              </MapMarker>
+            );
+          })}
+          <MapMarker longitude={125.6847} latitude={7.307}>
+            <MarkerContent className="translate-y-[-8px]">
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                <span style={{ background: 'hsl(var(--brand))', color: 'white', padding: '2px 10px', borderRadius: 999, fontSize: 12, fontWeight: 600 }}>Panabo City</span>
+                <div style={{ width: 14, height: 14, borderRadius: '50%', background: 'hsl(var(--brand))', border: '3px solid white', boxShadow: '0 0 0 8px hsl(162 47% 39% / 0.2)' }}/>
+              </div>
+            </MarkerContent>
+            <MarkerTooltip>Panabo City, Davao del Norte</MarkerTooltip>
+          </MapMarker>
+          {selectedPoint && (
+            <MapMarker longitude={selectedPoint.coords[0]} latitude={selectedPoint.coords[1]}>
+              <MarkerContent>
+                <div style={{ width: 12, height: 12, borderRadius: '50%', background: 'white', border: '2px solid hsl(var(--foreground))', boxShadow: '0 2px 6px rgba(0,0,0,0.3)' }}/>
+              </MarkerContent>
+            </MapMarker>
+          )}
+          {/* Details open immediately at the clicked point */}
+          {selectedPoint && (
+            <MapPopup
+              key={selectedPoint.coords.join(',')}
+              longitude={selectedPoint.coords[0]}
+              latitude={selectedPoint.coords[1]}
+              closeButton
+              onClose={() => setSelectedPoint(null)}
+            >
+                <div className="card" style={{ minWidth: 180, boxShadow: 'var(--shadow-float)' }}>
+                  <CardBody>
+                    <div style={{ fontSize: 12.5, fontWeight: 600, marginBottom: 2 }}>{selectedPoint.barangay ?? 'Outside Panabo City'}</div>
+                    <div className="muted mono" style={{ fontSize: 11, marginBottom: 6 }}>{selectedPoint.coords[1].toFixed(5)}, {selectedPoint.coords[0].toFixed(5)}</div>
+                    {selectedPoint.site && (() => {
+                      const site = selectedPoint.site;
+                      const status = MANGROVE_LEGEND.find(l => l.val === site.status);
+                      return (
+                        <div style={{ borderLeft: `3px solid ${status?.hex ?? '#6b7280'}`, paddingLeft: 8, marginBottom: 8 }}>
+                          <div style={{ fontSize: 12, fontWeight: 600 }}>{site.name}</div>
+                          <div style={{ fontSize: 11.5 }}>
+                            {status?.label.replace(/ \(.*\)/, '') ?? site.status}
+                            {site.year && site.year !== 'null' ? ` · ${site.year}` : ''}
+                            {site.adopter && site.adopter !== 'null' ? ` · adopted by ${site.adopter}` : ''}
+                          </div>
+                          <div className="muted" style={{ fontSize: 11 }}>
+                            {Number(site.area_ha).toFixed(2)} ha mangrove site · {Math.round(site.mangrove_zone_share * 100)}% in Mangrove sub-zone
+                          </div>
+                        </div>
+                      );
+                    })()}
+                    {selectedPoint.zoning && (
+                      <div className="row" style={{ gap: 6, fontSize: 11.5, marginBottom: 6 }}>
+                        <span style={{ width: 10, height: 10, borderRadius: 2, background: selectedPoint.zoning.hex, flexShrink: 0 }}/>
+                        <span>Zoning: {selectedPoint.zoning.label}</span>
+                      </div>
+                    )}
+                    {selectedPoint.scores ? (
+                      <>
+                        <div className="muted" style={{ fontSize: 12, fontWeight: 500, marginBottom: 3 }}>Barangay suitability (AHP-WLC)</div>
+                        {Object.entries(USE_LABELS).filter(([k]) => selectedPoint.scores[k]).map(([k, label]) => (
+                          <div key={k} className="row-between" style={{ fontSize: 11.5, gap: 10 }}>
+                            <span>{label}</span>
+                            <span className="mono" style={{ color: levelStyle(selectedPoint.scores[k].level).hex }}>{selectedPoint.scores[k].pct}%</span>
+                          </div>
+                        ))}
+                      </>
+                    ) : (
+                      <div className="muted" style={{ fontSize: 11.5 }}>No suitability results for this location.</div>
+                    )}
+                    {selectedPoint.barangay && go && (
+                      <button
+                        onClick={() => go('barangays', { barangay: selectedPoint.barangay })}
+                        style={{ marginTop: 8, width: '100%', fontSize: 11.5, padding: '4px 8px', borderRadius: 6, border: '1px solid hsl(var(--border))', background: 'hsl(var(--background))', color: 'hsl(var(--foreground))', cursor: 'pointer', fontWeight: 500 }}
+                      >
+                        View barangay profile
+                      </button>
+                    )}
+                  </CardBody>
+                </div>
+            </MapPopup>
+          )}
+        </Map>
+      </div>
+
+      {/* Ask the map: plain-language question -> AI-extracted map filters */}
+      <div style={{ position: 'absolute', top: 12, left: '50%', transform: 'translateX(-50%)', zIndex: 31, width: queryOpen ? 'min(440px, calc(100% - 780px))' : 'min(560px, calc(100% - 520px))', minWidth: 300, transition: 'width .2s', display: 'flex', justifyContent: 'center' }}>
+        <AskTheMap onResult={applyAskResult} initialResult={askResult}/>
+      </div>
+
+      {/* AI Recommendations banner */}
+      {highlightZones.length > 0 && (
+        <div style={{
+          position: 'absolute', top: 104, left: '50%', transform: 'translateX(-50%)',
+          zIndex: 30, display: 'flex', alignItems: 'center', gap: 8,
+          background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))',
+          borderRadius: 10, padding: '8px 14px', boxShadow: 'var(--shadow-float)',
+          fontSize: 12.5, whiteSpace: 'nowrap', maxWidth: 'calc(100% - 32px)', overflow: 'hidden', textOverflow: 'ellipsis',
+        }}>
+          <Icon name="bot" size={13} style={{ color: 'hsl(var(--muted-foreground))' }}/>
+          <span style={{ fontWeight: 600 }}>AI recommendations</span>
+          <span className="muted">·</span>
+          {highlightZones.map((z, i) => (
+            <span key={z.zone_unit_id} style={{ fontWeight: 500 }}>
+              {i > 0 && <span className="muted" style={{ marginRight: 4 }}>·</span>}
+              {z.unit_name}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Search results dropdown – fixed so it aligns with topbar search bar */}
+      {showSearch && hasResults && (
+        <div style={{ position: 'fixed', top: 44, left: '50%', transform: 'translateX(-50%)', width: 548, maxWidth: '40%', zIndex: 50 }}>
+          <Card style={{ boxShadow: 'var(--shadow-float)', overflow: 'hidden' }}>
+            <div style={{ maxHeight: 260, overflowY: 'auto' }}>
+              {filteredBarangays.length > 0 && (
+                <>
+                  <div style={{ padding: '8px 14px 2px', fontSize: 12, fontWeight: 500, color: 'hsl(var(--muted-foreground))' }}>Barangays</div>
+                  {filteredBarangays.map(b => (
+                    <div key={b} className="row" style={{ padding: '8px 14px', gap: 10, cursor: 'pointer' }}
+                      onClick={() => {
+                        const coords = BARANGAY_COORDS[b];
+                        mapRef.current?.flyTo({ center: coords, zoom: 14, duration: 1000 });
+                        setSearch(''); setShowSearch(false);
+                      }}>
+                      <Icon name="home" size={14} style={{ color: 'hsl(var(--muted-foreground))', flexShrink: 0 }}/>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 13, fontWeight: 500 }}>{b}</div>
+                        <div className="muted" style={{ fontSize: 11.5 }}>Panabo City</div>
+                      </div>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {/* Zoning query: open the panel or run a preset query – bottom center of map */}
+      <div style={{ position: 'absolute', bottom: 52, left: '50%', transform: 'translateX(-50%)', zIndex: 11 }}>
+        <div className="row" style={{ gap: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
+          <button className={`chip${queryOpen ? ' active' : ''}`} onClick={() => setQueryOpen(o => !o)} style={{ background: queryOpen ? undefined : 'hsl(var(--card))', fontWeight: 500, boxShadow: 'var(--shadow-float)' }}>
+            <Icon name="filter" size={12}/> Zoning query
+          </button>
+          {ZONING_QUERY_PRESETS.map(preset => (
+            <button key={preset.label} className="chip map-phone-hide" onClick={() => runPreset(preset)} style={{ background: 'hsl(var(--card))', boxShadow: 'var(--shadow-float)' }}>{preset.label}</button>
+          ))}
+        </div>
+      </div>
+
+      {queryOpen && (
+        <div style={{ position: 'absolute', top: 16, right: 56, bottom: 96, width: 320, maxWidth: 'calc(100% - 72px)', zIndex: 12, display: 'flex', flexDirection: 'column', pointerEvents: 'none' }}>
+          <div style={{ pointerEvents: 'auto', display: 'flex', flexDirection: 'column', maxHeight: '100%' }}>
+            <ZoningQueryPanel
+              filters={queryFilters}
+              setFilters={setQueryFilters}
+              result={queryResult}
+              loading={queryLoading}
+              error={queryError}
+              onRun={() => runQuery()}
+              onClear={clearQuery}
+              onClose={() => setQueryOpen(false)}
+              onFocusBarangay={name => fitBarangays([name])}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Layers panel – left; anchored from bottom so legends stay visible */}
+      <div style={{ position: 'absolute', left: 16, bottom: 110, width: 210, maxWidth: 'calc(100% - 32px)', zIndex: 10 }}>
+        <Card style={{ boxShadow: 'var(--shadow-float)' }}>
+          <CardHeader style={{ padding: 0, borderBottom: layersOpen ? undefined : 'none' }}>
+            <button onClick={() => setLayersOpen(o => !o)} aria-expanded={layersOpen} className="row" style={{ gap: 8, width: '100%', padding: '10px 14px', background: 'none', border: 'none', color: 'inherit', textAlign: 'left' }}>
+              <Icon name="layers" size={14} style={{ color: 'hsl(var(--muted-foreground))' }}/>
+              <span style={{ fontSize: 13.5, fontWeight: 600, flex: 1 }}>Layers</span>
+              <Icon name="chevronDown" size={14} style={{ color: 'hsl(var(--muted-foreground))', transform: layersOpen ? 'rotate(180deg)' : 'none', transition: 'transform .15s' }}/>
+            </button>
+          </CardHeader>
+          {layersOpen && (<CardBody style={{ padding: '10px 14px', maxHeight: '60vh', overflowY: 'auto' }}>
+            <div style={sectionLabel}>Basemap</div>
+            <div className="row" style={{ gap: 4, marginBottom: 12 }}>
+              {Object.entries(BASEMAPS).map(([key, def]) => (
+                <button
+                  key={key}
+                  onClick={() => chooseBasemap(key)}
+                  title={def.title}
+                  style={{ ...chip(basemap === key), flex: 1 }}
+                >
+                  {def.label}
+                </button>
+              ))}
+            </div>
+            <div style={sectionLabel}>View</div>
+            <div className="row" style={{ gap: 4, flexWrap: 'wrap', marginBottom: 8 }}>
+              {Object.entries(MAP_VIEWS).map(([key, def]) => (
+                <button key={key} onClick={() => chooseView(key)} style={chip(view === key)}>{def.label}</button>
+              ))}
+            </div>
+            {layers.suitability && (
+              <select className="input" value={suitUse} onChange={e => setSuitUse(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', fontSize: 12, marginBottom: 8 }}>
+                {Object.entries(SUITABILITY_USES).map(([k, label]) => <option key={k} value={k}>{label} suitability</option>)}
+              </select>
+            )}
+            <div className="stack" style={{ gap: 6, marginBottom: 12 }}>
+              {[['zoning', 'Zoning ordinance'], ['suitability', 'Suitability'], ['landslide', 'Landslide hazard'], ['flood', 'Flood hazard']].map(([k, label]) => (
+                <label key={k} className="row" style={{ gap: 8, cursor: 'pointer', userSelect: 'none', fontSize: 12.5 }}>
+                  <input type="checkbox" checked={layers[k]} onChange={e => toggleLayer(k, e.target.checked)} style={{ accentColor: 'hsl(var(--foreground))' }}/>
+                  <span>{label}</span>
+                </label>
+              ))}
+              <label className="row" style={{ gap: 8, cursor: 'pointer', userSelect: 'none', fontSize: 12.5 }}>
+                <input type="checkbox" checked={showBarangays} onChange={e => toggleBarangays(e.target.checked)} style={{ accentColor: 'hsl(var(--foreground))' }}/>
+                <span>Barangay names</span>
+              </label>
+              <label className="row" style={{ gap: 8, cursor: 'pointer', userSelect: 'none', fontSize: 12.5 }}>
+                <input type="checkbox" checked={showMangrove} onChange={e => toggleMangrove(e.target.checked)} style={{ accentColor: 'hsl(var(--foreground))' }}/>
+                <span>Mangrove sites</span>
+              </label>
+            </div>
+            <div className="separator"/>
+            <div style={{ ...sectionLabel, margin: '10px 0 7px' }}>Legend · click to toggle</div>
+            <div className="stack" style={{ gap: 5 }}>
+              {layers.flood && (
+                <LegendGroup title="Flood hazard (MGB 2020)">
+                  {FLOOD_LEGEND.map(item => (
+                    <LegendItem key={item.val} label={item.label} swatch={hatchSwatch(item.hex)} border={item.hex} hidden={hiddenFlood.has(item.val)} onClick={() => toggleFlood(item.val)}/>
+                  ))}
+                </LegendGroup>
+              )}
+              {layers.landslide && (
+                <LegendGroup title="Landslide hazard (MGB 2020)">
+                  {LANDSLIDE_LEGEND.map(item => (
+                    <LegendItem key={item.val} label={item.label} swatch={hatchSwatch(item.hex, true)} border={item.hex} hidden={hiddenLandslide.has(item.val)} onClick={() => toggleLandslide(item.val)}/>
+                  ))}
+                </LegendGroup>
+              )}
+              {layers.suitability && (
+                <LegendGroup title={`${SUITABILITY_USES[suitUse]} suitability (AHP-WLC)`}>
+                  {SUITABILITY_LEGEND.map(item => (
+                    <LegendItem
+                      key={item.label} label={item.label} swatch={item.hex}
+                      note={`${summary.filter(z => z.scores?.[suitUse]?.level === item.label).length} brgy`}
+                      hidden={hiddenLevels.has(item.label)} onClick={() => toggleLevel(item.label)}
+                    />
+                  ))}
+                </LegendGroup>
+              )}
+              {reforestationView && studyArea.note && (
+                <div className="muted" style={{ fontSize: 11, lineHeight: 1.45, marginBottom: 4 }}>{studyArea.note}</div>
+              )}
+              {(showMangrove || reforestationView) && (
+                <LegendGroup title="Mangrove reforestation sites">
+                  {MANGROVE_LEGEND.map(item => (
+                    <LegendItem key={item.val} label={item.label} swatch={item.hex} hidden={hiddenMangrove.has(item.val)} onClick={() => toggleMangroveStatus(item.val)}/>
+                  ))}
+                  <button onClick={zoomToMangroveSites} style={{ alignSelf: 'flex-start', fontSize: 11, padding: 0, marginTop: 2, border: 'none', background: 'none', color: 'hsl(var(--brand))', cursor: 'pointer', fontWeight: 600 }}>
+                    Zoom to sites →
+                  </button>
+                </LegendGroup>
+              )}
+              {layers.zoning && (
+                <LegendGroup title={`Zoning 2020-2029${zoningFaded ? ' (faded)' : ''}`}>
+                  {ZONING_LEGEND.map(z => (
+                    <LegendItem key={z.id} label={z.label} swatch={z.hex} note={z.id} hidden={hiddenZones.has(z.id)} onClick={() => toggleZone(z.id)}/>
+                  ))}
+                </LegendGroup>
+              )}
+              {!Object.values(layers).some(Boolean) && !reforestationView && <div className="muted" style={{ fontSize: 11.5 }}>No layers shown. Pick a view above.</div>}
+            </div>
+          </CardBody>)}
+        </Card>
+      </div>
+
+      {/* Scale indicator */}
+      <div style={{ position: 'absolute', bottom: 16, left: 16, zIndex: 10 }}>
+        <Badge variant="outline" style={{ background: 'hsl(var(--background))' }}>
+          <Icon name="info" size={11}/>&nbsp;Lat 7.3088° · Lng 125.6841° · 1:8,000
+        </Badge>
+      </div>
+    </div>
+  );
+}
