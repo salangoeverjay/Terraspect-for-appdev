@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-brand-50: #f0f7f1;
+  --color-brand-100: #dcefe0;
+  --color-brand-600: #2f7a45;
+  --color-brand-700: #24603a;
+  --color-brand-800: #1c4a2d;
+  --color-brand-900: #133220;
+  --color-ink: #1d2a22;
+  --color-muted: #5b6b61;
+  --color-line: #dfe6e0;
+  --color-paper: #f7f9f6;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@utility field {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-[15px] outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-100;
+}
+
+@utility label {
+  @apply mb-1 block text-sm font-medium text-ink;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand-700 text-white hover:bg-brand-800;
+}
+
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:bg-brand-50;
+}
+
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+}
+
+@utility card {
+  @apply rounded-xl border border-line bg-white;
+}
