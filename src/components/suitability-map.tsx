@@ -27,6 +27,8 @@ export function SuitabilityMap({ barangays, landUseLabel }: { barangays: MapBara
     if (!container.current) {
       return;
     }
+    // The worker is copied into public/ by scripts/copy-maplibre-worker.mjs.
+    maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
     const instance = new maplibregl.Map({
       container: container.current,
       style: BASEMAP,

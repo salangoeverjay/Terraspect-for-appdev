@@ -44,3 +44,6 @@ next-env.d.ts
 # deployment and CLI state
 .vercel
 supabase/.temp
+
+# copied from node_modules at dev/build time
+public/maplibre-gl-worker.mjs
