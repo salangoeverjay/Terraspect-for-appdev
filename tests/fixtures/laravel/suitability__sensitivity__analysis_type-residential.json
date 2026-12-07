@@ -1,0 +1,413 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/sensitivity",
+    "query": {
+      "analysis_type": "residential"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "analysis_type": "residential",
+      "eligible_units": 30,
+      "total_area_ha": 5291.76,
+      "steps": [
+        -0.2,
+        -0.1,
+        0.1,
+        0.2
+      ],
+      "criteria": [
+        {
+          "criterion": "Flood Risk",
+          "base_weight": 0.35,
+          "max_area_changed_pct": 7.9,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.28,
+              "units_changed": 2,
+              "area_changed_ha": 152.97,
+              "area_changed_pct": 2.9,
+              "spearman": 0.97,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Kauswagan",
+                "New Malaga"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.315,
+              "units_changed": 2,
+              "area_changed_ha": 152.97,
+              "area_changed_pct": 2.9,
+              "spearman": 0.989,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Kauswagan",
+                "New Malaga"
+              ]
+            },
+            {
+              "step": 0.1,
+              "weight": 0.385,
+              "units_changed": 1,
+              "area_changed_ha": 193.44,
+              "area_changed_pct": 3.7,
+              "spearman": 0.997,
+              "top5_overlap": 4,
+              "changed_units": [
+                "San Pedro"
+              ]
+            },
+            {
+              "step": 0.2,
+              "weight": 0.42,
+              "units_changed": 3,
+              "area_changed_ha": 419.99,
+              "area_changed_pct": 7.9,
+              "spearman": 0.991,
+              "top5_overlap": 4,
+              "changed_units": [
+                "Katipunan",
+                "Santo Nino",
+                "San Pedro"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Slope Suitability",
+          "base_weight": 0.2,
+          "max_area_changed_pct": 8.3,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.16,
+              "units_changed": 4,
+              "area_changed_ha": 437.71,
+              "area_changed_pct": 8.3,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Kauswagan",
+                "New Malaga",
+                "Santo Nino",
+                "San Pedro"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.18,
+              "units_changed": 2,
+              "area_changed_ha": 218.97,
+              "area_changed_pct": 4.1,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": [
+                "New Malaga",
+                "San Pedro"
+              ]
+            },
+            {
+              "step": 0.1,
+              "weight": 0.22,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.24,
+              "units_changed": 1,
+              "area_changed_ha": 135.25,
+              "area_changed_pct": 2.6,
+              "spearman": 0.988,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Katipunan"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Liquefaction Risk",
+          "base_weight": 0.15,
+          "max_area_changed_pct": 4.1,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.12,
+              "units_changed": 2,
+              "area_changed_ha": 218.97,
+              "area_changed_pct": 4.1,
+              "spearman": 0.997,
+              "top5_overlap": 5,
+              "changed_units": [
+                "New Malaga",
+                "San Pedro"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.135,
+              "units_changed": 2,
+              "area_changed_ha": 218.97,
+              "area_changed_pct": 4.1,
+              "spearman": 0.998,
+              "top5_overlap": 5,
+              "changed_units": [
+                "New Malaga",
+                "San Pedro"
+              ]
+            },
+            {
+              "step": 0.1,
+              "weight": 0.165,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.985,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.18,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.98,
+              "top5_overlap": 5,
+              "changed_units": []
+            }
+          ]
+        },
+        {
+          "criterion": "Population Density",
+          "base_weight": 0.15,
+          "max_area_changed_pct": 6.5,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.12,
+              "units_changed": 2,
+              "area_changed_ha": 165.26,
+              "area_changed_pct": 3.1,
+              "spearman": 0.992,
+              "top5_overlap": 4,
+              "changed_units": [
+                "Katipunan",
+                "Tibungol"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.135,
+              "units_changed": 1,
+              "area_changed_ha": 135.25,
+              "area_changed_pct": 2.6,
+              "spearman": 0.996,
+              "top5_overlap": 4,
+              "changed_units": [
+                "Katipunan"
+              ]
+            },
+            {
+              "step": 0.1,
+              "weight": 0.165,
+              "units_changed": 3,
+              "area_changed_ha": 346.41,
+              "area_changed_pct": 6.5,
+              "spearman": 0.995,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Kauswagan",
+                "New Malaga",
+                "San Pedro"
+              ]
+            },
+            {
+              "step": 0.2,
+              "weight": 0.18,
+              "units_changed": 3,
+              "area_changed_ha": 346.41,
+              "area_changed_pct": 6.5,
+              "spearman": 0.992,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Kauswagan",
+                "New Malaga",
+                "San Pedro"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Market Saturation",
+          "base_weight": 0.05,
+          "max_area_changed_pct": 3.7,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.04,
+              "units_changed": 1,
+              "area_changed_ha": 25.53,
+              "area_changed_pct": 0.5,
+              "spearman": 0.994,
+              "top5_overlap": 5,
+              "changed_units": [
+                "New Malaga"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.045,
+              "units_changed": 1,
+              "area_changed_ha": 25.53,
+              "area_changed_pct": 0.5,
+              "spearman": 0.997,
+              "top5_overlap": 5,
+              "changed_units": [
+                "New Malaga"
+              ]
+            },
+            {
+              "step": 0.1,
+              "weight": 0.055,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.06,
+              "units_changed": 1,
+              "area_changed_ha": 193.44,
+              "area_changed_pct": 3.7,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": [
+                "San Pedro"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Soil Suitability",
+          "base_weight": 0.05,
+          "max_area_changed_pct": 0.5,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.04,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": -0.1,
+              "weight": 0.045,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.055,
+              "units_changed": 1,
+              "area_changed_ha": 25.53,
+              "area_changed_pct": 0.5,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": [
+                "New Malaga"
+              ]
+            },
+            {
+              "step": 0.2,
+              "weight": 0.06,
+              "units_changed": 1,
+              "area_changed_ha": 25.53,
+              "area_changed_pct": 0.5,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": [
+                "New Malaga"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Zoning Compliance",
+          "base_weight": 0.05,
+          "max_area_changed_pct": 0,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.04,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": -0.1,
+              "weight": 0.045,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.055,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.06,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.997,
+              "top5_overlap": 5,
+              "changed_units": []
+            }
+          ]
+        }
+      ],
+      "max_area_changed_pct": 8.3,
+      "max_area_changed_pct_at_10": 6.5,
+      "rank_comparable": true,
+      "min_spearman": 0.97,
+      "most_sensitive": "Slope Suitability",
+      "robust": false,
+      "robust_at_10": false
+    },
+    "study_area": null
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/rankings",
+    "query": {
+      "analysis_type": "reforestation"
+    }
+  },
+  "status": 200,
+  "body": {
+    "analysis_type": "reforestation",
+    "count": 2,
+    "avg_score": 0,
+    "avg_level": "Not Suitable",
+    "classes": [
+      {
+        "level": "Highly Suitable",
+        "min": 0.75
+      },
+      {
+        "level": "Moderately Suitable",
+        "min": 0.5
+      },
+      {
+        "level": "Low Suitability",
+        "min": 0.25
+      },
+      {
+        "level": "Not Suitable",
+        "min": 0
+      }
+    ],
+    "study_area": {
+      "barangays": [
+        "J.P. Laurel",
+        "San Pedro"
+      ],
+      "note": "Reforestation study area: J.P. Laurel and San Pedro (barangays with mapped reforestation or mangrove sites, including proposed ones). Other barangays are not part of the reforestation study."
+    },
+    "data": [
+      {
+        "rank": 1,
+        "zone_unit_id": 4,
+        "unit_name": "J.P. Laurel",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "population_density": "1553.00",
+        "total_score": 0,
+        "total_pct": 0,
+        "suitability_level": "Not Suitable",
+        "flood_score": 0.4736,
+        "slope_score": 1,
+        "soil_score": 0.7502,
+        "liquefaction_score": 0.7102,
+        "population_score": 0.1042,
+        "saturation_score": 0.1,
+        "zoning_score": 0.6576,
+        "applied_weights": {
+          "Flood Risk": 0.15,
+          "Slope Suitability": 0.2,
+          "Liquefaction Risk": 0.05,
+          "Population Density": 0,
+          "Market Saturation": 0,
+          "Soil Suitability": 0.4,
+          "Zoning Compliance": 0.2
+        }
+      },
+      {
+        "rank": 2,
+        "zone_unit_id": 11,
+        "unit_name": "San Pedro",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "population_density": "1521.00",
+        "total_score": 0,
+        "total_pct": 0,
+        "suitability_level": "Not Suitable",
+        "flood_score": 0.2107,
+        "slope_score": 1,
+        "soil_score": 0.85,
+        "liquefaction_score": 0.9554,
+        "population_score": 0.102,
+        "saturation_score": 0.1,
+        "zoning_score": 0.4442,
+        "applied_weights": {
+          "Flood Risk": 0.15,
+          "Slope Suitability": 0.2,
+          "Liquefaction Risk": 0.05,
+          "Population Density": 0,
+          "Market Saturation": 0,
+          "Soil Suitability": 0.4,
+          "Zoning Compliance": 0.2
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/sensitivity",
+    "query": {
+      "analysis_type": "commercial"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "analysis_type": "commercial",
+      "eligible_units": 30,
+      "total_area_ha": 5291.76,
+      "steps": [
+        -0.2,
+        -0.1,
+        0.1,
+        0.2
+      ],
+      "criteria": [
+        {
+          "criterion": "Flood Risk",
+          "base_weight": 0.25,
+          "max_area_changed_pct": 0,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.2,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.99,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": -0.1,
+              "weight": 0.225,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.998,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.275,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.998,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.3,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.994,
+              "top5_overlap": 5,
+              "changed_units": []
+            }
+          ]
+        },
+        {
+          "criterion": "Slope Suitability",
+          "base_weight": 0.2,
+          "max_area_changed_pct": 7.5,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.16,
+              "units_changed": 1,
+              "area_changed_ha": 395.99,
+              "area_changed_pct": 7.5,
+              "spearman": 0.996,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Cagangohan"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.18,
+              "units_changed": 1,
+              "area_changed_ha": 395.99,
+              "area_changed_pct": 7.5,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Cagangohan"
+              ]
+            },
+            {
+              "step": 0.1,
+              "weight": 0.22,
+              "units_changed": 1,
+              "area_changed_ha": 105.03,
+              "area_changed_pct": 2,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Gredu"
+              ]
+            },
+            {
+              "step": 0.2,
+              "weight": 0.24,
+              "units_changed": 2,
+              "area_changed_ha": 196.33,
+              "area_changed_pct": 3.7,
+              "spearman": 0.996,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Gredu",
+                "Santo Nino"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Liquefaction Risk",
+          "base_weight": 0.1,
+          "max_area_changed_pct": 0,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.08,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.994,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": -0.1,
+              "weight": 0.09,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.997,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.11,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.12,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.996,
+              "top5_overlap": 5,
+              "changed_units": []
+            }
+          ]
+        },
+        {
+          "criterion": "Population Density",
+          "base_weight": 0.25,
+          "max_area_changed_pct": 9.5,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.2,
+              "units_changed": 2,
+              "area_changed_ha": 120.98,
+              "area_changed_pct": 2.3,
+              "spearman": 0.988,
+              "top5_overlap": 5,
+              "changed_units": [
+                "San Nicolas",
+                "Kiotoy"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.225,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.996,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.275,
+              "units_changed": 1,
+              "area_changed_ha": 105.03,
+              "area_changed_pct": 2,
+              "spearman": 0.995,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Gredu"
+              ]
+            },
+            {
+              "step": 0.2,
+              "weight": 0.3,
+              "units_changed": 2,
+              "area_changed_ha": 501.02,
+              "area_changed_pct": 9.5,
+              "spearman": 0.988,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Gredu",
+                "Cagangohan"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Market Saturation",
+          "base_weight": 0.15,
+          "max_area_changed_pct": 7.5,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.12,
+              "units_changed": 1,
+              "area_changed_ha": 105.03,
+              "area_changed_pct": 2,
+              "spearman": 0.989,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Gredu"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.135,
+              "units_changed": 1,
+              "area_changed_ha": 105.03,
+              "area_changed_pct": 2,
+              "spearman": 0.997,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Gredu"
+              ]
+            },
+            {
+              "step": 0.1,
+              "weight": 0.165,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.996,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.18,
+              "units_changed": 1,
+              "area_changed_ha": 395.99,
+              "area_changed_pct": 7.5,
+              "spearman": 0.989,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Cagangohan"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Soil Suitability",
+          "base_weight": 0.05,
+          "max_area_changed_pct": 0,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.04,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": -0.1,
+              "weight": 0.045,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.055,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.06,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 1,
+              "top5_overlap": 5,
+              "changed_units": []
+            }
+          ]
+        }
+      ],
+      "max_area_changed_pct": 9.5,
+      "max_area_changed_pct_at_10": 7.5,
+      "rank_comparable": true,
+      "min_spearman": 0.988,
+      "most_sensitive": "Population Density",
+      "robust": false,
+      "robust_at_10": false
+    },
+    "study_area": null
+  }
+}

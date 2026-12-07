@@ -1,0 +1,556 @@
+{
+  "baseUrl": "https://terraspec-laravel.vercel.app",
+  "fixtures": [
+    {
+      "file": "barangays.json",
+      "request": {
+        "method": "GET",
+        "path": "/barangays",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "barangays__1__profile.json",
+      "request": {
+        "method": "GET",
+        "path": "/barangays/1/profile",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "barangays__20__profile.json",
+      "request": {
+        "method": "GET",
+        "path": "/barangays/20/profile",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "barangays__9999__profile.json",
+      "request": {
+        "method": "GET",
+        "path": "/barangays/9999/profile",
+        "query": {}
+      },
+      "status": 404
+    },
+    {
+      "file": "zoning__query.json",
+      "request": {
+        "method": "GET",
+        "path": "/zoning/query",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "zoning__query__zones-GR+R-1__hazard-any.json",
+      "request": {
+        "method": "GET",
+        "path": "/zoning/query",
+        "query": {
+          "zones": [
+            "GR",
+            "R-1"
+          ],
+          "hazard": "any"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "zoning__query__zones-C+GC__hazard-any.json",
+      "request": {
+        "method": "GET",
+        "path": "/zoning/query",
+        "query": {
+          "zones": [
+            "C",
+            "GC"
+          ],
+          "hazard": "any"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "zoning__query__zones-MG__hazard-any.json",
+      "request": {
+        "method": "GET",
+        "path": "/zoning/query",
+        "query": {
+          "zones": [
+            "MG"
+          ],
+          "hazard": "any"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "zoning__query__zones-GR+R-1+C+GC+I+INS__hazard-flood.json",
+      "request": {
+        "method": "GET",
+        "path": "/zoning/query",
+        "query": {
+          "zones": [
+            "GR",
+            "R-1",
+            "C",
+            "GC",
+            "I",
+            "INS"
+          ],
+          "hazard": "flood"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "zoning__query__zones-PA__barangays-12__hazard-landslide__min_area_ha-1.json",
+      "request": {
+        "method": "GET",
+        "path": "/zoning/query",
+        "query": {
+          "zones": [
+            "PA"
+          ],
+          "barangays": [
+            12
+          ],
+          "hazard": "landslide",
+          "min_area_ha": 1
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "zoning__query__hazard-hazard_free.json",
+      "request": {
+        "method": "GET",
+        "path": "/zoning/query",
+        "query": {
+          "hazard": "hazard_free"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "zoning__query__hazard-bogus.json",
+      "request": {
+        "method": "GET",
+        "path": "/zoning/query",
+        "query": {
+          "hazard": "bogus"
+        }
+      },
+      "status": 422
+    },
+    {
+      "file": "environmental__summary.json",
+      "request": {
+        "method": "GET",
+        "path": "/environmental/summary",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "reforestation.json",
+      "request": {
+        "method": "GET",
+        "path": "/reforestation",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "reforestation__sites.json",
+      "request": {
+        "method": "GET",
+        "path": "/reforestation/sites",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "reforestation__4__match.json",
+      "request": {
+        "method": "GET",
+        "path": "/reforestation/4/match",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "reforestation__4__report.json",
+      "request": {
+        "method": "GET",
+        "path": "/reforestation/4/report",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "reforestation__11__match.json",
+      "request": {
+        "method": "GET",
+        "path": "/reforestation/11/match",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "reforestation__11__report.json",
+      "request": {
+        "method": "GET",
+        "path": "/reforestation/11/report",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "reforestation__12__match.json",
+      "request": {
+        "method": "GET",
+        "path": "/reforestation/12/match",
+        "query": {}
+      },
+      "status": 422
+    },
+    {
+      "file": "reforestation__12__report.json",
+      "request": {
+        "method": "GET",
+        "path": "/reforestation/12/report",
+        "query": {}
+      },
+      "status": 422
+    },
+    {
+      "file": "suitability.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__summary.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/summary",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__rankings__analysis_type-commercial.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/rankings",
+        "query": {
+          "analysis_type": "commercial"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__rankings__analysis_type-residential.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/rankings",
+        "query": {
+          "analysis_type": "residential"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__rankings__analysis_type-industrial.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/rankings",
+        "query": {
+          "analysis_type": "industrial"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__rankings__analysis_type-agricultural.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/rankings",
+        "query": {
+          "analysis_type": "agricultural"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__rankings__analysis_type-reforestation.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/rankings",
+        "query": {
+          "analysis_type": "reforestation"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__rankings.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/rankings",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__rankings__analysis_type-bogus.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/rankings",
+        "query": {
+          "analysis_type": "bogus"
+        }
+      },
+      "status": 422
+    },
+    {
+      "file": "suitability__breakdown__analysis_type-commercial__zone_unit_id-4.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/breakdown",
+        "query": {
+          "analysis_type": "commercial",
+          "zone_unit_id": 4
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__breakdown__analysis_type-residential__zone_unit_id-4.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/breakdown",
+        "query": {
+          "analysis_type": "residential",
+          "zone_unit_id": 4
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__breakdown__analysis_type-industrial__zone_unit_id-4.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/breakdown",
+        "query": {
+          "analysis_type": "industrial",
+          "zone_unit_id": 4
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__breakdown__analysis_type-agricultural__zone_unit_id-4.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/breakdown",
+        "query": {
+          "analysis_type": "agricultural",
+          "zone_unit_id": 4
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__breakdown__analysis_type-reforestation__zone_unit_id-4.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/breakdown",
+        "query": {
+          "analysis_type": "reforestation",
+          "zone_unit_id": 4
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__breakdown__analysis_type-reforestation__zone_unit_id-12.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/breakdown",
+        "query": {
+          "analysis_type": "reforestation",
+          "zone_unit_id": 12
+        }
+      },
+      "status": 422
+    },
+    {
+      "file": "suitability__breakdown__analysis_type-commercial.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/breakdown",
+        "query": {
+          "analysis_type": "commercial"
+        }
+      },
+      "status": 422
+    },
+    {
+      "file": "suitability__4.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/4",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__12.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/12",
+        "query": {}
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__9999.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/9999",
+        "query": {}
+      },
+      "status": 404
+    },
+    {
+      "file": "suitability__compare__analysis_type-commercial.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/compare",
+        "query": {
+          "analysis_type": "commercial"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__compare__analysis_type-residential.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/compare",
+        "query": {
+          "analysis_type": "residential"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__compare__analysis_type-industrial.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/compare",
+        "query": {
+          "analysis_type": "industrial"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__compare__analysis_type-agricultural.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/compare",
+        "query": {
+          "analysis_type": "agricultural"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__compare__analysis_type-reforestation.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/compare",
+        "query": {
+          "analysis_type": "reforestation"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__sensitivity__analysis_type-commercial.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/sensitivity",
+        "query": {
+          "analysis_type": "commercial"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__sensitivity__analysis_type-residential.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/sensitivity",
+        "query": {
+          "analysis_type": "residential"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__sensitivity__analysis_type-industrial.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/sensitivity",
+        "query": {
+          "analysis_type": "industrial"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__sensitivity__analysis_type-agricultural.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/sensitivity",
+        "query": {
+          "analysis_type": "agricultural"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "suitability__sensitivity__analysis_type-reforestation.json",
+      "request": {
+        "method": "GET",
+        "path": "/suitability/sensitivity",
+        "query": {
+          "analysis_type": "reforestation"
+        }
+      },
+      "status": 200
+    },
+    {
+      "file": "api__dashboard-stats.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/dashboard-stats",
+        "query": {}
+      },
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/zoning/query",
+    "query": {
+      "zones": [
+        "PA"
+      ],
+      "barangays": [
+        12
+      ],
+      "hazard": "landslide",
+      "min_area_ha": 1
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "filters": {
+        "zones": [
+          "PA"
+        ],
+        "barangays": [
+          "12"
+        ],
+        "hazard": "landslide",
+        "hazard_label": "High landslide susceptibility",
+        "min_area_ha": 1
+      },
+      "total_ha": 1.29,
+      "barangay_count": 1,
+      "by_zone": [
+        {
+          "zone": "PA",
+          "zone_label": "Production Agricultural / SAFDZ",
+          "matched_ha": 1.29
+        }
+      ],
+      "by_barangay": [
+        {
+          "zone_unit_id": 12,
+          "barangay": "A.O. Floirendo",
+          "matched_ha": 1.29
+        }
+      ],
+      "rows": [
+        {
+          "zone_unit_id": 12,
+          "barangay": "A.O. Floirendo",
+          "zone": "PA",
+          "zone_label": "Production Agricultural / SAFDZ",
+          "zone_area_ha": 2558.72,
+          "flood_very_high_ha": 89.77,
+          "landslide_high_ha": 1.29,
+          "matched_ha": 1.29
+        }
+      ],
+      "source": "Integrated Zoning Map C.Y. 2020-2029 (digitized) within PSA 2023 barangay boundaries; MGB 2020 flood and landslide susceptibility",
+      "note": null
+    }
+  }
+}

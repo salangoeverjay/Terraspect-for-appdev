@@ -1,0 +1,81 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/breakdown",
+    "query": {
+      "analysis_type": "agricultural",
+      "zone_unit_id": 4
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "zone_unit_id": 4,
+      "unit_name": "J.P. Laurel",
+      "analysis_type": "agricultural",
+      "criteria": [
+        {
+          "criterion": "Flood Risk",
+          "score": 0.4736,
+          "weight": 0.2,
+          "weighted": 0.0947
+        },
+        {
+          "criterion": "Slope Suitability",
+          "score": 1,
+          "weight": 0.15,
+          "weighted": 0.15
+        },
+        {
+          "criterion": "Liquefaction Risk",
+          "score": 0.7102,
+          "weight": 0.05,
+          "weighted": 0.0355
+        },
+        {
+          "criterion": "Population Density",
+          "score": 0.1042,
+          "weight": 0,
+          "weighted": 0
+        },
+        {
+          "criterion": "Market Saturation",
+          "score": 0.1,
+          "weight": 0,
+          "weighted": 0
+        },
+        {
+          "criterion": "Soil Suitability",
+          "score": 0.7502,
+          "weight": 0.45,
+          "weighted": 0.3376
+        },
+        {
+          "criterion": "Zoning Compliance",
+          "score": 0.2449,
+          "weight": 0.15,
+          "weighted": 0.0367
+        }
+      ],
+      "weighted_sum": 0.6545,
+      "total_score": 0,
+      "total_pct": 0,
+      "suitability_level": "Not Suitable",
+      "constraint": {
+        "excluded": true,
+        "available_share": 0.0433,
+        "available_area_ha": 26.37,
+        "constrained_ha": 512.09,
+        "reasons": {
+          "General Commercial": 155.56,
+          "Industrial": 129.14,
+          "Mangrove": 92.35,
+          "Residential-1": 60.33,
+          "General Residential": 52.01,
+          "Institutional": 18.48,
+          "Buffer / Greenbelt": 4.22
+        }
+      }
+    }
+  }
+}

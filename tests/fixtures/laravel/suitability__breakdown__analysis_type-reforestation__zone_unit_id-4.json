@@ -1,0 +1,82 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/breakdown",
+    "query": {
+      "analysis_type": "reforestation",
+      "zone_unit_id": 4
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "zone_unit_id": 4,
+      "unit_name": "J.P. Laurel",
+      "analysis_type": "reforestation",
+      "criteria": [
+        {
+          "criterion": "Flood Risk",
+          "score": 0.4736,
+          "weight": 0.15,
+          "weighted": 0.071
+        },
+        {
+          "criterion": "Slope Suitability",
+          "score": 1,
+          "weight": 0.2,
+          "weighted": 0.2
+        },
+        {
+          "criterion": "Liquefaction Risk",
+          "score": 0.7102,
+          "weight": 0.05,
+          "weighted": 0.0355
+        },
+        {
+          "criterion": "Population Density",
+          "score": 0.1042,
+          "weight": 0,
+          "weighted": 0
+        },
+        {
+          "criterion": "Market Saturation",
+          "score": 0.1,
+          "weight": 0,
+          "weighted": 0
+        },
+        {
+          "criterion": "Soil Suitability",
+          "score": 0.7502,
+          "weight": 0.4,
+          "weighted": 0.3001
+        },
+        {
+          "criterion": "Zoning Compliance",
+          "score": 0.6576,
+          "weight": 0.2,
+          "weighted": 0.1315
+        }
+      ],
+      "weighted_sum": 0.7381,
+      "total_score": 0,
+      "total_pct": 0,
+      "suitability_level": "Not Suitable",
+      "constraint": {
+        "excluded": true,
+        "available_share": 0.0483,
+        "available_area_ha": 29.41,
+        "constrained_ha": 509.42,
+        "reasons": {
+          "General Commercial": 155.56,
+          "Industrial": 129.14,
+          "Mangrove": 92.35,
+          "Residential-1": 60.33,
+          "General Residential": 52.01,
+          "Institutional": 18.48,
+          "Tourism": 0.93,
+          "Agri-Industrial": 0.62
+        }
+      }
+    }
+  }
+}

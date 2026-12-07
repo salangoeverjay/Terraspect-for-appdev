@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/zoning/query",
+    "query": {
+      "hazard": "bogus"
+    }
+  },
+  "status": 422,
+  "body": {
+    "message": "The selected hazard is invalid.",
+    "errors": {
+      "hazard": [
+        "The selected hazard is invalid."
+      ]
+    }
+  }
+}

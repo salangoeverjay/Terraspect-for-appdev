@@ -1,0 +1,206 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/zoning/query",
+    "query": {
+      "zones": [
+        "MG"
+      ],
+      "hazard": "any"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "filters": {
+        "zones": [
+          "MG"
+        ],
+        "barangays": [],
+        "hazard": "any",
+        "hazard_label": "All land in the zone",
+        "min_area_ha": 0
+      },
+      "total_ha": 130.34,
+      "barangay_count": 11,
+      "by_zone": [
+        {
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "matched_ha": 130.34
+        }
+      ],
+      "by_barangay": [
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "matched_ha": 92.35
+        },
+        {
+          "zone_unit_id": 11,
+          "barangay": "San Pedro",
+          "matched_ha": 7.77
+        },
+        {
+          "zone_unit_id": 5,
+          "barangay": "New Visayas",
+          "matched_ha": 6.72
+        },
+        {
+          "zone_unit_id": 2,
+          "barangay": "Cagangohan",
+          "matched_ha": 5.09
+        },
+        {
+          "zone_unit_id": 6,
+          "barangay": "New Pandan",
+          "matched_ha": 4.09
+        },
+        {
+          "zone_unit_id": 8,
+          "barangay": "Salvacion",
+          "matched_ha": 3.91
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "matched_ha": 3.09
+        },
+        {
+          "zone_unit_id": 9,
+          "barangay": "San Francisco",
+          "matched_ha": 3.06
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "matched_ha": 2.23
+        },
+        {
+          "zone_unit_id": 7,
+          "barangay": "Quezon",
+          "matched_ha": 1.29
+        },
+        {
+          "zone_unit_id": 3,
+          "barangay": "Gredu",
+          "matched_ha": 0.74
+        }
+      ],
+      "rows": [
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 92.35,
+          "flood_very_high_ha": 81.61,
+          "landslide_high_ha": 0,
+          "matched_ha": 92.35
+        },
+        {
+          "zone_unit_id": 11,
+          "barangay": "San Pedro",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 7.77,
+          "flood_very_high_ha": 2.28,
+          "landslide_high_ha": 0,
+          "matched_ha": 7.77
+        },
+        {
+          "zone_unit_id": 5,
+          "barangay": "New Visayas",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 6.72,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 6.72
+        },
+        {
+          "zone_unit_id": 2,
+          "barangay": "Cagangohan",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 5.09,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 5.09
+        },
+        {
+          "zone_unit_id": 6,
+          "barangay": "New Pandan",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 4.09,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 4.09
+        },
+        {
+          "zone_unit_id": 8,
+          "barangay": "Salvacion",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 3.91,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 3.91
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 3.09,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 3.09
+        },
+        {
+          "zone_unit_id": 9,
+          "barangay": "San Francisco",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 3.06,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 3.06
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 2.23,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 2.23
+        },
+        {
+          "zone_unit_id": 7,
+          "barangay": "Quezon",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 1.29,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.29
+        },
+        {
+          "zone_unit_id": 3,
+          "barangay": "Gredu",
+          "zone": "MG",
+          "zone_label": "Mangrove",
+          "zone_area_ha": 0.74,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.74
+        }
+      ],
+      "source": "Integrated Zoning Map C.Y. 2020-2029 (digitized) within PSA 2023 barangay boundaries; MGB 2020 flood and landslide susceptibility",
+      "note": null
+    }
+  }
+}

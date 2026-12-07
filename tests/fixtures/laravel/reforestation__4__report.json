@@ -1,0 +1,616 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/reforestation/4/report",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "report_type": "Reforestation Plan",
+    "generated_at": "2026-12-07 19:46:04",
+    "zone": {
+      "zone_unit_id": 4,
+      "unit_name": "J.P. Laurel",
+      "unit_type": "Urban",
+      "total_area_ha": "609.00",
+      "settlement_tier": "CBD",
+      "dominant_soil_type": "San Manuel Silty Clay Loam",
+      "dominant_slope_class": "0-8",
+      "land_capability_class": "A",
+      "elevation_min": 0,
+      "elevation_max": 20,
+      "salinity_level": "High"
+    },
+    "summary": {
+      "species_count": 18,
+      "tidal_zone_count": 5,
+      "conservation_priority_count": 2,
+      "restriction_count": 3
+    },
+    "mangrove": {
+      "barangay": "J.P. Laurel",
+      "zones": [
+        {
+          "key": "seaward",
+          "label": "Seaward fringe (low intertidal, flooded every tide)",
+          "species": [
+            {
+              "id": 2,
+              "local_name": "Miapi",
+              "scientific_name": "Avicennia marina",
+              "family": "Avicenniaceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "seaward",
+              "tidal_zone_label": "Seaward fringe (low intertidal, flooded every tide)",
+              "zone_note": "Pioneer of exposed sandy-muddy fronts."
+            },
+            {
+              "id": 3,
+              "local_name": "Api-api",
+              "scientific_name": "Avicennia rumphiana",
+              "family": "Avicenniaceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Vulnerable",
+              "habit": "Tree",
+              "tidal_zone": "seaward",
+              "tidal_zone_label": "Seaward fringe (low intertidal, flooded every tide)",
+              "zone_note": "Seaward to middle zone; threatened, so a conservation priority."
+            },
+            {
+              "id": 6,
+              "local_name": "Pagatpat",
+              "scientific_name": "Sonneratia alba",
+              "family": "Lythraceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "seaward",
+              "tidal_zone_label": "Seaward fringe (low intertidal, flooded every tide)",
+              "zone_note": "Pioneer of the seaward fringe, sandy to muddy substrate."
+            }
+          ]
+        },
+        {
+          "key": "middle",
+          "label": "Middle intertidal (soft, deep mud; creek banks)",
+          "species": [
+            {
+              "id": 11,
+              "local_name": "Malatangal",
+              "scientific_name": "Ceriops decandra",
+              "family": "Rhizophoraceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Near threatened",
+              "habit": "Tree",
+              "tidal_zone": "middle",
+              "tidal_zone_label": "Middle intertidal (soft, deep mud; creek banks)",
+              "zone_note": "Middle to landward zone; near threatened, so a conservation priority."
+            },
+            {
+              "id": 12,
+              "local_name": "Bakauan lalake",
+              "scientific_name": "Rhizophora apiculata",
+              "family": "Rhizophoraceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "middle",
+              "tidal_zone_label": "Middle intertidal (soft, deep mud; creek banks)",
+              "zone_note": "Deep soft mud in the middle zone. Do not plant on exposed seaward fronts."
+            },
+            {
+              "id": 13,
+              "local_name": "Bakauan babae",
+              "scientific_name": "Rhizophora mucronata",
+              "family": "Rhizophoraceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "middle",
+              "tidal_zone_label": "Middle intertidal (soft, deep mud; creek banks)",
+              "zone_note": "Deep soft mud in the middle zone and creek banks. Do not plant on exposed seaward fronts."
+            }
+          ]
+        },
+        {
+          "key": "landward",
+          "label": "Landward (high intertidal, firmer ground, flooded less often)",
+          "species": [
+            {
+              "id": 4,
+              "local_name": "Culasi",
+              "scientific_name": "Lumnitzera racemosa",
+              "family": "Combretaceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "landward",
+              "tidal_zone_label": "Landward (high intertidal, firmer ground, flooded less often)",
+              "zone_note": "Landward edge on firmer ground."
+            },
+            {
+              "id": 5,
+              "local_name": "Lipata",
+              "scientific_name": "Excoecaria agallocha",
+              "family": "Euphorbiaceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "landward",
+              "tidal_zone_label": "Landward (high intertidal, firmer ground, flooded less often)",
+              "zone_note": "Landward and back of the mangrove; milky sap is irritant."
+            },
+            {
+              "id": 8,
+              "local_name": "Piagao",
+              "scientific_name": "Xylocarpus moluccensis",
+              "family": "Meliaceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "landward",
+              "tidal_zone_label": "Landward (high intertidal, firmer ground, flooded less often)",
+              "zone_note": "Landward zone."
+            },
+            {
+              "id": 9,
+              "local_name": "Tabigi",
+              "scientific_name": "Xylocarpus granatum",
+              "family": "Meliaceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "landward",
+              "tidal_zone_label": "Landward (high intertidal, firmer ground, flooded less often)",
+              "zone_note": "Middle to landward zone, along creeks."
+            }
+          ]
+        },
+        {
+          "key": "riverine",
+          "label": "Brackish river banks and estuaries (lower salinity)",
+          "species": [
+            {
+              "id": 1,
+              "local_name": "Nypa",
+              "scientific_name": "Nypa fruticans",
+              "family": "Arecaceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Palm",
+              "tidal_zone": "riverine",
+              "tidal_zone_label": "Brackish river banks and estuaries (lower salinity)",
+              "zone_note": "Brackish river banks with freshwater input; not on open saline flats."
+            },
+            {
+              "id": 7,
+              "local_name": "Padada",
+              "scientific_name": "Sonneratia caseolaris",
+              "family": "Lythraceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "riverine",
+              "tidal_zone_label": "Brackish river banks and estuaries (lower salinity)",
+              "zone_note": "Brackish river mouths with lower salinity."
+            },
+            {
+              "id": 10,
+              "local_name": "Saging-saging",
+              "scientific_name": "Aegiceras corniculatum",
+              "family": "Primulaceae",
+              "category": "true_mangrove",
+              "category_label": "True mangrove",
+              "iucn_status": "Least concern",
+              "habit": "Shrub",
+              "tidal_zone": "riverine",
+              "tidal_zone_label": "Brackish river banks and estuaries (lower salinity)",
+              "zone_note": "Creek and river banks, middle to landward."
+            }
+          ]
+        },
+        {
+          "key": "back_mangrove",
+          "label": "Back mangrove and beach margin (above most tides)",
+          "species": [
+            {
+              "id": 14,
+              "local_name": "Malubago",
+              "scientific_name": "Hibiscus tiliaceus",
+              "family": "Malvaceae",
+              "category": "associate",
+              "category_label": "Mangrove associate",
+              "iucn_status": "Not assessed",
+              "habit": "Tree",
+              "tidal_zone": "back_mangrove",
+              "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+              "zone_note": "Back mangrove and estuary margins."
+            },
+            {
+              "id": 15,
+              "local_name": "Talisay",
+              "scientific_name": "Terminalia catappa",
+              "family": "Combretaceae",
+              "category": "associate",
+              "category_label": "Mangrove associate",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "back_mangrove",
+              "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+              "zone_note": "Beach margin above high tide."
+            },
+            {
+              "id": 16,
+              "local_name": "Apatot (Noni)",
+              "scientific_name": "Morinda citrifolia",
+              "family": "Rubiaceae",
+              "category": "associate",
+              "category_label": "Mangrove associate",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "back_mangrove",
+              "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+              "zone_note": "Back mangrove and coastal margin."
+            },
+            {
+              "id": 17,
+              "local_name": "Mangrove trumpet tree",
+              "scientific_name": "Dolichandrone spathacea",
+              "family": "Bignoniaceae",
+              "category": "associate",
+              "category_label": "Mangrove associate",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "back_mangrove",
+              "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+              "zone_note": "Landward edge of mangroves and tidal river banks."
+            },
+            {
+              "id": 18,
+              "local_name": "Dungon-late",
+              "scientific_name": "Heritiera littoralis",
+              "family": "Malvaceae",
+              "category": "associate",
+              "category_label": "Mangrove associate",
+              "iucn_status": "Least concern",
+              "habit": "Tree",
+              "tidal_zone": "back_mangrove",
+              "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+              "zone_note": "Landward edge, rarely flooded ground."
+            }
+          ]
+        }
+      ],
+      "species": [
+        {
+          "id": 1,
+          "local_name": "Nypa",
+          "scientific_name": "Nypa fruticans",
+          "family": "Arecaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Palm",
+          "tidal_zone": "riverine",
+          "tidal_zone_label": "Brackish river banks and estuaries (lower salinity)",
+          "zone_note": "Brackish river banks with freshwater input; not on open saline flats."
+        },
+        {
+          "id": 2,
+          "local_name": "Miapi",
+          "scientific_name": "Avicennia marina",
+          "family": "Avicenniaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "seaward",
+          "tidal_zone_label": "Seaward fringe (low intertidal, flooded every tide)",
+          "zone_note": "Pioneer of exposed sandy-muddy fronts."
+        },
+        {
+          "id": 3,
+          "local_name": "Api-api",
+          "scientific_name": "Avicennia rumphiana",
+          "family": "Avicenniaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Vulnerable",
+          "habit": "Tree",
+          "tidal_zone": "seaward",
+          "tidal_zone_label": "Seaward fringe (low intertidal, flooded every tide)",
+          "zone_note": "Seaward to middle zone; threatened, so a conservation priority."
+        },
+        {
+          "id": 4,
+          "local_name": "Culasi",
+          "scientific_name": "Lumnitzera racemosa",
+          "family": "Combretaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "landward",
+          "tidal_zone_label": "Landward (high intertidal, firmer ground, flooded less often)",
+          "zone_note": "Landward edge on firmer ground."
+        },
+        {
+          "id": 5,
+          "local_name": "Lipata",
+          "scientific_name": "Excoecaria agallocha",
+          "family": "Euphorbiaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "landward",
+          "tidal_zone_label": "Landward (high intertidal, firmer ground, flooded less often)",
+          "zone_note": "Landward and back of the mangrove; milky sap is irritant."
+        },
+        {
+          "id": 6,
+          "local_name": "Pagatpat",
+          "scientific_name": "Sonneratia alba",
+          "family": "Lythraceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "seaward",
+          "tidal_zone_label": "Seaward fringe (low intertidal, flooded every tide)",
+          "zone_note": "Pioneer of the seaward fringe, sandy to muddy substrate."
+        },
+        {
+          "id": 7,
+          "local_name": "Padada",
+          "scientific_name": "Sonneratia caseolaris",
+          "family": "Lythraceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "riverine",
+          "tidal_zone_label": "Brackish river banks and estuaries (lower salinity)",
+          "zone_note": "Brackish river mouths with lower salinity."
+        },
+        {
+          "id": 8,
+          "local_name": "Piagao",
+          "scientific_name": "Xylocarpus moluccensis",
+          "family": "Meliaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "landward",
+          "tidal_zone_label": "Landward (high intertidal, firmer ground, flooded less often)",
+          "zone_note": "Landward zone."
+        },
+        {
+          "id": 9,
+          "local_name": "Tabigi",
+          "scientific_name": "Xylocarpus granatum",
+          "family": "Meliaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "landward",
+          "tidal_zone_label": "Landward (high intertidal, firmer ground, flooded less often)",
+          "zone_note": "Middle to landward zone, along creeks."
+        },
+        {
+          "id": 10,
+          "local_name": "Saging-saging",
+          "scientific_name": "Aegiceras corniculatum",
+          "family": "Primulaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Shrub",
+          "tidal_zone": "riverine",
+          "tidal_zone_label": "Brackish river banks and estuaries (lower salinity)",
+          "zone_note": "Creek and river banks, middle to landward."
+        },
+        {
+          "id": 11,
+          "local_name": "Malatangal",
+          "scientific_name": "Ceriops decandra",
+          "family": "Rhizophoraceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Near threatened",
+          "habit": "Tree",
+          "tidal_zone": "middle",
+          "tidal_zone_label": "Middle intertidal (soft, deep mud; creek banks)",
+          "zone_note": "Middle to landward zone; near threatened, so a conservation priority."
+        },
+        {
+          "id": 12,
+          "local_name": "Bakauan lalake",
+          "scientific_name": "Rhizophora apiculata",
+          "family": "Rhizophoraceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "middle",
+          "tidal_zone_label": "Middle intertidal (soft, deep mud; creek banks)",
+          "zone_note": "Deep soft mud in the middle zone. Do not plant on exposed seaward fronts."
+        },
+        {
+          "id": 13,
+          "local_name": "Bakauan babae",
+          "scientific_name": "Rhizophora mucronata",
+          "family": "Rhizophoraceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "middle",
+          "tidal_zone_label": "Middle intertidal (soft, deep mud; creek banks)",
+          "zone_note": "Deep soft mud in the middle zone and creek banks. Do not plant on exposed seaward fronts."
+        },
+        {
+          "id": 14,
+          "local_name": "Malubago",
+          "scientific_name": "Hibiscus tiliaceus",
+          "family": "Malvaceae",
+          "category": "associate",
+          "category_label": "Mangrove associate",
+          "iucn_status": "Not assessed",
+          "habit": "Tree",
+          "tidal_zone": "back_mangrove",
+          "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+          "zone_note": "Back mangrove and estuary margins."
+        },
+        {
+          "id": 15,
+          "local_name": "Talisay",
+          "scientific_name": "Terminalia catappa",
+          "family": "Combretaceae",
+          "category": "associate",
+          "category_label": "Mangrove associate",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "back_mangrove",
+          "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+          "zone_note": "Beach margin above high tide."
+        },
+        {
+          "id": 16,
+          "local_name": "Apatot (Noni)",
+          "scientific_name": "Morinda citrifolia",
+          "family": "Rubiaceae",
+          "category": "associate",
+          "category_label": "Mangrove associate",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "back_mangrove",
+          "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+          "zone_note": "Back mangrove and coastal margin."
+        },
+        {
+          "id": 17,
+          "local_name": "Mangrove trumpet tree",
+          "scientific_name": "Dolichandrone spathacea",
+          "family": "Bignoniaceae",
+          "category": "associate",
+          "category_label": "Mangrove associate",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "back_mangrove",
+          "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+          "zone_note": "Landward edge of mangroves and tidal river banks."
+        },
+        {
+          "id": 18,
+          "local_name": "Dungon-late",
+          "scientific_name": "Heritiera littoralis",
+          "family": "Malvaceae",
+          "category": "associate",
+          "category_label": "Mangrove associate",
+          "iucn_status": "Least concern",
+          "habit": "Tree",
+          "tidal_zone": "back_mangrove",
+          "tidal_zone_label": "Back mangrove and beach margin (above most tides)",
+          "zone_note": "Landward edge, rarely flooded ground."
+        }
+      ],
+      "conservation_priority": [
+        {
+          "id": 3,
+          "local_name": "Api-api",
+          "scientific_name": "Avicennia rumphiana",
+          "family": "Avicenniaceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Vulnerable",
+          "habit": "Tree",
+          "tidal_zone": "seaward",
+          "tidal_zone_label": "Seaward fringe (low intertidal, flooded every tide)",
+          "zone_note": "Seaward to middle zone; threatened, so a conservation priority."
+        },
+        {
+          "id": 11,
+          "local_name": "Malatangal",
+          "scientific_name": "Ceriops decandra",
+          "family": "Rhizophoraceae",
+          "category": "true_mangrove",
+          "category_label": "True mangrove",
+          "iucn_status": "Near threatened",
+          "habit": "Tree",
+          "tidal_zone": "middle",
+          "tidal_zone_label": "Middle intertidal (soft, deep mud; creek banks)",
+          "zone_note": "Middle to landward zone; near threatened, so a conservation priority."
+        }
+      ],
+      "adjacent_soil": {
+        "dominant": "San Manuel Silty Clay Loam",
+        "note": "Soil series of the adjacent land (CLUP Table PF-9 / Map PF-7), not the tidal substrate of the sites."
+      },
+      "planting_rules": [
+        "Plant each species only in its tidal zone; choose the zone from where the site floods at high and low tide.",
+        "Do not plant Bakauan (Rhizophora) on exposed seaward fronts or open mudflats: seaward planting is where most mangrove projects fail. Use Miapi, Api-api or Pagatpat there.",
+        "Plant Nypa and Padada only on brackish river banks with freshwater input, not on open saline flats.",
+        "Plant associates (Malubago, Talisay, Apatot, Mangrove trumpet tree, Dungon-late) only on the back mangrove and beach margin, above most tides.",
+        "Do not plant on seagrass beds or on mudflats that never supported mangroves; confirm past mangrove cover first.",
+        "Mix species of the same zone instead of planting a single species."
+      ],
+      "site_data_needed": [
+        "Tidal position of each site (seaward, middle, landward or riverine), from high and low tide observation",
+        "Substrate at each site (sandy, sandy mud, soft deep mud, firm), from a hand texture test",
+        "Water salinity at each site (ppt), from a refractometer reading",
+        "Past mangrove cover at each site (old imagery or local knowledge)"
+      ],
+      "source": "Pototan et al. (2017), Diversity of mangrove species in three municipalities of Davao del Norte, Philippines",
+      "zonation_note": "Tidal zones follow general Philippine mangrove zonation (e.g. Primavera et al., 2004); confirm each site's zone in the field."
+    },
+    "restrictions": [
+      {
+        "restriction_id": 1,
+        "restriction_name": "Mangrove Sub-Zone",
+        "restriction_type": "Mangrove",
+        "description": "Mangrove sub-zone of the Integrated Zoning Map 2020-2029. Protected coastal mangrove forest: development is not allowed; mangrove rehabilitation only. 90.7 ha of compact mangrove sub-zone in 1 barangay(s).",
+        "pivot": {
+          "zone_unit_id": 4,
+          "restriction_id": 1
+        }
+      },
+      {
+        "restriction_id": 3,
+        "restriction_name": "Buffer / Greenbelt Zone",
+        "restriction_type": "Buffer",
+        "description": "Buffer and greenbelt zone of the Integrated Zoning Map 2020-2029. Kept open as a buffer: structures are limited. 7.3 ha in 2 barangays (at least 1 ha each).",
+        "pivot": {
+          "zone_unit_id": 4,
+          "restriction_id": 3
+        }
+      },
+      {
+        "restriction_id": 5,
+        "restriction_name": "Mangrove Reforestation Sites",
+        "restriction_type": "Mangrove site",
+        "description": "13 mapped mangrove sites (12.96 ha) from the Mangrove Reforestation and Rehabilitation KML: 9 rehabilitated or adopted (9.57 ha verified planted) and 4 proposed. Keep free of development.",
+        "pivot": {
+          "zone_unit_id": 4,
+          "restriction_id": 5
+        }
+      }
+    ]
+  }
+}

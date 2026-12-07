@@ -1,0 +1,87 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/dashboard-stats",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "zone_count": 40,
+    "flagged_count": 27,
+    "report_count": 0,
+    "breakdown": {
+      "flood": 17,
+      "landslide": 17,
+      "liquefaction": 23
+    },
+    "restrictions": [
+      {
+        "id": 1,
+        "name": "Mangrove Sub-Zone",
+        "type": "Mangrove",
+        "severity": "high"
+      },
+      {
+        "id": 2,
+        "name": "Forest Reserve Sub-Zone",
+        "type": "Forest",
+        "severity": "high"
+      },
+      {
+        "id": 5,
+        "name": "Mangrove Reforestation Sites",
+        "type": "Mangrove site",
+        "severity": "high"
+      },
+      {
+        "id": 3,
+        "name": "Buffer / Greenbelt Zone",
+        "type": "Buffer",
+        "severity": "medium"
+      },
+      {
+        "id": 4,
+        "name": "Production Agricultural Sub-Zone (SAFDZ)",
+        "type": "SAFDZ",
+        "severity": "medium"
+      }
+    ],
+    "species": [
+      {
+        "species_id": 3,
+        "common_name": "Api-api",
+        "scientific_name": "Avicennia rumphiana",
+        "iucn_status": "Vulnerable",
+        "tidal_zone": "Seaward"
+      },
+      {
+        "species_id": 11,
+        "common_name": "Malatangal",
+        "scientific_name": "Ceriops decandra",
+        "iucn_status": "Near threatened",
+        "tidal_zone": "Middle"
+      },
+      {
+        "species_id": 1,
+        "common_name": "Nypa",
+        "scientific_name": "Nypa fruticans",
+        "iucn_status": "Least concern",
+        "tidal_zone": "Riverine"
+      },
+      {
+        "species_id": 2,
+        "common_name": "Miapi",
+        "scientific_name": "Avicennia marina",
+        "iucn_status": "Least concern",
+        "tidal_zone": "Seaward"
+      },
+      {
+        "species_id": 4,
+        "common_name": "Culasi",
+        "scientific_name": "Lumnitzera racemosa",
+        "iucn_status": "Least concern",
+        "tidal_zone": "Landward"
+      }
+    ]
+  }
+}

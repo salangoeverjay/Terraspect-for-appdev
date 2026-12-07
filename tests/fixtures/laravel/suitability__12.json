@@ -1,0 +1,76 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/12",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "analysis_id": 12,
+      "zone": {
+        "zone_unit_id": 31,
+        "unit_name": "New Malitbog",
+        "unit_type": "Rural"
+      },
+      "analysis_type": "commercial",
+      "use_subtype": null,
+      "flood_score": "0.8826",
+      "slope_score": "1.0000",
+      "soil_score": "0.7773",
+      "population_score": "0.0346",
+      "saturation_score": "0.9000",
+      "liquefaction_score": "0.4316",
+      "total_score": "0.6463",
+      "total_pct": 64.6,
+      "suitability_level": "Moderately Suitable",
+      "criteria_breakdown": {
+        "Flood Risk": {
+          "score": 0.8826,
+          "weight": 0.25,
+          "weighted": 0.2207
+        },
+        "Slope Suitability": {
+          "score": 1,
+          "weight": 0.2,
+          "weighted": 0.2
+        },
+        "Liquefaction Risk": {
+          "score": 0.4316,
+          "weight": 0.1,
+          "weighted": 0.0432
+        },
+        "Population Density": {
+          "score": 0.0346,
+          "weight": 0.25,
+          "weighted": 0.0087
+        },
+        "Market Saturation": {
+          "score": 0.9,
+          "weight": 0.15,
+          "weighted": 0.135
+        },
+        "Soil Suitability": {
+          "score": 0.7773,
+          "weight": 0.05,
+          "weighted": 0.0389
+        },
+        "Zoning Compliance": {
+          "score": 0.5297,
+          "weight": 0,
+          "weighted": 0
+        }
+      },
+      "applied_weights": {
+        "Flood Risk": 0.25,
+        "Slope Suitability": 0.2,
+        "Liquefaction Risk": 0.1,
+        "Population Density": 0.25,
+        "Market Saturation": 0.15,
+        "Soil Suitability": 0.05,
+        "Zoning Compliance": 0
+      },
+      "date_created": "2026-12-05T18:30:45.000000Z"
+    }
+  }
+}

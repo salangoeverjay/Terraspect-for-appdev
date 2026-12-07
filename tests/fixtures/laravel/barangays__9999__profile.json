@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/barangays/9999/profile",
+    "query": {}
+  },
+  "status": 404,
+  "body": {
+    "message": "No query results for model [App\\Models\\ZoneUnit] 9999"
+  }
+}
