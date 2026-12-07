@@ -121,7 +121,13 @@ export function rateLimit(key: string, rule: RateLimitRule, now: number = Date.n
   );
 }
 
-/** The client's IP: the first x-forwarded-for hop, else 'unknown'. */
+/**
+ * The client's IP: the first x-forwarded-for hop, else 'unknown'.
+ *
+ * Relies on Vercel overwriting x-forwarded-for with the real client IP (it does not pass on a value the
+ * client sent). Behind another proxy, or when run without one, the header can be spoofed, so a client
+ * could pick its own rate-limit key.
+ */
 export function clientKey(request: Request | Headers): string {
   const headers = request instanceof Headers ? request : request.headers;
   const firstHop = (headers.get("x-forwarded-for") ?? "").split(",")[0].trim();

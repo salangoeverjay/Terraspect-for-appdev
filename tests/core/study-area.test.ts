@@ -2,7 +2,7 @@ import type { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ReforestationStudyArea } from "@/lib/core/study-area";
-import { seededDatabase, sqlCoreData } from "./pglite";
+import { seededDatabase, sqlCoreData } from "../helpers/pglite";
 
 let db: PGlite;
 

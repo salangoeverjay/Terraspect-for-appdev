@@ -14,6 +14,7 @@ import type {
   SuitabilityCriterion,
   SuitabilityDataSource,
   SuitabilityLevel,
+  ZoneRelations,
   ZoneUnit,
   ZoneWithData,
 } from "./types";
@@ -88,7 +89,7 @@ type ConstraintEvaluation = {
   constrained_ha: number;
   available_zoned_ha: number;
   available_share: number;
-  available_by_zone: Record<string, number>;
+  available_by_zone: Map<string, number>;
   reasons: Record<string, number>;
 };
 
@@ -100,9 +101,14 @@ const WEIGHT_COLUMNS: Readonly<Record<AnalysisType, keyof SuitabilityCriterion>>
   reforestation: "reforestation_weight",
 };
 
+/** record[key] only when it is the record's own property, so names like "constructor" are unknown keys. */
+function own<V>(record: Readonly<Record<string, V>>, key: string | null | undefined): V | undefined {
+  return key != null && Object.hasOwn(record, key) ? record[key] : undefined;
+}
+
 /** SuitabilityCriteria::getWeightForType(): the land use's weight column, default_weight for any other type. */
 export function weightForType(criterion: SuitabilityCriterion, analysisType: string): number {
-  const column = WEIGHT_COLUMNS[analysisType as AnalysisType] ?? "default_weight";
+  const column = own(WEIGHT_COLUMNS, analysisType) ?? "default_weight";
 
   return toFloat(criterion[column]);
 }
@@ -127,7 +133,7 @@ function soilScore(zone: ZoneWithData): number {
   const total = areas.reduce((sum, [, ha]) => sum + ha, 0);
 
   if (total <= 0) {
-    return SOIL_SCORES[zone.dominant_soil_type ?? ""] ?? 0.5;
+    return own(SOIL_SCORES, zone.dominant_soil_type) ?? 0.5;
   }
 
   let weighted = 0.0;
@@ -148,14 +154,15 @@ function evaluateConstraints(zone: ZoneWithData, analysisType: string): Constrai
     return null;
   }
 
-  const rules: Partial<ConstraintRules> = SUITABILITY_CONFIG.constraints[analysisType as AnalysisType] ?? {};
+  const rules: Partial<ConstraintRules> = own(SUITABILITY_CONFIG.constraints, analysisType) ?? {};
   const excludedZones = rules.zoning ?? [];
   const labels = SUITABILITY_CONFIG.constraint_labels;
 
   let zonedArea = 0.0;
   let constrained = 0.0;
-  const availableByZone: Record<string, number> = {};
-  const reasons: Record<string, number> = {};
+  const availableByZone = new Map<string, number>();
+  const reasons = new Map<string, number>();
+  const addReason = (label: string, ha: number) => reasons.set(label, (reasons.get(label) ?? 0) + ha);
 
   for (const row of rows) {
     const code = row.zoning_code;
@@ -164,8 +171,7 @@ function evaluateConstraints(zone: ZoneWithData, analysisType: string): Constrai
 
     if (excludedZones.includes(code)) {
       constrained += rowArea;
-      const label = labels[code] ?? code;
-      reasons[label] = (reasons[label] ?? 0) + rowArea;
+      addReason(own(labels, code) ?? code, rowArea);
 
       continue;
     }
@@ -175,25 +181,25 @@ function evaluateConstraints(zone: ZoneWithData, analysisType: string): Constrai
     const hazardHa = Math.min(rowArea, flood + slide);
 
     if (flood > 0) {
-      reasons[labels.flood_very_high] = (reasons[labels.flood_very_high] ?? 0) + flood;
+      addReason(labels.flood_very_high, flood);
     }
     if (slide > 0) {
-      reasons[labels.landslide_high] = (reasons[labels.landslide_high] ?? 0) + slide;
+      addReason(labels.landslide_high, slide);
     }
 
     constrained += hazardHa;
-    availableByZone[code] = (availableByZone[code] ?? 0) + rowArea - hazardHa;
+    availableByZone.set(code, (availableByZone.get(code) ?? 0) + rowArea - hazardHa);
   }
 
   const availableShare = zonedArea > 0 ? Math.max(0.0, 1 - constrained / zonedArea) : 0.0;
   // PHP arsort(): by value, largest first, ties keep their order
-  const sortedReasons = Object.entries(reasons).sort((a, b) => b[1] - a[1]);
+  const sortedReasons = [...reasons].sort((a, b) => b[1] - a[1]);
 
   return {
     excluded: availableShare < SUITABILITY_CONFIG.min_available_share,
     zoned_area_ha: zonedArea,
     constrained_ha: constrained,
-    available_zoned_ha: Object.values(availableByZone).reduce((sum, ha) => sum + ha, 0),
+    available_zoned_ha: [...availableByZone.values()].reduce((sum, ha) => sum + ha, 0),
     available_share: availableShare,
     available_by_zone: availableByZone,
     reasons: Object.fromEntries(sortedReasons.map(([label, ha]) => [label, phpRound(ha, 2)])),
@@ -201,9 +207,9 @@ function evaluateConstraints(zone: ZoneWithData, analysisType: string): Constrai
 }
 
 /** Area-weighted compatibility of the available zoning classes with the analysis type. */
-function zoningCompliance(availableByZone: Record<string, number>, analysisType: string): number {
-  const compatibility: Readonly<Record<string, number>> = SUITABILITY_CONFIG.zoning_compatibility[analysisType as AnalysisType] ?? {};
-  const entries = Object.entries(availableByZone);
+function zoningCompliance(availableByZone: Map<string, number>, analysisType: string): number {
+  const compatibility: Readonly<Record<string, number>> = own(SUITABILITY_CONFIG.zoning_compatibility, analysisType) ?? {};
+  const entries = [...availableByZone];
   const total = entries.reduce((sum, [, ha]) => sum + ha, 0);
 
   if (total <= 0) {
@@ -212,7 +218,7 @@ function zoningCompliance(availableByZone: Record<string, number>, analysisType:
 
   let weighted = 0.0;
   for (const [code, ha] of entries) {
-    weighted += ha * (compatibility[code] ?? 0.0);
+    weighted += ha * (own(compatibility, code) ?? 0.0);
   }
 
   return weighted / total;
@@ -220,14 +226,11 @@ function zoningCompliance(availableByZone: Record<string, number>, analysisType:
 
 /** Result for a barangay without CLUP hazard data: reported as not assessed instead of scored on guesses. */
 function notAssessed(zone: ZoneWithData, analysisType: string, useSubtype: string | null, criteria: SuitabilityCriterion[]): SuitabilityResult {
-  const weights: Record<string, number> = {};
-  for (const criterion of criteria) {
-    weights[criterion.criteria_name] = weightForType(criterion, analysisType);
-  }
-  const breakdown: Record<string, BreakdownEntry> = {};
-  for (const [name, weight] of Object.entries(weights)) {
-    breakdown[name] = { score: 0.0, weight, weighted: 0.0 };
-  }
+  // Object.fromEntries: own properties even for a name like "__proto__"; a repeated name keeps its first position
+  const weights: Record<string, number> = Object.fromEntries(criteria.map((c) => [c.criteria_name, weightForType(c, analysisType)]));
+  const breakdown: Record<string, BreakdownEntry> = Object.fromEntries(
+    Object.entries(weights).map(([name, weight]) => [name, { score: 0.0, weight, weighted: 0.0 }]),
+  );
   const area = phpRound(toFloat(zone.total_area_ha), 2);
 
   return {
@@ -283,7 +286,7 @@ export function scoreZone(zone: ZoneWithData, analysisType: string, criteria: Su
   const floodScore = Math.max(0.0, Math.min(1.0, 1 - floodRaw));
 
   // 2. SLOPE: lookup by dominant slope class
-  const slopeScore = SLOPE_SCORES[zone.dominant_slope_class ?? ""] ?? 0.5;
+  const slopeScore = own(SLOPE_SCORES, zone.dominant_slope_class) ?? 0.5;
 
   // 3. LIQUEFACTION: weighted exposure as a share of the barangay total in CLUP Table PF-26, inverted
   const liqTotal = tableTotal([hazard.liquefaction_hsa_ha, hazard.liquefaction_msa_ha, hazard.liquefaction_lsa_ha, hazard.liquefaction_none_ha], area);
@@ -337,21 +340,25 @@ export function scoreZone(zone: ZoneWithData, analysisType: string, criteria: Su
   };
 
   // 8. APPLY WEIGHTS: from suitability_criteria, never hardcoded
-  const appliedWeights: Record<string, number> = {};
-  const breakdown: Record<string, BreakdownEntry> = {};
+  // Entries + Object.fromEntries: own properties even for a name like "__proto__"; a repeated name keeps
+  // its first position with the last value, like a PHP array
+  const weightEntries: [string, number][] = [];
+  const breakdownEntries: [string, BreakdownEntry][] = [];
   let totalScore = 0.0;
 
   for (const criterion of criteria) {
     const weight = weightForType(criterion, analysisType);
-    const scoreKey = CRITERIA_SCORE_MAP[criterion.criteria_name];
+    const scoreKey = own(CRITERIA_SCORE_MAP, criterion.criteria_name);
     const score = scoreKey ? (scores[scoreKey] ?? 0.0) : 0.0;
     const weighted = weight * score;
 
-    appliedWeights[criterion.criteria_name] = weight;
-    breakdown[criterion.criteria_name] = { score: phpRound(score, 4), weight, weighted: phpRound(weighted, 4) };
+    weightEntries.push([criterion.criteria_name, weight]);
+    breakdownEntries.push([criterion.criteria_name, { score: phpRound(score, 4), weight, weighted: phpRound(weighted, 4) }]);
 
     totalScore += weighted;
   }
+  const appliedWeights: Record<string, number> = Object.fromEntries(weightEntries);
+  const breakdown: Record<string, BreakdownEntry> = Object.fromEntries(breakdownEntries);
 
   totalScore = phpRound(Math.min(1.0, Math.max(0.0, totalScore)), 4);
 
@@ -386,7 +393,7 @@ export function scoreZone(zone: ZoneWithData, analysisType: string, criteria: Su
   };
 }
 
-function hasRelations(zone: ZoneUnit | ZoneWithData): zone is ZoneWithData {
+function hasRelations(zone: ZoneUnit & Partial<ZoneRelations>): zone is ZoneWithData {
   return "hazard_data" in zone && "soil_data" in zone && "zoning_data" in zone;
 }
 
@@ -418,12 +425,24 @@ export class SuitabilityScoreService {
    * are missing, and the criteria when none are passed (calculateAll() passes them once for every zone).
    */
   async calculate(
-    zone: ZoneUnit | ZoneWithData,
+    zone: ZoneUnit & Partial<ZoneRelations>,
     analysisType: string,
     useSubtype: string | null = null,
     criteria: SuitabilityCriterion[] | null = null,
   ): Promise<SuitabilityResult> {
-    const loaded = hasRelations(zone) ? zone : { ...zone, ...(await this.data.zoneRelations(Number(zone.zone_unit_id))) };
+    let loaded: ZoneWithData;
+    if (hasRelations(zone)) {
+      loaded = zone;
+    } else {
+      // Laravel loadMissing(): load the relations, keep the ones the zone already has
+      const relations = await this.data.zoneRelations(Number(zone.zone_unit_id));
+      loaded = {
+        ...zone,
+        hazard_data: "hazard_data" in zone ? (zone.hazard_data ?? null) : relations.hazard_data,
+        soil_data: "soil_data" in zone ? (zone.soil_data ?? null) : relations.soil_data,
+        zoning_data: "zoning_data" in zone ? (zone.zoning_data ?? []) : relations.zoning_data,
+      };
+    }
 
     return scoreZone(loaded, analysisType, criteria ?? (await this.data.criteria()), useSubtype);
   }

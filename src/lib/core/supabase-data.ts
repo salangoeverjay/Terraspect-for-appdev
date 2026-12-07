@@ -41,14 +41,39 @@ export function zoneRelationsFromRow(row: ZoneRowWithEmbeds): ZoneRelations {
   };
 }
 
-/** A zone with its relations, from a row selected with embedded zone_hazard_data, zone_soil_data and zone_zoning_data. */
-export function zoneWithDataFromRow(row: ZoneRowWithEmbeds): ZoneWithData {
+function stripEmbeds(row: ZoneRowWithEmbeds): ZoneUnit {
   const { zone_hazard_data: _hazard, zone_soil_data: _soil, zone_zoning_data: _zoning, ...zone } = row;
   void _hazard;
   void _soil;
   void _zoning;
 
-  return { ...(zone as ZoneUnit), ...zoneRelationsFromRow(row) };
+  return zone as ZoneUnit;
+}
+
+/**
+ * A zone from a row with PostgREST embeds. Only the relations whose embed is in the row are set
+ * (zone_hazard_data → hazard_data, zone_soil_data → soil_data, zone_zoning_data → zoning_data), so
+ * SuitabilityScoreService.calculate() loads the missing ones, like Laravel's loadMissing().
+ */
+export function zoneWithDataFromRow(row: ZoneRowWithEmbeds): ZoneUnit & Partial<ZoneRelations> {
+  const relations = zoneRelationsFromRow(row);
+  const zone: ZoneUnit & Partial<ZoneRelations> = stripEmbeds(row);
+  if ("zone_hazard_data" in row) {
+    zone.hazard_data = relations.hazard_data;
+  }
+  if ("zone_soil_data" in row) {
+    zone.soil_data = relations.soil_data;
+  }
+  if ("zone_zoning_data" in row) {
+    zone.zoning_data = relations.zoning_data;
+  }
+
+  return zone;
+}
+
+/** A zone with all three relations, from a row selected with all three embeds (missing ones count as none). */
+export function completeZoneFromRow(row: ZoneRowWithEmbeds): ZoneWithData {
+  return { ...stripEmbeds(row), ...zoneRelationsFromRow(row) };
 }
 
 function rows<T>(result: { data: unknown; error: { message: string } | null }): T[] {
@@ -75,7 +100,7 @@ export function createSupabaseCoreData(client: SupabaseClient): CoreDataSource {
         query = query.in("zone_unit_id", options.zoneUnitIds);
       }
 
-      return rows<ZoneRowWithEmbeds>(await query).map(zoneWithDataFromRow);
+      return rows<ZoneRowWithEmbeds>(await query).map(completeZoneFromRow);
     },
 
     async zoneRelations(zoneUnitId) {

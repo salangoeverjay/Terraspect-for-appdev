@@ -2,7 +2,7 @@
 // shape supabase-js returns (embedded relations as arrays, numeric columns as JSON numbers).
 import { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
-import { zoneRelationsFromRow, zoneWithDataFromRow, type ZoneRowWithEmbeds } from "@/lib/core/supabase-data";
+import { completeZoneFromRow, zoneRelationsFromRow, type ZoneRowWithEmbeds } from "@/lib/core/supabase-data";
 import type { CoreDataSource, MangroveSpecies, SuitabilityCriterion, ZoneUnit } from "@/lib/core/types";
 
 /** A fresh in-memory Postgres with Supabase's auth schema stubbed, the schema and the seed loaded. */
@@ -64,7 +64,7 @@ export function sqlCoreData(db: PGlite): CountingDataSource {
          order by z.zone_unit_id`,
         ids ? [ids] : [],
       );
-      return rows.map(zoneWithDataFromRow);
+      return rows.map(completeZoneFromRow);
     },
     async zoneRelations(zoneUnitId) {
       count("zoneRelations");

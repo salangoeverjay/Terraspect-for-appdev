@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { MangroveRecommendationService, PLANTING_RULES, SITE_DATA_NEEDED } from "@/lib/core/mangrove";
 import type { ZoneUnit } from "@/lib/core/types";
-import { seededDatabase, sqlCoreData } from "./pglite";
+import { seededDatabase, sqlCoreData } from "../helpers/pglite";
 
 let db: PGlite;
 
@@ -46,6 +46,18 @@ describe("MangroveRecommendationService.forZone", () => {
     expect(result.species[1].category_label).toBe("Mangrove associate");
     expect(result.planting_rules).toEqual(PLANTING_RULES);
     expect(result.site_data_needed).toEqual(SITE_DATA_NEEDED);
+  });
+
+  it("labels an unknown category or tidal zone with its own value, even an Object.prototype name", async () => {
+    const service = new MangroveRecommendationService({
+      mangroveSpecies: async () => [
+        { id: 1, list_order: 1, local_name: "X", scientific_name: "X x", family: "F", category: "constructor", iucn_status: "Least concern", habit: "Tree", tidal_zone: "toString", zone_note: null, source: "S" },
+      ],
+    });
+    const result = await service.forZone({ unit_name: "Test", dominant_soil_type: null });
+    expect(result.species[0].category_label).toBe("constructor");
+    expect(result.species[0].tidal_zone_label).toBe("toString");
+    expect(result.zones).toEqual([]);
   });
 
   it("has no source when there are no species", async () => {

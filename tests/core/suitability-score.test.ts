@@ -4,9 +4,10 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { toFloat } from "@/lib/core/php";
 import { ReforestationStudyArea } from "@/lib/core/study-area";
 import { SuitabilityScoreService } from "@/lib/core/suitability-score";
-import { ANALYSIS_TYPES, type SuitabilityAnalysis, type ZoneUnit } from "@/lib/core/types";
+import { zoneWithDataFromRow } from "@/lib/core/supabase-data";
+import { ANALYSIS_TYPES, type SuitabilityAnalysis, type ZoneHazardData, type ZoneUnit } from "@/lib/core/types";
 import { normalizeTies } from "../helpers/normalize-ties";
-import { seededDatabase, sqlCoreData } from "./pglite";
+import { seededDatabase, sqlCoreData } from "../helpers/pglite";
 
 let db: PGlite;
 
@@ -211,6 +212,55 @@ describe("calculate", () => {
     await service.calculate(zone, "commercial", null, criteria);
     expect(data.calls.criteria).toBe(1);
     expect(data.calls.zoneRelations).toBeUndefined();
+  });
+
+  it("loads the relations a partial select left out (Laravel's loadMissing) and keeps the ones it has", async () => {
+    const data = sqlCoreData(db);
+    const service = new SuitabilityScoreService(data);
+    const hazard = (await db.query<{ row: ZoneHazardData }>("select to_jsonb(h) as row from zone_hazard_data h where zone_unit_id = 4")).rows.map((r) => r.row);
+    const partial = zoneWithDataFromRow({ ...(await zoneRow(4)), zone_hazard_data: hazard });
+
+    expect(partial).toHaveProperty("hazard_data");
+    expect(partial).not.toHaveProperty("soil_data");
+    expect(partial).not.toHaveProperty("zoning_data");
+
+    const fromPartial = await service.calculate(partial, "commercial");
+    const fromBare = await service.calculate(await zoneRow(4), "commercial");
+    expect(data.calls.zoneRelations).toBe(2);
+    expect(fromPartial.zone.zoning_data.length).toBeGreaterThan(0);
+    expect(fromPartial.zone.soil_data?.zone_unit_id).toBe(4);
+    const { zone: _a, ...partialResult } = fromPartial;
+    const { zone: _b, ...bareResult } = fromBare;
+    void _a;
+    void _b;
+    expect(partialResult).toStrictEqual(bareResult);
+    expect(partialResult.constraint?.excluded).toBe(false);
+  });
+
+  it("treats Object.prototype names as unknown keys, not inherited properties", async () => {
+    const service = new SuitabilityScoreService(sqlCoreData(db));
+    const zone = { ...(await zoneRow(4)), dominant_slope_class: "constructor" };
+
+    for (const type of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+      const result = await service.calculate(zone, type);
+      expect(result.applied_weights["Flood Risk"], type).toBe(0.3);
+      expect(result.scores.slope, type).toBe(0.5);
+      expect(result.constraint?.constrained_ha, type).toBe(0);
+      expect(Number.isFinite(result.total_score), type).toBe(true);
+    }
+
+    const [withData] = await sqlCoreData(db).zonesWithData({ zoneUnitIds: [4] });
+    const odd = {
+      ...withData,
+      zoning_data: [{ ...withData.zoning_data[0], zoning_code: "constructor", area_ha: 100, flood_very_high_ha: 0, landslide_high_ha: 0 }],
+    };
+    const result = await service.calculate(odd, "commercial", null, [
+      { ...(await sqlCoreData(db).criteria())[0], criteria_name: "__proto__" },
+    ]);
+    expect(result.scores.zoning).toBe(0);
+    expect(result.constraint?.available_share).toBe(1);
+    expect(Object.keys(result.applied_weights)).toEqual(["__proto__"]);
+    expect(Object.getPrototypeOf(result.applied_weights)).toBe(Object.prototype);
   });
 
   it("reports a barangay without hazard data as Not Assessed instead of scoring it", async () => {

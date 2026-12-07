@@ -71,6 +71,9 @@ export type MangroveRecommendation = {
   zonation_note: string;
 };
 
+/** A label from a fixed list, only for its own keys (a DB value like "constructor" is not a label). */
+const labelOf = (labels: Readonly<Record<string, string>>, key: string) => (Object.hasOwn(labels, key) ? labels[key] : key);
+
 function speciesRow(species: MangroveSpecies): MangroveSpeciesRow {
   return {
     id: Number(species.id),
@@ -78,11 +81,11 @@ function speciesRow(species: MangroveSpecies): MangroveSpeciesRow {
     scientific_name: species.scientific_name,
     family: species.family,
     category: species.category,
-    category_label: MANGROVE_CATEGORIES[species.category] ?? species.category,
+    category_label: labelOf(MANGROVE_CATEGORIES, species.category),
     iucn_status: species.iucn_status,
     habit: species.habit,
     tidal_zone: species.tidal_zone,
-    tidal_zone_label: MANGROVE_TIDAL_ZONES[species.tidal_zone] ?? species.tidal_zone,
+    tidal_zone_label: labelOf(MANGROVE_TIDAL_ZONES, species.tidal_zone),
     zone_note: species.zone_note,
   };
 }
