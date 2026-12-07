@@ -6,3 +6,4 @@
 export { laravelDate, routeNotFound, type ApiResult, type SuitabilityContext } from "./handlers/shared";
 export { breakdown, index, rankings, show, summary } from "./handlers/reads";
 export { compare, sensitivity } from "./handlers/methods";
+export { calculate, fromNlp } from "./handlers/analyses";
