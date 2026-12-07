@@ -314,25 +314,25 @@ export function LandingPage({ go }) {
           <div className="lp-shell">
             <div className="lp-section-tag">— Under the hood</div>
             <h2 className="lp-section-h">A three-tier architecture for spatial decisions.</h2>
-            <p className="lp-section-lead">Presentation, application and data layers — built on a self-hosted Laravel stack that keeps Panabo's records inside Panabo's network.</p>
+            <p className="lp-section-lead">Presentation, application and data layers — built with Next.js and Supabase, hosted on Vercel.</p>
             <div className="lp-arch">
               {[
                 {
                   tier: 'TIER 01 · PRESENTATION', title: "What the citizen sees.",
                   items: [
-                    ['①', 'Gemini 2.5 Flash AI', 'handles unstructured public queries with live barangay context.'],
-                    ['②', 'Zoning & Suitability Map', 'renders color-coded polygons with environmental alerts.'],
-                    ['③', 'Analytics & Report', 'panel for LGU planners.'],
+                    ['①', 'Next.js App Router', 'serves every screen, with the Gemini assistant grounded in live barangay data.'],
+                    ['②', 'MapLibre GL map', 'renders color-coded zoning, hazard and suitability polygons.'],
+                    ['③', 'Analytics & Reports', 'panel for LGU planners.'],
                   ],
                   style: {},
                 },
                 {
                   tier: 'TIER 02 · APPLICATION', title: 'Where decisions happen.',
                   items: [
-                    ['①', 'Intent parser', 'turns text into spatial filters.'],
+                    ['①', 'Route handlers', 'answer API calls on the server; Gemini turns questions into map filters.'],
                     ['②', 'MCDA engine', 'computes suitability with planner-tunable weights.'],
-                    ['③', 'Species matcher', 'resolves soil + elevation → native flora.'],
-                    ['④', 'DomPDF report writer', 'generates official documents.'],
+                    ['③', 'Species matcher', 'groups mangrove species by tidal zone.'],
+                    ['④', 'Print pages', 'lay out reports for the browser to print or save as PDF.'],
                   ],
                   style: { background: 'hsl(162 47% 39% / 0.04)', borderColor: 'hsl(162 47% 39% / 0.25)' },
                 },
@@ -341,8 +341,8 @@ export function LandingPage({ go }) {
                   items: [
                     ['①', 'Zoning polygons', 'from the official CLUP.'],
                     ['②', 'Soil & topographic', 'datasets for ecological matching.'],
-                    ['③', 'MCDA weight tables', 'versioned per analysis.'],
-                    ['④', 'SQLite spatial DB', 'hosted via Laragon.'],
+                    ['③', 'AHP weight tables', 'with the weights each analysis applied.'],
+                    ['④', 'Supabase PostgreSQL', 'with Row Level Security and Supabase Auth.'],
                   ],
                   style: {},
                 },
