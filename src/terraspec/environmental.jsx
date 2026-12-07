@@ -13,28 +13,10 @@ export function EnvironmentalScreen() {
   const [data, setData]       = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState(null);
-  const [exporting, setExporting] = useState(false);
 
-  // Download through fetch so a rate limit or server error shows a message instead of saving a broken file
-  async function exportReport() {
-    setExporting(true);
-    setError(null);
-    try {
-      const res = await fetch('/environmental/report', { headers: { Accept: 'application/pdf, application/json' } });
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}));
-        throw new Error(json.message ?? `HTTP ${res.status}`);
-      }
-      const blob = await res.blob();
-      const name = /filename="?([^";]+)"?/.exec(res.headers.get('content-disposition') ?? '')?.[1] ?? 'environmental-assessment-panabo.pdf';
-      const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
-      link.click();
-      URL.revokeObjectURL(link.href);
-    } catch (e) {
-      setError(`Could not export the report (${e.message}).`);
-    } finally {
-      setExporting(false);
-    }
+  // The report is a print-ready page (Laravel's dompdf download): the browser saves it as PDF
+  function exportReport() {
+    window.open('/print/environmental', '_blank', 'noopener');
   }
 
   useEffect(() => {
@@ -58,8 +40,8 @@ export function EnvironmentalScreen() {
           <h1 className="page-title">Environmental Analysis</h1>
           <p className="page-subtitle">Hazards, restrictions and watersheds per barangay from verified sources · Panabo City</p>
         </div>
-        <Btn variant="outline" icon="download" disabled={loading || exporting} onClick={exportReport}>
-          {exporting ? 'Generating…' : 'Export Report'}
+        <Btn variant="outline" icon="download" disabled={loading} onClick={exportReport}>
+          Export Report
         </Btn>
       </div>
 
