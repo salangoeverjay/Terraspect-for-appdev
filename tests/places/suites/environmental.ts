@@ -1,25 +1,14 @@
-import type { PGlite } from "@electric-sql/pglite";
 import { createHash } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { environmentalData, numberFormat, reportMeta } from "@/lib/places/environmental";
-import { seededDatabase } from "../helpers/pglite";
-import { fixture, sqlPlacesSource } from "./sql-places-data";
-
-let db: PGlite;
-
-beforeAll(async () => {
-  db = await seededDatabase();
-});
-
-afterAll(async () => {
-  await db.close();
-});
+import { fixture } from "../sql-places-data";
+import { ctx } from "../context";
 
 describe("GET /api/environmental/summary", () => {
   it("equals the Laravel fixture", async () => {
     const golden = await fixture("environmental__summary.json");
     expect(golden.status).toBe(200);
-    expect(await environmentalData(sqlPlacesSource(db))).toStrictEqual(golden.body);
+    expect(await environmentalData(ctx.source())).toStrictEqual(golden.body);
   });
 });
 
@@ -50,7 +39,7 @@ describe("/print/environmental (port of pdf/environmental-report.blade.php)", ()
     const { createElement } = await import("react");
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { EnvironmentalReport } = await import("@/app/print/environmental/environmental-report");
-    const data = await environmentalData(sqlPlacesSource(db));
+    const data = await environmentalData(ctx.source());
     const meta = reportMeta(new Date("2026-12-08T04:05:09Z"));
     const html = renderToStaticMarkup(createElement(EnvironmentalReport, { data, meta }));
     const text = html.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<!-- -->/g, "").replace(/<[^>]+>/g, "|");

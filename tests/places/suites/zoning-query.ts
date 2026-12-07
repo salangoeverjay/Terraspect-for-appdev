@@ -1,19 +1,8 @@
-import type { PGlite } from "@electric-sql/pglite";
 import { readFileSync } from "node:fs";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { zoningQuery } from "@/lib/places/zoning-query";
-import { seededDatabase } from "../helpers/pglite";
-import { fixture, sqlPlacesSource } from "./sql-places-data";
-
-let db: PGlite;
-
-beforeAll(async () => {
-  db = await seededDatabase();
-});
-
-afterAll(async () => {
-  await db.close();
-});
+import { fixture } from "../sql-places-data";
+import { ctx } from "../context";
 
 /** The query string the screen sends for a fixture's query (arrays as `name[]=`). */
 function searchParams(query: Record<string, unknown>): URLSearchParams {
@@ -28,7 +17,7 @@ function searchParams(query: Record<string, unknown>): URLSearchParams {
   return params;
 }
 
-const run = (query: string) => zoningQuery(sqlPlacesSource(db), new URLSearchParams(query));
+const run = (query: string) => zoningQuery(ctx.source(), new URLSearchParams(query));
 
 const zoningFixtures: string[] = JSON.parse(readFileSync("tests/fixtures/laravel/index.json", "utf8"))
   .fixtures.map((entry: { file: string }) => entry.file)
@@ -42,7 +31,7 @@ describe("GET /api/zoning/query fixtures", () => {
   for (const file of zoningFixtures) {
     it(`equals ${file}`, async () => {
       const golden = await fixture(file);
-      const result = await zoningQuery(sqlPlacesSource(db), searchParams(golden.request.query));
+      const result = await zoningQuery(ctx.source(), searchParams(golden.request.query));
       expect(result.status).toBe(golden.status);
       expect(result.body).toStrictEqual(golden.body);
     });

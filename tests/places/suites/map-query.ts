@@ -1,30 +1,9 @@
-import type { PGlite } from "@electric-sql/pglite";
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ALL_MODELS_BUSY_REPLY, GeminiClient, resetGeminiCooldowns } from "@/lib/core/gemini-client";
 import { RATE_LIMITS, rateLimit, resetRateLimits } from "@/lib/core/rate-limit";
 import { ReforestationStudyArea } from "@/lib/core/study-area";
-import type { PlacesSource } from "@/lib/places/data";
 import { BLOCKED_MESSAGE, handleMapInterpret, MapQueryInterpreterService } from "@/lib/places/map-query";
-import { seededDatabase } from "../helpers/pglite";
-import { sqlPlacesSource } from "./sql-places-data";
-
-let db: PGlite;
-let source: PlacesSource;
-
-beforeAll(async () => {
-  db = await seededDatabase();
-  source = sqlPlacesSource(db);
-});
-
-afterAll(async () => {
-  await db.close();
-});
-
-beforeEach(() => {
-  resetGeminiCooldowns();
-  resetRateLimits();
-  vi.spyOn(console, "warn").mockImplementation(() => {});
-});
+import { ctx } from "../context";
 
 const ENV = { GEMINI_API_KEY: "test-key", GEMINI_MODEL: "model-a", GEMINI_FALLBACK_MODELS: "model-b" };
 
@@ -55,7 +34,7 @@ function post(body: unknown, { ip = "203.0.113.7", contentType = "application/js
 
 async function call(request: Request, client: GeminiClient) {
   const response = await handleMapInterpret(request, {
-    service: async () => new MapQueryInterpreterService(client, source, new ReforestationStudyArea(source)),
+    service: async () => new MapQueryInterpreterService(client, ctx.source(), new ReforestationStudyArea(ctx.source())),
   });
   return { status: response.status, body: await response.json(), headers: response.headers };
 }
@@ -64,6 +43,16 @@ const NOTE =
   "Reforestation study area: J.P. Laurel and San Pedro (barangays with mapped reforestation or mangrove sites, including proposed ones). Other barangays are not part of the reforestation study.";
 
 describe("POST /api/map/interpret", () => {
+  beforeEach(() => {
+    resetGeminiCooldowns();
+    resetRateLimits();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("returns the validated filters, dropping values TerraSpec does not know", async () => {
     const { client, calls } = fakeGemini(() =>
       answer(
