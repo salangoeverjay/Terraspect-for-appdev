@@ -1,12 +1,12 @@
 import { type EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
+import { safeRedirectUrl } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/server";
 
 /** Finishes email confirmation links sent by Supabase Auth. */
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
-  const nextParam = searchParams.get("next") ?? "/dashboard";
-  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/dashboard";
+  const next = safeRedirectUrl(searchParams.get("next"), origin);
   const supabase = await createClient();
 
   const code = searchParams.get("code");
@@ -19,5 +19,5 @@ export async function GET(request: NextRequest) {
       ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
       : { error: new Error("Missing confirmation code") };
 
-  return NextResponse.redirect(new URL(error ? "/dashboard?confirm=failed" : next, origin));
+  return NextResponse.redirect(error ? new URL("/dashboard?confirm=failed", origin) : next);
 }
