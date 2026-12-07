@@ -1,0 +1,10 @@
+# Vercel installs PHP and npm packages and builds the assets itself.
+/vendor
+/node_modules
+/public/build
+/public/hot
+/storage/logs
+/storage/pail
+.env
+.env.*
+!.env.example
