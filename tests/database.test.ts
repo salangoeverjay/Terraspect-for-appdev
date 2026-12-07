@@ -64,6 +64,11 @@ async function newDatabase() {
     create function auth.uid() returns uuid language sql stable as
       $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     grant usage on schema auth to anon, authenticated;
+    -- Like Supabase: the API roles get table privileges on everything created in public,
+    -- and schema.sql narrows them where it needs to (e.g. profiles columns).
+    grant usage on schema public to anon, authenticated;
+    alter default privileges in schema public grant select, insert, update, delete on tables to anon, authenticated;
+    alter default privileges in schema public grant usage on sequences to anon, authenticated;
   `);
   return database;
 }
@@ -73,9 +78,6 @@ beforeAll(async () => {
   await db.exec(schemaSql);
   await db.exec(seedSql);
   await db.exec(`
-    grant usage on schema public to anon, authenticated;
-    grant select, insert, update, delete on all tables in schema public to anon, authenticated;
-    grant usage on all sequences in schema public to anon, authenticated;
     insert into auth.users (id, email, raw_user_meta_data) values
       ('${ADMIN}', 'admin@test.local', '{"full_name":"Ada Admin"}'),
       ('${PLANNER}', 'planner@test.local', '{"full_name":"Pia Planner"}'),
@@ -267,6 +269,33 @@ describe("profiles", () => {
       { full_name: "Vic V." },
     ]);
     expect(await as(VIEWER, "update profiles set full_name = 'Hacked' where id = $1 returning id", [OTHER])).toEqual([]);
+  });
+
+  it("stops users, admins included, from changing a profile's email or created_at through the API", async () => {
+    await expect(as(VIEWER, "update profiles set email = 'admin@test.local' where id = $1", [VIEWER])).rejects.toThrow(/permission denied/);
+    await expect(as(VIEWER, "update profiles set created_at = now() - interval '1 year' where id = $1", [VIEWER])).rejects.toThrow(
+      /permission denied/,
+    );
+    await expect(as(ADMIN, "update profiles set email = 'x@test.local' where id = $1", [VIEWER])).rejects.toThrow(/permission denied/);
+    const rows = await db.query<{ email: string }>("select email from profiles where id = $1", [VIEWER]);
+    expect(rows.rows[0].email).toBe("viewer@test.local");
+  });
+
+  it("still rejects an email change in the trigger if the column grant is ever widened", async () => {
+    await db.exec("grant update (email) on public.profiles to authenticated;");
+    try {
+      await expect(as(VIEWER, "update profiles set email = 'admin@test.local' where id = $1", [VIEWER])).rejects.toThrow(
+        /Only the name and role/,
+      );
+    } finally {
+      await db.exec("revoke update (email) on public.profiles from authenticated;");
+    }
+  });
+
+  it("lets the SQL Editor (no signed-in user) fix a profile's email", async () => {
+    const rows = await db.query<{ email: string }>("update profiles set email = 'other2@test.local' where id = $1 returning email", [OTHER]);
+    expect(rows.rows[0].email).toBe("other2@test.local");
+    await db.query("update profiles set email = 'other@test.local' where id = $1", [OTHER]);
   });
 
   it("lets an admin change another user's role", async () => {

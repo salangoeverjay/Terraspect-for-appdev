@@ -277,7 +277,8 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- Only admins may change a role (users may still edit their own name), and the last admin
--- can never lose the admin role.
+-- can never lose the admin role. Email, id and created_at come from sign-up and change only
+-- in the SQL Editor, so nobody can pose as a colleague in the admin's user list.
 create or replace function public.guard_profile_role()
 returns trigger
 language plpgsql
@@ -285,6 +286,10 @@ security definer
 set search_path = public
 as $$
 begin
+  if auth.uid() is not null and (new.email is distinct from old.email or new.id is distinct from old.id
+     or new.created_at is distinct from old.created_at) then
+    raise exception 'Only the name and role of a profile can be changed';
+  end if;
   if new.role is distinct from old.role then
     -- auth.uid() is null in the SQL Editor, where the project owner sets the first admin.
     if auth.uid() is not null and coalesce(public.current_user_role(), '') <> 'admin' then
@@ -306,6 +311,10 @@ drop trigger if exists guard_profile_role on public.profiles;
 create trigger guard_profile_role
   before update on public.profiles
   for each row execute function public.guard_profile_role();
+
+-- The API may update only these profile columns (the trigger above also checks).
+revoke update on public.profiles from anon, authenticated;
+grant update (full_name, role) on public.profiles to authenticated;
 
 -- Admin > Users > Delete. The app has no service-role key, so deleting an Auth user goes
 -- through this function. Only admins may call it; nobody can delete themselves or the
