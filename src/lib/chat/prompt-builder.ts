@@ -101,6 +101,10 @@ ${dataContext}
   }
 
   /**
+   * Not used at runtime: the chatbot never writes report narratives. The live copy is
+   * ReportNarrativePrompts.narrativePrompt() in src/lib/reports/narrative.ts, which the report
+   * generator uses; change that one. This port stays only so the class satisfies ChatPrompts.
+   *
    * @param ctx the report data: report_type, zone (a zone_units row), total_pct and suitability_level,
    *   criteria_breakdown, hazard (a zone_hazard_data row), restrictions, mangrove ({zones}), rankings
    */
