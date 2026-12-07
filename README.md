@@ -51,25 +51,27 @@ The code is in [`src/lib/suitability.ts`](src/lib/suitability.ts).
 
 ## Database
 
-Seven tables in the `public` schema, all with Row Level Security turned on:
+Fourteen tables in the `public` schema, all with Row Level Security turned on. Apart from `profiles`, they mirror the TerraSpec Laravel tables (same names, columns and ids):
 
 | Table | Purpose | Key relationships |
 |---|---|---|
 | `profiles` | Name, email and role of each user | `id` → `auth.users.id` |
-| `barangays` | The 40 barangays (area, population, density, tier) | |
-| `criteria` | The seven suitability criteria | |
-| `criterion_weights` | AHP weight per criterion and land use | `criterion_id` → `criteria`, `updated_by` → `profiles` |
-| `land_assessments` | Usable land per barangay and land use (constraint sieve) | `barangay_id` → `barangays` |
-| `criterion_scores` | Normalised 0–1 score per barangay, land use and criterion | (`barangay_id`, `land_use`) → `land_assessments`, `criterion_id` → `criteria` |
-| `site_proposals` | Proposed sites and their review status | `barangay_id` → `barangays`, `created_by` / `reviewed_by` → `profiles` |
+| `zone_units` | The 40 barangays (area, population, density, tier, soil, slope) | |
+| `zone_hazard_data`, `zone_soil_data`, `zone_zoning_data` | Hazard, soil and zoning areas per barangay | `zone_unit_id` → `zone_units` |
+| `population_projections` | Projected population per barangay and year | `zone_unit_id` → `zone_units` |
+| `suitability_criteria` | The seven criteria and their AHP weight per land use | |
+| `suitability_analyses` | Suitability result per barangay and land use | `zone_unit_id` → `zone_units`, `user_id` → `profiles` |
+| `environmental_restrictions`, `zone_restrictions` | Restrictions and the barangays they cover | `restriction_id`, `zone_unit_id` |
+| `tree_species`, `mangrove_species`, `reforestation_sites` | Reforestation species and existing mangrove sites | `zone_unit_id` → `zone_units` |
+| `reports` | Saved reports | `zone_unit_id` → `zone_units`, `generated_by` → `profiles` |
 
-**Access control.** The rules are enforced in the database by RLS policies and triggers, not only in the UI:
+**Access control.** The rules are enforced in the database by RLS policies, triggers and a security-definer function, not only in the UI:
 
-- Anyone can read the reference data: barangays, criteria, scores and weights.
-- Only admins can update weights or change roles. A trigger blocks role changes by anyone else.
-- Users see and change only their own proposals, and only while they are pending. Planners and admins see all of them. Only planners and admins can set a status.
+- Anyone, even signed out, can read the reference data and the suitability results.
+- Planners and admins edit the planning data, AHP weights, species, restrictions and analyses, and are the only ones who can read or write reports.
+- Only admins change roles (a trigger blocks anyone else), and the last admin can never lose the role. Admins delete users with `admin_delete_user()`, which refuses self-deletion and the last admin.
 
-The full schema is in [`supabase/schema.sql`](supabase/schema.sql). The data comes from the TerraSpec capstone database (CLUP 2020). [`scripts/build-seed.mjs`](scripts/build-seed.mjs) generates [`supabase/seed.sql`](supabase/seed.sql) from `data/terraspec-export.json`.
+The full schema is in [`supabase/schema.sql`](supabase/schema.sql). [`scripts/export-seed.mjs`](scripts/export-seed.mjs) (`npm run db:seed`) reads the Laravel tables over the Supabase session pooler and writes [`supabase/seed.sql`](supabase/seed.sql); it needs `SUPABASE_DB_PASSWORD` in `.env.local`.
 
 ## Running it locally
 
