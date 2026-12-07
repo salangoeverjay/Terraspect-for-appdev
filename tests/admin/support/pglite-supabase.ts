@@ -298,11 +298,23 @@ export function pgliteSupabase(db: PGlite, userId: string | null): SupabaseClien
     async rpc(fn: string, args: Record<string, unknown> = {}): Promise<Result> {
       try {
         const params: unknown[] = [];
-        const named = Object.entries(args).map(([k, v]) => (params.push(param(v)), `${ident(k)} => $${params.length}`));
-        const rows = await run(async (tx) => (await tx.query<{ result: unknown }>(`select public.${ident(fn)}(${named.join(", ")}) as result`, params)).rows);
-        // A void function answers with an empty value, which supabase-js reports as null
-        const result = rows[0]?.result;
-        return { data: result === "" || result === undefined ? null : result, error: null, count: null, status: 200, statusText: "OK" };
+        // Arrays stay arrays (PostgREST turns a JSON array argument into a Postgres array)
+        const named = Object.entries(args).map(([k, v]) => (params.push(Array.isArray(v) ? v : param(v)),`${ident(k)} => $${params.length}`));
+        const call = `public.${ident(fn)}(${named.join(", ")})`;
+        const data = await run(async (tx) => {
+          const { rows: kind } = await tx.query<{ proretset: boolean }>(
+            "select proretset from pg_proc where proname = $1 and pronamespace = 'public'::regnamespace",
+            [fn],
+          );
+          if (kind[0]?.proretset) {
+            // A set-returning function answers with an array of rows, as PostgREST does
+            return (await tx.query<{ row: unknown }>(`select to_json(r) as row from ${call} r`, params)).rows.map((r) => r.row);
+          }
+          const result = (await tx.query<{ result: unknown }>(`select ${call} as result`, params)).rows[0]?.result;
+          // A void function answers with an empty value, which supabase-js reports as null
+          return result === "" || result === undefined ? null : result;
+        });
+        return { data, error: null, count: null, status: 200, statusText: "OK" };
       } catch (e) {
         return { data: null, error: toPgError(e), count: null, status: 400, statusText: "Bad Request" };
       }

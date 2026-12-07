@@ -112,6 +112,23 @@ describe("schema", () => {
     await fresh.close();
   });
 
+  it("has a pending-hosted.sql that re-applies cleanly on top of the schema", async () => {
+    const fresh = await newDatabase();
+    await fresh.exec(schemaSql);
+    const pendingSql = readFileSync("supabase/pending-hosted.sql", "utf8");
+    await fresh.exec(pendingSql);
+    await fresh.exec(pendingSql);
+    const policies = await fresh.query<{ policyname: string }>(
+      "select policyname from pg_policies where schemaname = 'public' and tablename = 'profiles' and cmd = 'SELECT'",
+    );
+    expect(policies.rows).toEqual([{ policyname: "Read own profile or admin reads all" }]);
+    const functions = await fresh.query<{ proname: string }>(
+      "select proname from pg_proc where pronamespace = 'public'::regnamespace and proname in ('profile_names', 'active_report_count') order by proname",
+    );
+    expect(functions.rows.map((r) => r.proname)).toEqual(["active_report_count", "profile_names"]);
+    await fresh.close();
+  });
+
   it("turns on Row Level Security for every public table", async () => {
     const rows = await db.query<{ relname: string }>(
       "select relname from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity",
@@ -321,6 +338,42 @@ describe("profiles", () => {
 
   it("hides all profiles from signed-out visitors", async () => {
     expect(await asAnon("select id from profiles")).toEqual([]);
+  });
+
+  it("hides other users' profiles, emails included, from a planner", async () => {
+    expect(await as(PLANNER, "select id from profiles")).toEqual([{ id: PLANNER }]);
+    expect(await as(PLANNER, "select email from profiles where id = $1", [VIEWER])).toEqual([]);
+    expect(await as(PLANNER, "select email from profiles where id = $1", [ADMIN])).toEqual([]);
+  });
+
+  it("still lets an admin list every profile with its email (Admin > Users)", async () => {
+    const rows = await as<{ id: string; email: string }>(ADMIN, "select id, email from profiles order by id");
+    expect(rows.map((r) => r.id)).toEqual([ADMIN, PLANNER, VIEWER, OTHER]);
+    expect(rows.find((r) => r.id === VIEWER)?.email).toBe("viewer@test.local");
+  });
+});
+
+describe("profile_names", () => {
+  const call = "select id, full_name from public.profile_names($1::uuid[]) order by id";
+
+  it("gives a planner the names (and only the names) of the given profiles", async () => {
+    const rows = await as(PLANNER, call, [[ADMIN, OTHER]]);
+    expect(rows).toEqual([
+      { id: ADMIN, full_name: "Ada Admin" },
+      { id: OTHER, full_name: "Oli Other" },
+    ]);
+  });
+
+  it("gives an admin the names too", async () => {
+    expect(await as(ADMIN, call, [[PLANNER]])).toEqual([{ id: PLANNER, full_name: "Pia Planner" }]);
+  });
+
+  it("gives a viewer no rows", async () => {
+    expect(await as(VIEWER, call, [[ADMIN, PLANNER, VIEWER]])).toEqual([]);
+  });
+
+  it("cannot be called by signed-out visitors", async () => {
+    await expect(asAnon(call, [[ADMIN]])).rejects.toThrow(/permission denied/);
   });
 });
 

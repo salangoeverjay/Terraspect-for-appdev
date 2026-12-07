@@ -79,7 +79,8 @@ export function createSupabaseReportsData(supabase: SupabaseClient): ReportsData
       if (ids.length === 0) {
         return new Map();
       }
-      const rows = unwrap(await supabase.from("profiles").select("id, full_name").in("id", ids)) as { id: string; full_name: string }[];
+      // RLS hides other profiles from planners; profile_names() gives staff the names only
+      const rows = (unwrap(await supabase.rpc("profile_names", { ids })) ?? []) as { id: string; full_name: string }[];
       return new Map(rows.map((r) => [r.id, r.full_name]));
     },
   };
