@@ -10,7 +10,11 @@ describe("phpRound", () => {
     expect(phpRound(-1.955, 2)).toBe(-1.96);
   });
 
-  it("treats decimal midpoints that floats store just below .5 as midpoints (PHP 8.4)", () => {
+  it("pre-rounds to 15 significant digits, so decimal midpoints stored just below .5 round up (PHP <= 8.3)", () => {
+    // Products the stored Laravel results rounded up: 0.15 * 0.019, 0.1 * 0.6395, 0.3 * 0.8985
+    expect(phpRound(0.15 * 0.019, 4)).toBe(0.0029);
+    expect(phpRound(0.1 * 0.6395, 4)).toBe(0.064);
+    expect(phpRound(0.3 * 0.8985, 4)).toBe(0.2696);
     // 0.285 * 100 = 28.499999999999996 in binary floating point
     expect(phpRound(0.285, 2)).toBe(0.29);
     expect(phpRound(1.005, 2)).toBe(1.01);

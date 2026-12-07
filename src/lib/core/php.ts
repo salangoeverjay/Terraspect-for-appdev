@@ -5,36 +5,42 @@
 /** A pgsql `numeric` column: a string from PGlite / node-postgres, a number from PostgREST (supabase-js). */
 export type Numeric = number | string;
 
+/** PHP's php_round_helper() for PHP_ROUND_HALF_UP. */
+const roundHalfUp = (value: number) => (value >= 0.0 ? Math.floor(value + 0.5) : Math.ceil(value - 0.5));
+
+/** PHP's php_intpow10(): exact powers of ten up to 1e22. */
+const intPow10 = (power: number) => 10 ** power;
+
 /**
- * PHP 8.4 `round($value, $places)`: half away from zero, where the midpoint is the double nearest to the
- * decimal midpoint, so round(0.285, 2) is 0.29 even though 0.285 * 100 is 28.499999999999996.
+ * PHP `round($value, $places)` (the PHP 5.3 to 8.3 algorithm, which the Laravel site uses): half away from
+ * zero, after pre-rounding to the 15 significant digits a double guarantees. So round(0.15 * 0.019, 4) is
+ * 0.0029 although the double is 0.0028499999999999997, as the stored Laravel results show.
  */
 export function phpRound(value: number, places = 0): number {
   if (!Number.isFinite(value) || value === 0) {
     return value;
   }
 
-  const exponent = 10 ** Math.abs(places);
-  const scale = (n: number) => (places > 0 ? n * exponent : n / exponent);
-  const unscale = (n: number) => (places > 0 ? n / exponent : n * exponent);
-  const sign = value < 0 ? -1 : 1;
+  const precisionPlaces = 14 - Math.floor(Math.log10(Math.abs(value)));
+  const f1 = intPow10(Math.abs(places));
+  let tmp: number;
 
-  let integral = value >= 0 ? Math.floor(scale(value)) : Math.ceil(scale(value));
-  if (unscale(integral + sign) === value) {
-    integral += sign;
+  if (precisionPlaces > places && precisionPlaces - 15 < places) {
+    let usePrecision = Math.max(precisionPlaces, -(4 * 15));
+    // Pre-round to the precision: the result is always something * 1e14
+    tmp = roundHalfUp(usePrecision >= 0 ? value * intPow10(usePrecision) : value / intPow10(-usePrecision));
+    usePrecision = Math.max(-(4 * 15), places - usePrecision);
+    tmp = tmp / intPow10(Math.abs(usePrecision));
+  } else {
+    tmp = places >= 0 ? value * f1 : value / f1;
+    // Beyond double precision: rounding is pointless
+    if (Math.abs(tmp) >= 1e15) {
+      return value;
+    }
   }
 
-  // Beyond double precision: rounding is pointless
-  if (Math.abs(integral) >= 1e16) {
-    return value;
-  }
-
-  const edgeCase = Math.abs(unscale(integral + sign * 0.5));
-  if (Math.abs(value) >= edgeCase) {
-    integral += sign;
-  }
-
-  const result = unscale(integral);
+  tmp = roundHalfUp(tmp);
+  const result = places > 0 ? tmp / f1 : tmp * f1;
 
   return result === 0 ? 0 : result;
 }
