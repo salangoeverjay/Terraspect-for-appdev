@@ -180,6 +180,82 @@ export function parseQuery(search: URLSearchParams): PhpArray {
   return cleanInput(result) as PhpArray;
 }
 
+/**
+ * `$request->all()` for a POST: the JSON body (a Content-Type with /json or +json; invalid JSON reads as
+ * empty) or the form body, with query string values for keys the body lacks, then TrimStrings and
+ * ConvertEmptyStringsToNull.
+ */
+export async function readInput(request: Request): Promise<PhpArray> {
+  const contentType = request.headers.get("content-type") ?? "";
+  const body = new PhpArray();
+
+  if (/\/json|\+json/i.test(contentType)) {
+    let parsed: unknown = null;
+    try {
+      parsed = JSON.parse(await request.text());
+    } catch {
+      parsed = null;
+    }
+    // PHP (array) json_decode(..., true): an object or list keeps its keys, a scalar becomes [0 => value]
+    const cleaned = cleanInput(parsed !== null && typeof parsed === "object" ? parsed : parsed === null ? {} : [parsed]);
+    if (cleaned instanceof PhpArray) {
+      cleaned.entries.forEach((value, key) => body.set(key, value));
+    }
+  } else if (/multipart\/form-data/i.test(contentType)) {
+    const form = await request.formData();
+    const params = new URLSearchParams();
+    form.forEach((value, key) => {
+      if (typeof value === "string") {
+        params.append(key, value);
+      }
+    });
+    parseQuery(params).entries.forEach((value, key) => body.set(key, value));
+  } else {
+    parseQuery(new URLSearchParams(await request.text())).entries.forEach((value, key) => body.set(key, value));
+  }
+
+  parseQuery(new URL(request.url).searchParams).entries.forEach((value, key) => {
+    if (body.get(key) === undefined) {
+      body.set(key, value);
+    }
+  });
+
+  return body;
+}
+
+/** PHP's (string) cast / string interpolation of a decoded JSON value. */
+export function phpString(value: unknown): string {
+  if (typeof value === "string") {
+    return value;
+  }
+  if (typeof value === "number") {
+    return Number.isInteger(value) && Math.abs(value) < 1e15 ? String(value) : String(Number(value.toPrecision(14))).replace("e+", "E+").replace("e-", "E-");
+  }
+  if (value === true) {
+    return "1";
+  }
+  if (value === false || value === null || value === undefined) {
+    return "";
+  }
+
+  return "Array";
+}
+
+/** PHP's (bool) cast of a decoded JSON value: false, 0, 0.0, "", "0", empty arrays and null are false. */
+export function phpBool(value: unknown): boolean {
+  if (value instanceof PhpArray) {
+    return value.entries.size > 0;
+  }
+  if (Array.isArray(value)) {
+    return value.length > 0;
+  }
+  if (value !== null && typeof value === "object") {
+    return Object.keys(value).length > 0;
+  }
+
+  return !(value === false || value === 0 || value === "" || value === "0" || value === null || value === undefined);
+}
+
 /** PHP is_numeric(): numbers, and numeric strings (leading/trailing whitespace allowed, no hex). */
 export function phpIsNumeric(value: unknown): boolean {
   if (typeof value === "number") {
