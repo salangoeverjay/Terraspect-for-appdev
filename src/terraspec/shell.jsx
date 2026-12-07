@@ -82,7 +82,8 @@ function ModalHeader({ icon, title }) {
   );
 }
 
-// Supabase sign-in. Staff (admin, planner) enter the LGU Admin mode; viewers stay in the public view, signed in.
+// Supabase sign-in. Staff (admin, planner) enter the LGU Admin mode; a viewer stays signed in on the public view
+// and the modal stays open with Laravel's "This account does not have LGU access."
 function LoginModal({ onSuccess, onClose, onSignUp, notice }) {
   const { signIn } = useSession();
   const [email, setEmail]       = useState('');
@@ -100,6 +101,13 @@ function LoginModal({ onSuccess, onClose, onSignUp, notice }) {
 
     try {
       const session = await signIn(email, password);
+      if (!session.isStaff) {
+        // Laravel's answer for a non-staff account. Unlike Laravel the viewer stays signed in
+        // (public screens, account menu); the modal stays open so another account can sign in.
+        setError('This account does not have LGU access.');
+        setLoading(false);
+        return;
+      }
       onSuccess(session);
     } catch (err) {
       setError(err.message || 'Connection error. Please try again.');
