@@ -22,7 +22,7 @@ Source: the TerraSpec system itself (its screens and features). Cite as [TerraSp
 ## Suitability
 - Choose a land use: commercial, residential, industrial, agricultural or reforestation. TerraSpec ranks the barangays with the AHP-Weighted Linear Combination (AHP-WLC) after removing constrained land, and shows each barangay's score, suitability level and criteria breakdown.
 - Method comparison compares AHP-WLC with AHP-TOPSIS, EWM-WLC and EWM-TOPSIS (rank shift, same level, shared top 5). Sensitivity analysis shows how the ranking changes when a criterion's weight changes.
-- The report button opens a printable Land Suitability Analysis Report.
+- Signed-in staff also see "Export PDF" (the selected land use, or only the ticked barangays) and "Export All Types"; each opens a printable Land Suitability Analysis Report in a new tab, to print or save as a PDF from the browser.
 
 ## Barangay Profiles
 - Pick a barangay to see its land use and zoning, usable land, hazard flags (flood, landslide, liquefaction), environmental restrictions, soil types, suitability by land use and its mangrove reforestation sites. "Show on map" opens it in the Map Viewer.
