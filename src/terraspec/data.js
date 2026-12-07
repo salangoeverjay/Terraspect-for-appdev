@@ -125,7 +125,7 @@ let summaryPromise = null;
 // screens that need it until refreshSuitabilitySummary() is called.
 export function fetchSuitabilitySummary() {
   if (!summaryPromise) {
-    summaryPromise = fetch('/suitability/summary', { headers: { Accept: 'application/json' } })
+    summaryPromise = fetch('/api/suitability/summary', { headers: { Accept: 'application/json' } })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(json => json.data)
       .catch(e => { summaryPromise = null; throw e; });

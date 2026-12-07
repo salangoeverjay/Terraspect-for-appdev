@@ -226,7 +226,7 @@ export function SuitabilityScreen({ role = 'public' }) {
     setLoading(true);
     setError(null);
     setCheckedIds(new Set());
-    getJson(`/suitability/rankings?analysis_type=${analysisType}`)
+    getJson(`/api/suitability/rankings?analysis_type=${analysisType}`)
       .then(json => {
         if (!active) return;
         setRankings(json.data ?? []);
@@ -319,7 +319,7 @@ export function SuitabilityScreen({ role = 'public' }) {
     try {
       const results = await Promise.all(
         ANALYSIS_TYPES.map(t =>
-          getJson(`/suitability/rankings?analysis_type=${t}`)
+          getJson(`/api/suitability/rankings?analysis_type=${t}`)
             .then(json => ({ type: t, rankings: json.data ?? [], avgScore: json.avg_score ?? 0, avgLevel: json.avg_level ?? 'Not Suitable' }))
         )
       );

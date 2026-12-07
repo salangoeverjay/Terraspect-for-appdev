@@ -35,7 +35,7 @@ export function MangroveSitesPanel({ onSelectBarangay }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('/reforestation/sites', { headers: { Accept: 'application/json' } })
+    fetch('/api/reforestation/sites', { headers: { Accept: 'application/json' } })
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(json => setData(json.data))
       .catch(() => setError('Could not load the mangrove reforestation sites.'));

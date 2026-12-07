@@ -34,7 +34,7 @@ export async function runZoningQuery(filters) {
   params.set('hazard', filters.hazard);
   if (filters.minArea !== '') params.set('min_area_ha', filters.minArea);
 
-  const response = await fetch(`/zoning/query?${params}`, { headers: { Accept: 'application/json' } });
+  const response = await fetch(`/api/zoning/query?${params}`, { headers: { Accept: 'application/json' } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return (await response.json()).data;
 }
@@ -79,7 +79,7 @@ function downloadCsv(result) {
 export function ZoningQueryPanel({ filters, setFilters, result, loading, error, onRun, onClear, onClose, onFocusBarangay }) {
   const [barangays, setBarangays] = useState([]);
   useEffect(() => {
-    getJson('/barangays')
+    getJson('/api/barangays')
       .then(json => setBarangays(json.data ?? []))
       .catch(() => setBarangays([]));
   }, []);

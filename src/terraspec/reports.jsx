@@ -50,7 +50,7 @@ export function ReportsScreen({ role }) {
   const [studyArea, setStudyArea] = useState({ barangays: [], note: '' });
 
   useEffect(() => {
-    getJson('/reforestation')
+    getJson('/api/reforestation')
       .then(json => setStudyArea(json.study_area ?? { barangays: [], note: '' }))
       .catch(() => {});
   }, []);

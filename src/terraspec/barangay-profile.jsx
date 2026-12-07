@@ -72,7 +72,7 @@ export function BarangayProfileScreen({ go, barangay }) {
 
   useEffect(() => {
     let active = true;
-    getJson('/barangays')
+    getJson('/api/barangays')
       .then(json => {
         if (!active) return;
         const rows = json.data ?? [];
@@ -89,7 +89,7 @@ export function BarangayProfileScreen({ go, barangay }) {
     let active = true;
     setLoading(true);
     setError(null);
-    fetch(`/barangays/${selectedId}/profile`, { headers: { Accept: 'application/json' } })
+    fetch(`/api/barangays/${selectedId}/profile`, { headers: { Accept: 'application/json' } })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(json => { if (active) setProfile(json.data); })
       .catch(e => { if (active) setError(`Could not load the profile (${e.message}).`); })

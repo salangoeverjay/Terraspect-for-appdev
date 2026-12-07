@@ -40,7 +40,7 @@ export function SensitivityAnalysis({ analysisType, typeLabel }) {
     let active = true;
     setLoading(true);
     setError(null);
-    fetch(`/suitability/sensitivity?analysis_type=${analysisType}`, { headers: { Accept: 'application/json' } })
+    fetch(`/api/suitability/sensitivity?analysis_type=${analysisType}`, { headers: { Accept: 'application/json' } })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(json => { if (active) setData(json.data); })
       .catch(e => { if (active) setError(`Could not load sensitivity analysis (${e.message}).`); })

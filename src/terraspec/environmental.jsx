@@ -38,7 +38,7 @@ export function EnvironmentalScreen() {
   }
 
   useEffect(() => {
-    getJson('/environmental/summary')
+    getJson('/api/environmental/summary')
       .then(setData)
       .catch(() => setError('Could not load environmental data.'))
       .finally(() => setLoading(false));

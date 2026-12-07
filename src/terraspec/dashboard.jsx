@@ -95,7 +95,7 @@ export function DashboardScreen({ go }) {
   const [loadError, setLoadError]       = useState(null);
 
   useEffect(() => {
-    getJson('/suitability/rankings?analysis_type=commercial')
+    getJson('/api/suitability/rankings?analysis_type=commercial')
       .then(json => { setRankings(json.data ?? []); setAvgScore(json.avg_score ?? null); })
       .catch(e => setLoadError(e.message))
       .finally(() => setLoading(false));

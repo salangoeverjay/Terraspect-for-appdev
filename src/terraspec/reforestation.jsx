@@ -95,7 +95,7 @@ export function ReforestationScreen() {
 
   // Load zone list once
   useEffect(() => {
-    getJson('/reforestation')
+    getJson('/api/reforestation')
       .then(json => { setZones(json.zones ?? []); setStudyArea(json.study_area ?? null); })
       .catch(() => setError('Could not load zone list.'))
       .finally(() => setZonesLoading(false));
@@ -113,7 +113,7 @@ export function ReforestationScreen() {
     let active = true;
     setLoading(true);
     setError(null);
-    getJson(`/reforestation/${selectedId}/match`)
+    getJson(`/api/reforestation/${selectedId}/match`)
       .then(json => {
         if (!active) return;
         setZone(json.zone ?? null);

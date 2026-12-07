@@ -20,7 +20,7 @@ function useLandingData() {
           .filter(z => z.scores?.reforestation)
           .sort((a, b) => b.scores.reforestation.pct - a.scores.reforestation.pct)[0] ?? null;
         const match = topRefo
-          ? await fetch(`/reforestation/${topRefo.zone_unit_id}/match`, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : null))
+          ? await fetch(`/api/reforestation/${topRefo.zone_unit_id}/match`, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : null))
           : null;
         if (!active) return;
         setData({

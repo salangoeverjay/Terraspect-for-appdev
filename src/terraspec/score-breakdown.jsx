@@ -19,7 +19,7 @@ export function ScoreBreakdown({ zoneUnitId, analysisType }) {
     let active = true;
     setLoading(true);
     setError(null);
-    fetch(`/suitability/breakdown?analysis_type=${analysisType}&zone_unit_id=${zoneUnitId}`, { headers: { Accept: 'application/json' } })
+    fetch(`/api/suitability/breakdown?analysis_type=${analysisType}&zone_unit_id=${zoneUnitId}`, { headers: { Accept: 'application/json' } })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(json => { if (active) setData(json.data); })
       .catch(e => { if (active) setError(`Could not load the score breakdown (${e.message}).`); })

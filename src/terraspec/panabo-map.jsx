@@ -187,7 +187,7 @@ export function MapScreen({ go, barangay, search, setSearch, highlightZones = []
   // Reforestation study area: barangays with verified reforestation or mangrove sites
   const [studyArea, setStudyArea] = useState({ barangays: [], note: '' });
   useEffect(() => {
-    getJson('/reforestation')
+    getJson('/api/reforestation')
       .then(json => setStudyArea(json.study_area ?? { barangays: [], note: '' }))
       .catch(() => {});
   }, []);
