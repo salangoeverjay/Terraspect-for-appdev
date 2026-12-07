@@ -5,6 +5,7 @@ import { Icon, Logo, Btn, Inp } from './components.jsx';
 import { useSession } from './session';
 import { useNav } from './nav';
 import { useMounted } from './client-only';
+import { confirmNoticeFrom, withoutConfirmParam } from '@/lib/confirm-notice';
 
 const modalBackdrop = { position: 'fixed', inset: 0, zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(2px)' };
 const modalCard = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 14, width: 340, maxWidth: 'calc(100vw - 32px)', boxShadow: '0 20px 60px rgba(0,0,0,0.25)' };
@@ -263,6 +264,15 @@ export function Shell({ children }) {
     return () => { document.removeEventListener('mousedown', onPointer); document.removeEventListener('keydown', onKey); };
   }, [showAccountMenu]);
   const [authModal, setAuthModal]     = useState(null); // 'login' | 'signup' | null
+  // /dashboard?confirm=failed (auth callback): open the sign-in dialog with a short notice, once
+  const [confirmNotice, setConfirmNotice] = useState(null);
+  useEffect(() => {
+    const notice = confirmNoticeFrom(window.location.search);
+    if (!notice) return;
+    window.history.replaceState(window.history.state, '', withoutConfirmParam(window.location.href));
+    setConfirmNotice(notice);
+    setAuthModal('login');
+  }, []);
   const [showSidebar, setShowSidebar] = useState(false);
   const [search, setSearch]           = useState('');
   const [mapContext, setMapContext]    = useState(null); // { barangay, zone, score }
@@ -274,6 +284,7 @@ export function Shell({ children }) {
 
   function handleLoginSuccess() {
     setAuthModal(null);
+    setConfirmNotice(null);
   }
 
   async function handleLogout() {
@@ -294,10 +305,10 @@ export function Shell({ children }) {
     <div className={`app${showSidebar ? ' mobile-sidebar-open' : ''}`}>
       {authModal === 'login' && (
         <LoginModal
-          notice={user && !isStaff ? `${user.email} does not have LGU access. Sign in with an LGU staff account.` : null}
+          notice={confirmNotice ?? (user && !isStaff ? `${user.email} does not have LGU access. Sign in with an LGU staff account.` : null)}
           onSuccess={handleLoginSuccess}
-          onClose={() => setAuthModal(null)}
-          onSignUp={() => setAuthModal('signup')}
+          onClose={() => { setAuthModal(null); setConfirmNotice(null); }}
+          onSignUp={() => { setAuthModal('signup'); setConfirmNotice(null); }}
         />
       )}
       {authModal === 'signup' && (
