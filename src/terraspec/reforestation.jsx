@@ -125,27 +125,10 @@ export function ReforestationScreen() {
     return () => { active = false; };
   }, [selectedId]);
 
-  const [exporting, setExporting] = useState(false);
-
-  async function exportReport() {
+  // The plan opens as a print-ready page in a new tab; the browser's print dialog saves it as PDF
+  function exportReport() {
     if (!selectedId) return;
-    setExporting(true);
-    try {
-      const res = await fetch(`/reforestation/${selectedId}/pdf`);
-      if (!res.ok) throw new Error('PDF generation failed');
-      const blob = await res.blob();
-      const url  = URL.createObjectURL(blob);
-      const name = zone?.unit_name
-        ? `reforestation-plan-${zone.unit_name.toLowerCase().replace(/\s+/g, '-')}.pdf`
-        : `reforestation-plan-${selectedId}.pdf`;
-      const a = Object.assign(document.createElement('a'), { href: url, download: name });
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch {
-      alert('Could not generate PDF. Please try again.');
-    } finally {
-      setExporting(false);
-    }
+    window.open(`/print/reforestation/${selectedId}`, '_blank', 'noopener');
   }
 
   return (
@@ -160,8 +143,8 @@ export function ReforestationScreen() {
             <p className="muted" style={{ fontSize: 12, marginTop: 4, maxWidth: 760 }}>{studyArea.note}</p>
           )}
         </div>
-        <Btn variant="outline" icon="download" onClick={exportReport} disabled={!selectedId || exporting}>
-          {exporting ? 'Generating PDF…' : 'Export PDF'}
+        <Btn variant="outline" icon="download" onClick={exportReport} disabled={!selectedId}>
+          Export PDF
         </Btn>
       </div>
 

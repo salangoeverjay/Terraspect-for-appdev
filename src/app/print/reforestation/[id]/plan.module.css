@@ -1,0 +1,52 @@
+/* Port of the dompdf styles in laravel/resources/views/pdf/reforestation-plan.blade.php, scoped to this page. */
+.sheet { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-size: 11px; color: #1a1a1a; background: #fff; padding: 32px 36px; max-width: 794px; margin: 0 auto; }
+.sheet * { margin: 0; padding: 0; box-sizing: border-box; }
+.sheet ul { padding-left: 16px; }
+
+.toolbar { max-width: 794px; margin: 0 auto; padding: 12px 36px 0; display: flex; justify-content: flex-end; font-family: "Segoe UI", Arial, sans-serif; }
+.printButton { background: #16a34a; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+.header { border-bottom: 2.5px solid #16a34a; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; }
+.headerLeft h1 { font-size: 18px; font-weight: 700; color: #16a34a; letter-spacing: -0.03em; }
+.headerLeft p { font-size: 11px; color: #6b7280; margin-top: 3px; }
+.headerRight { text-align: right; font-size: 10px; color: #6b7280; line-height: 1.6; }
+
+.section { margin-bottom: 20px; }
+.sectionTitle { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #16a34a; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; margin-bottom: 10px; }
+
+.metaGrid { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.metaBox { flex: 1; min-width: 130px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 9px 12px; }
+.metaBoxLabel { font-size: 9.5px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+.metaBoxValue { font-size: 13px; font-weight: 700; color: #15803d; }
+.metaBoxValueAlert { color: #b91c1c; }
+
+.infoTable { width: 100%; border-collapse: collapse; font-size: 11px; }
+.infoTable td { padding: 5px 8px; border-bottom: 1px solid #f3f4f6; }
+.infoTable td:first-child { color: #6b7280; width: 38%; }
+.infoTable td:last-child { font-weight: 600; }
+
+.speciesTable { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.speciesTable th { background: #f0fdf4; color: #166534; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; padding: 7px 8px; text-align: left; border-bottom: 1.5px solid #bbf7d0; }
+.speciesTable td { padding: 7px 8px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+.speciesTable tr:last-child td { border-bottom: none; }
+
+.restrictionBox { background: #fef2f2; border-left: 3px solid #ef4444; border-radius: 4px; padding: 8px 12px; margin-bottom: 8px; break-inside: avoid; }
+.restrictionType { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-bottom: 4px; }
+.restrictionName { font-size: 11px; font-weight: 600; margin-bottom: 3px; }
+.restrictionDesc { font-size: 10px; color: #6b7280; line-height: 1.5; }
+.noRestriction { color: #16a34a; font-size: 11px; padding: 8px 0; }
+
+.footer { border-top: 1px solid #e5e7eb; padding-top: 10px; margin-top: 24px; display: flex; justify-content: space-between; gap: 16px; font-size: 9.5px; color: #9ca3af; }
+
+.error { font-family: "Segoe UI", Arial, sans-serif; max-width: 640px; margin: 64px auto; padding: 0 24px; color: #1a1a1a; }
+.error h1 { font-size: 20px; color: #b91c1c; margin-bottom: 8px; }
+.error p { font-size: 14px; line-height: 1.5; color: #4b5563; }
+
+@media print {
+  .toolbar { display: none; }
+  .sheet { padding: 0; max-width: none; }
+  .speciesTable tr { break-inside: avoid; }
+  .speciesTable thead { display: table-header-group; }
+}
+
+@page { size: A4 portrait; margin: 14mm 12mm; }
