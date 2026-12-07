@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { KNOWLEDGE_FILES, type KnowledgeFile } from "@/lib/chat/knowledge-files";
@@ -6,6 +6,9 @@ import { KnowledgeBaseService } from "@/lib/chat/knowledge-base";
 
 const KNOWLEDGE_DIR = "src/knowledge";
 const MODULE_PATH = "src/lib/chat/knowledge-files.ts";
+const LARAVEL_KNOWLEDGE_DIR = "laravel/resources/knowledge";
+/** Rewritten for this app (self sign-up, print pages instead of PDF downloads), so it differs from Laravel's. */
+const OWN_FILES = new Set(["terraspec-user-guide.md"]);
 
 /** Every file under a directory, as forward-slash paths relative to it, sorted. */
 function filesUnder(directory: string): string[] {
@@ -32,7 +35,7 @@ function generatedModule(): string {
   const entries = filesUnder(KNOWLEDGE_DIR).map((path) => `  { path: ${JSON.stringify(path)}, text: ${JSON.stringify(read(join(KNOWLEDGE_DIR, path)))} },`);
 
   return [
-    "// Generated from src/knowledge/** (a copy of laravel/resources/knowledge/**). Do not edit by hand:",
+    "// Generated from src/knowledge/**, the source of truth for TerraSpec AI's knowledge base. Do not edit by hand:",
     "// change the files there, then run `UPDATE_KNOWLEDGE=1 npx vitest run tests/chat/knowledge-base.test.ts`.",
     "// Bundled as strings so the knowledge base loads on Vercel serverless without reading the file system.",
     "",
@@ -46,15 +49,11 @@ function generatedModule(): string {
 }
 
 describe("knowledge files", () => {
-  it("bundles every file of src/knowledge, which is an unchanged copy of the Laravel knowledge base", () => {
+  it("bundles every file of src/knowledge", () => {
     if (process.env.UPDATE_KNOWLEDGE) {
       writeFileSync(MODULE_PATH, generatedModule());
     }
 
-    expect(filesUnder(KNOWLEDGE_DIR)).toEqual(filesUnder("laravel/resources/knowledge"));
-    for (const path of filesUnder(KNOWLEDGE_DIR)) {
-      expect(read(join(KNOWLEDGE_DIR, path)), path).toBe(read(join("laravel/resources/knowledge", path)));
-    }
     expect(read(MODULE_PATH), "regenerate with UPDATE_KNOWLEDGE=1").toBe(generatedModule());
     expect(KNOWLEDGE_FILES.map((f) => f.path)).toEqual([
       "building-permits-national.md",
@@ -63,6 +62,25 @@ describe("knowledge files", () => {
       "terraspec-user-guide.md",
       "zoning-map-2020-2029.md",
     ]);
+  });
+
+  // src/knowledge is the source of truth. The Laravel original (laravel/, when present) still has the same
+  // files, and every file but the ones rewritten for this app is unchanged from it.
+  it.skipIf(!existsSync(LARAVEL_KNOWLEDGE_DIR))("matches the Laravel knowledge base apart from the files rewritten for this app", () => {
+    expect(filesUnder(KNOWLEDGE_DIR)).toEqual(filesUnder(LARAVEL_KNOWLEDGE_DIR));
+    for (const path of filesUnder(KNOWLEDGE_DIR).filter((p) => !OWN_FILES.has(p))) {
+      expect(read(join(KNOWLEDGE_DIR, path)), path).toBe(read(join(LARAVEL_KNOWLEDGE_DIR, path)));
+    }
+  });
+
+  it("describes this app in the user guide: self sign-up, no forced password change, print pages", () => {
+    const guide = read(join(KNOWLEDGE_DIR, "terraspec-user-guide.md"));
+
+    expect(guide).toContain("A new account is a viewer");
+    expect(guide).toContain("There is no forced password change at first sign-in");
+    expect(guide).not.toContain("must change its password");
+    expect(guide).not.toContain("downloads a PDF");
+    expect(guide).toContain("print-ready");
   });
 
   it("loads every reference file into the prompt and reports the missing ordinance", () => {

@@ -4,7 +4,9 @@ Source: the TerraSpec system itself (its screens and features). Cite as [TerraSp
 
 ## Who can use what
 - The public can use every screen except Reports and Admin. Click "LGU Admin" at the top right to sign in as City Planning and Development Office (CPDO) staff.
-- Staff accounts are admin or planner. Both can open Reports and Admin; only an admin manages user accounts. A new or reset account must change its password at first sign-in.
+- Anyone can create an account ("Create one" in the sign-in dialog). A new account is a viewer: it can sign in and use the public screens, but not Reports or Admin.
+- Staff accounts are admin or planner. Both can open Reports and Admin. An admin gives an account its staff role (planner or admin) in Admin > Users, and only an admin manages user accounts.
+- There is no forced password change at first sign-in. Any signed-in user can change their password from the account menu at the top right ("Change password").
 
 ## Dashboard
 - Shows the top suitability scores, the best land use per barangay, environmental restrictions, mangrove species, a map overview and recent AI questions. "Open Map" and "Open Chat" lead to the Map Viewer and the AI Assistant.
@@ -26,16 +28,17 @@ Source: the TerraSpec system itself (its screens and features). Cite as [TerraSp
 - Pick a barangay to see its land use and zoning, usable land, hazard flags (flood, landslide, liquefaction), environmental restrictions, soil types, suitability by land use and its mangrove reforestation sites. "Show on map" opens it in the Map Viewer.
 
 ## Environmental
-- Barangays with high flood, landslide and liquefaction susceptibility, the environmental restrictions with their barangays, hazards per barangay in hectares, and the CLUP sub-watersheds. "Export Report" downloads a PDF.
+- Barangays with high flood, landslide and liquefaction susceptibility, the environmental restrictions with their barangays, hazards per barangay in hectares, and the CLUP sub-watersheds. "Export Report" opens a print-ready report in a new tab; use the browser's print dialog to print it or save it as a PDF.
 
 ## Reforestation
-- Select a barangay to see its zone parameters (elevation, salinity, soil), restrictions and the matched mangrove species; a reforestation plan PDF can be generated. The mangrove sites section lists the rehabilitated, adopted and proposed sites and checks TerraSpec's results against them.
+- Select a barangay to see its zone parameters (elevation, salinity, soil), restrictions and the matched mangrove species; the reforestation plan opens as a print-ready page in a new tab, to print or save as a PDF from the browser's print dialog. The mangrove sites section lists the rehabilitated, adopted and proposed sites and checks TerraSpec's results against them.
 
 ## AI Assistant
 - Ask questions in plain language. Conversations are saved in this browser only, not on the server; pin, rename or delete them. A guest's "Chat ID" (Copy Chat ID) reopens that guest's saved conversations later in the same browser. The NLP Inspector shows the detected intent, the barangays and land uses found in the question, and a live AHP-WLC result.
 
 ## Reports (staff only)
-- Report Builder: choose a report type, a barangay or all barangays (city-wide), a land use and the sections to include, then "Generate PDF". Report Archive lists past reports; each can be generated again with current data.
+- Report Builder: choose a report type, a barangay or all barangays (city-wide), a land use and the sections to include, then "Generate PDF". The report is saved and opens as a print-ready page in a new tab; use the browser's print dialog to print it or save it as a PDF (nothing is downloaded).
+- Report Archive lists past reports with who generated them. The eye button opens a saved report's print page again; a report can also be generated again with current data.
 
 ## Admin (staff only)
 - Edit barangay (zone) data, environmental restrictions and mangrove species. Set the AHP criteria weights with the pairwise comparison matrix (Saaty scale); TerraSpec checks the consistency ratio before the weights can be applied. Admins also manage user accounts.
