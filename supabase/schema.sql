@@ -453,3 +453,22 @@ create policy "Update own profile or admin updates all" on public.profiles for u
 --   update public.profiles set role = 'admin'
 --   where id = (select id from auth.users where email = 'you@example.com');
 -- ---------------------------------------------------------------------------
+
+-- ---------------------------------------------------------------------------
+-- Dashboard: active report count (Ruling R12, Task 4 places domain)
+-- ---------------------------------------------------------------------------
+-- GET /api/dashboard-stats shows how many reports are not archived, on a public page. Laravel's
+-- DashboardStatsController counts them all (Report::whereNotIn('status', ['Archived'])->count()),
+-- but RLS lets only staff read reports. This returns just that number, to anyone; the rows stay
+-- staff-only. Called with supabase.rpc('active_report_count').
+create or replace function public.active_report_count()
+returns bigint
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select count(*) from public.reports where status not in ('Archived');
+$$;
+
+grant execute on function public.active_report_count() to anon, authenticated;
