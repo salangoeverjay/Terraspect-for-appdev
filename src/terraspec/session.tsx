@@ -106,7 +106,8 @@ export function SessionProvider({ initialSession, children }: { initialSession: 
   const signOut = useCallback(async () => {
     const supabase = createClient();
     setSession(SIGNED_OUT);
-    await supabase?.auth.signOut().catch(() => {});
+    // Only this browser's session ends, as Laravel's logout ended only the current session
+    await supabase?.auth.signOut({ scope: 'local' }).catch(() => {});
     await refresh();
   }, [refresh]);
 
