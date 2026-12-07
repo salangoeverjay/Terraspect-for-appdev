@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { AhpService } from "@/lib/suitability/ahp";
 import { ahpApply, ahpCompute, type SuitabilityContext } from "@/lib/suitability/controller";
 import { sqlCoreData } from "../helpers/pglite";
-import { ADMIN, sqlSuitabilityStore, VIEWER } from "./sql-store";
+import { ADMIN, PLANNER, sqlSuitabilityStore, VIEWER } from "./sql-store";
 
 /** Registers the tests; `database` resolves to the seeded PGlite shared by tests/suitability/routes.test.ts. */
 export function ahpRouteTests(database: () => Promise<PGlite>): void {
@@ -158,10 +158,25 @@ export function ahpRouteTests(database: () => Promise<PGlite>): void {
       });
     });
 
-    it("cannot write as a viewer even if the route guard were bypassed (RLS), and rolls back", async () => {
+    it("cannot write as a viewer even if the route guard were bypassed: the upsert hits RLS and no row changes", async () => {
       const before = await criteriaRows();
-      await expect(ahpApply(staff(VIEWER), { analysis_type: "agricultural", matrix: consistent(WEIGHTS) })).rejects.toThrow(/not updated/);
+      await expect(ahpApply(staff(VIEWER), { analysis_type: "agricultural", matrix: consistent(WEIGHTS) })).rejects.toThrow(
+        /row-level security policy for table "suitability_criteria"/,
+      );
       expect(await criteriaRows()).toEqual(before);
+    });
+
+    it("writes as a planner too, through the same upsert, keeping every other column", async () => {
+      const before = (await db.query<Record<string, unknown>>("select * from suitability_criteria order by criteria_id")).rows;
+      const later = new Date("2026-12-09T00:00:00.000Z");
+      const weights = [0.2, 0.2, 0.2, 0.1, 0.1, 0.1, 0.1];
+      const planner: SuitabilityContext = { core: sqlCoreData(db), store: sqlSuitabilityStore(db, PLANNER), userId: PLANNER, now: () => later };
+      expect((await ahpApply(planner, { analysis_type: "agricultural", matrix: consistent(weights) })).status).toBe(200);
+
+      const after = (await db.query<Record<string, unknown>>("select * from suitability_criteria order by criteria_id")).rows;
+      expect(after).toEqual(
+        before.map((row, index) => ({ ...row, agricultural_weight: weights[index].toFixed(4), updated_at: later })),
+      );
     });
   });
 }

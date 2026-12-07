@@ -67,6 +67,31 @@ function unwrap<T>(result: Result): T {
 
 type LatestEmbed = { suitability_analyses?: LatestAnalysis[] | null };
 
+/** What the analyses insert returns per row. */
+export type InsertedAnalysis = { analysis_id: number; zone_unit_id: number };
+
+/**
+ * The new analysis_ids in the order of the inserted rows, matched by zone_unit_id (unique within one
+ * calculate or nlp run).
+ */
+export function analysisIdsInRowOrder(rows: NewSuitabilityAnalysis[], inserted: InsertedAnalysis[]): number[] {
+  const idByZone = new Map(inserted.map((row) => [Number(row.zone_unit_id), Number(row.analysis_id)]));
+
+  return rows.map((row) => {
+    const id = idByZone.get(Number(row.zone_unit_id));
+    if (id === undefined) {
+      throw new Error(`The insert returned no analysis for zone unit ${row.zone_unit_id}.`);
+    }
+
+    return id;
+  });
+}
+
+/** The upsert payload of a weight update: each full criterion row with its new weights and updated_at. */
+export function criteriaUpsertRows(updates: CriterionWeightUpdate[], updatedAt: string): Record<string, unknown>[] {
+  return updates.map(({ criterion, values }) => ({ ...criterion, ...values, updated_at: updatedAt }));
+}
+
 export function createSupabaseSuitabilityStore(client: SupabaseClient): SuitabilityStore {
   return {
     async zonesWithLatestAnalysis() {
@@ -106,10 +131,9 @@ export function createSupabaseSuitabilityStore(client: SupabaseClient): Suitabil
       if (rows.length === 0) {
         return [];
       }
-      const inserted = unwrap<{ analysis_id: number }[]>(await client.from("suitability_analyses").insert(rows).select("analysis_id"));
+      const inserted = unwrap<InsertedAnalysis[]>(await client.from("suitability_analyses").insert(rows).select("analysis_id, zone_unit_id"));
 
-      // Identity values are handed out in row order within one statement
-      return inserted.map((row) => Number(row.analysis_id)).sort((a, b) => a - b);
+      return analysisIdsInRowOrder(rows, inserted);
     },
 
     async criteriaCount() {
@@ -124,9 +148,11 @@ export function createSupabaseSuitabilityStore(client: SupabaseClient): Suitabil
         return;
       }
       // One upsert of the full rows is one statement, so the weights of a column change together or not at
-      // all (Laravel wraps its per-row updates in DB::transaction)
-      const rows = updates.map(({ criterion, values }) => ({ ...criterion, ...values, updated_at: updatedAt }));
-      unwrap(await client.from("suitability_criteria").upsert(rows, { onConflict: "criteria_id" }));
+      // all (Laravel wraps its per-row updates in DB::transaction).
+      // Known limit: the upsert rewrites every column from the criteria() snapshot the caller read, so an
+      // edit to another column that lands between that read and this write is reverted. Laravel updated
+      // only the weight columns inside a transaction; doing that here would need an RPC in supabase/*.
+      unwrap(await client.from("suitability_criteria").upsert(criteriaUpsertRows(updates, updatedAt), { onConflict: "criteria_id" }));
     },
   };
 }

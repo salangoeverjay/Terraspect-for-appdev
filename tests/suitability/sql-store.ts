@@ -2,7 +2,7 @@
 // so RLS applies: reads and writes run as the given user ("authenticated") or as a signed-out visitor.
 import type { PGlite, Transaction } from "@electric-sql/pglite";
 import type { ZoneUnit } from "@/lib/core/types";
-import type { AnalysisWithZone, SuitabilityStore, ZoneWithLatestAnalysis } from "@/lib/suitability/store";
+import { analysisIdsInRowOrder, criteriaUpsertRows, type AnalysisWithZone, type InsertedAnalysis, type SuitabilityStore, type ZoneWithLatestAnalysis } from "@/lib/suitability/store";
 
 export const ADMIN = "00000000-0000-0000-0000-00000000000a";
 export const PLANNER = "00000000-0000-0000-0000-00000000000b";
@@ -88,18 +88,18 @@ export function sqlSuitabilityStore(db: PGlite, userId: string | null = null): S
       }
 
       return asUser(db, userId, async (tx) => {
-        const inserted = await tx.query<{ analysis_id: number }>(
+        const inserted = await tx.query<InsertedAnalysis>(
           `insert into suitability_analyses (zone_unit_id, user_id, analysis_type, use_subtype, flood_score, slope_score, soil_score,
              population_score, saturation_score, liquefaction_score, total_score, suitability_level, criteria_breakdown, applied_weights,
              created_at, updated_at)
            select zone_unit_id, user_id, analysis_type, use_subtype, flood_score, slope_score, soil_score, population_score, saturation_score,
              liquefaction_score, total_score, suitability_level, criteria_breakdown, applied_weights, created_at, updated_at
            from json_populate_recordset(null::suitability_analyses, $1::json)
-           returning analysis_id`,
+           returning analysis_id, zone_unit_id`,
           [JSON.stringify(rows)],
         );
 
-        return inserted.rows.map((r) => Number(r.analysis_id)).sort((a, b) => a - b);
+        return analysisIdsInRowOrder(rows, inserted.rows);
       });
     },
 
@@ -110,20 +110,27 @@ export function sqlSuitabilityStore(db: PGlite, userId: string | null = null): S
     },
 
     async updateCriteriaWeights(updates, updatedAt) {
-      await asUser(db, userId, async (tx) => {
-        for (const { criterion, values } of updates) {
-          const columns = Object.keys(values);
-          const assignments = [...columns.map((column, index) => `${column} = $${index + 2}`), `updated_at = $${columns.length + 2}`];
-          const result = await tx.query(`update suitability_criteria set ${assignments.join(", ")} where criteria_id = $1`, [
-            criterion.criteria_id,
-            ...columns.map((column) => values[column as keyof typeof values]),
-            updatedAt,
-          ]);
-          if (result.affectedRows !== 1) {
-            throw new Error(`Criterion ${criterion.criteria_id} was not updated (RLS).`);
-          }
+      if (updates.length === 0) {
+        return;
+      }
+      // The statement PostgREST runs for upsert(rows, { onConflict: "criteria_id" }): the payload's columns
+      // (supabase-js sends the union of the rows' keys), INSERT … ON CONFLICT DO UPDATE of each of them
+      const rows = criteriaUpsertRows(updates, updatedAt);
+      const columns = [...new Set(rows.flatMap((row) => Object.keys(row)))];
+      for (const column of columns) {
+        if (!/^[a-z_]+$/.test(column)) {
+          throw new Error(`Unexpected column ${column}.`);
         }
-      });
+      }
+      const list = columns.join(", ");
+      await asUser(db, userId, (tx) =>
+        tx.query(
+          `insert into suitability_criteria (${list})
+           select ${list} from json_populate_recordset(null::suitability_criteria, $1::json)
+           on conflict (criteria_id) do update set ${columns.map((column) => `${column} = excluded.${column}`).join(", ")}`,
+          [JSON.stringify(rows)],
+        ),
+      );
     },
   };
 }

@@ -87,13 +87,28 @@ describe("createSupabaseSuitabilityStore", () => {
     ]);
   });
 
-  it("inserts analyses in one statement and returns the ids in row order", async () => {
-    const { client, queries } = stubClient(() => ({ data: [{ analysis_id: 171 }, { analysis_id: 170 }], error: null }));
+  it("inserts analyses in one statement and pairs the returned ids with the rows by zone_unit_id", async () => {
+    // Returned out of order, ids not ascending in row order: the pairing must not rely on either
+    const { client, queries } = stubClient(() => ({
+      data: [
+        { analysis_id: 170, zone_unit_id: 11 },
+        { analysis_id: 175, zone_unit_id: 3 },
+        { analysis_id: 171, zone_unit_id: 4 },
+      ],
+      error: null,
+    }));
+    const rows = [{ zone_unit_id: 4 }, { zone_unit_id: 11 }, { zone_unit_id: 3 }] as NewSuitabilityAnalysis[];
+
+    expect(await createSupabaseSuitabilityStore(client).insertAnalyses(rows)).toEqual([171, 170, 175]);
+    expect(queries).toEqual([{ table: "suitability_analyses", steps: [["insert", rows], ["select", "analysis_id, zone_unit_id"]] }]);
+    expect(await createSupabaseSuitabilityStore(client).insertAnalyses([])).toEqual([]);
+  });
+
+  it("refuses to guess when the insert does not return a row for every zone", async () => {
+    const { client } = stubClient(() => ({ data: [{ analysis_id: 170, zone_unit_id: 11 }], error: null }));
     const rows = [{ zone_unit_id: 4 }, { zone_unit_id: 11 }] as NewSuitabilityAnalysis[];
 
-    expect(await createSupabaseSuitabilityStore(client).insertAnalyses(rows)).toEqual([170, 171]);
-    expect(queries).toEqual([{ table: "suitability_analyses", steps: [["insert", rows], ["select", "analysis_id"]] }]);
-    expect(await createSupabaseSuitabilityStore(client).insertAnalyses([])).toEqual([]);
+    await expect(createSupabaseSuitabilityStore(client).insertAnalyses(rows)).rejects.toThrow("The insert returned no analysis for zone unit 4.");
   });
 
   it("counts the criteria with a head request", async () => {
