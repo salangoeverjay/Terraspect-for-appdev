@@ -118,12 +118,10 @@ export async function zoningQuery(source: PlacesSource, search: URLSearchParams)
     const existing = new Set(await source.existingZoneIds([...new Set(candidates)].filter(Number.isSafeInteger)));
 
     for (const [key, id] of barangaysInput.entries) {
-      const integer = isPhpInteger(id);
-      if (!integer) {
+      // Laravel skips `exists` once the attribute has failed (hasNotFailedPreviousRuleIfPresenceRule)
+      if (!isPhpInteger(id)) {
         errors.add(`barangays.${key}`, "The :attribute field must be an integer.");
-      }
-      // pgsql would reject a non-integer in the exists query; it counts as not existing here
-      if (!integer || !existing.has(Number(id))) {
+      } else if (!existing.has(Number(id))) {
         errors.add(`barangays.${key}`, "The selected :attribute is invalid.");
       }
     }

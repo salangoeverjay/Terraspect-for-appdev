@@ -208,6 +208,12 @@ describe("POST /api/map/interpret", () => {
         "The question field must be a string. (and 1 more error)",
       ],
       ["a list", { question: ["a", "b", "c"] }, { question: ["The question field must be a string."] }, "The question field must be a string."],
+      [
+        "a short object (counted, but worded as characters)",
+        { question: { a: 1, b: 2 } },
+        { question: ["The question field must be a string.", "The question field must be at least 3 characters."] },
+        "The question field must be a string. (and 1 more error)",
+      ],
       ["an empty list", { question: [] }, { question: ["The question field is required."] }, "The question field is required."],
     ];
 

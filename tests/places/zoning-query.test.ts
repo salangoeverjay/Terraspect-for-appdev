@@ -71,18 +71,19 @@ describe("GET /api/zoning/query validation (Laravel's messages)", () => {
     expect(trimmed.body).toStrictEqual((await fixture("zoning__query__zones-MG__hazard-any.json")).body);
   });
 
+  // Checked against the live Laravel site: `exists` is skipped once barangays.0 failed `integer`
   it("lists every failure in rule order, zones.* and barangays.* after the plain fields", async () => {
     const result = await run("zones[]=XX&zones[]=&barangays[]=abc&barangays[]=9999&barangays[]=12&hazard=bogus&min_area_ha=-1");
     expect(result).toStrictEqual({
       status: 422,
       body: {
-        message: "The selected hazard is invalid. (and 7 more errors)",
+        message: "The selected hazard is invalid. (and 6 more errors)",
         errors: {
           hazard: ["The selected hazard is invalid."],
           min_area_ha: ["The min area ha field must be at least 0."],
           "zones.0": ["The selected zones.0 is invalid."],
           "zones.1": ["The zones.1 field must be a string.", "The selected zones.1 is invalid."],
-          "barangays.0": ["The barangays.0 field must be an integer.", "The selected barangays.0 is invalid."],
+          "barangays.0": ["The barangays.0 field must be an integer."],
           "barangays.1": ["The selected barangays.1 is invalid."],
         },
       },

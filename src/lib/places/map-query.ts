@@ -218,13 +218,14 @@ export function validateMapQuery(input: PhpArray): { question: string } | { erro
     errors.add("question", "The :attribute field must be a string.");
   }
 
+  // The size of an array is its count, but the message type comes from the rules (no `array` rule
+  // here), so it always speaks of characters (Validator::getAttributeType)
   const size = question instanceof PhpArray ? question.entries.size : characterCount(question);
-  const unit = question instanceof PhpArray ? "items" : "characters";
   if (size < 3) {
-    errors.add("question", question instanceof PhpArray ? "The :attribute field must have at least 3 items." : `The :attribute field must be at least 3 ${unit}.`);
+    errors.add("question", "The :attribute field must be at least 3 characters.");
   }
   if (size > 500) {
-    errors.add("question", question instanceof PhpArray ? "The :attribute field must not have more than 500 items." : `The :attribute field must not be greater than 500 ${unit}.`);
+    errors.add("question", "The :attribute field must not be greater than 500 characters.");
   }
 
   return errors.empty && typeof question === "string" ? { question } : { errors };
