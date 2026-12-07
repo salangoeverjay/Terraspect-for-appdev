@@ -31,3 +31,21 @@ export function isRole(value: unknown): value is Role {
 export function isStaffRole(role: SessionRole | null | undefined): boolean {
   return role === "admin" || role === "planner";
 }
+
+/** The Supabase Auth user fields the session needs. */
+export type AuthUserFields = { id: string; email?: string | null };
+
+/** The public.profiles fields the session needs: name and role only (its email copy can go stale). */
+export type ProfileFields = { full_name?: string | null; role?: unknown } | null;
+
+/**
+ * Builds the session from the Supabase Auth user and their profile. The email always comes from
+ * Supabase Auth (it is what signing in checks); the profile supplies the name and the role.
+ */
+export function sessionFromAuth(authUser: AuthUserFields, profile: ProfileFields): SessionInfo {
+  const email = authUser.email ?? "";
+  const role: Role = isRole(profile?.role) ? profile.role : "viewer";
+  const name = (profile?.full_name ?? "").trim() || email.split("@")[0] || "User";
+
+  return { user: { id: authUser.id, name, email, role }, role, isStaff: isStaffRole(role) };
+}

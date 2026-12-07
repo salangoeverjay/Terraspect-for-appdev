@@ -4,9 +4,12 @@ import { NextResponse } from "next/server";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { isRole, isStaffRole, SIGNED_OUT, type Role, type SessionInfo } from "@/lib/roles";
+import { isRole, sessionFromAuth, SIGNED_OUT, type Role, type SessionInfo } from "@/lib/roles";
 
-/** A row of public.profiles. */
+/**
+ * The signed-in user's profile: name and role from public.profiles, email from Supabase Auth
+ * (profiles.email is a copy made at sign-up and is never synced).
+ */
 export type Profile = {
   id: string;
   full_name: string;
@@ -37,11 +40,11 @@ async function lookupUser(): Promise<Lookup> {
     return { user: null, profile: null, supabase };
   }
 
-  const { data } = await supabase.from("profiles").select("id, full_name, email, role").eq("id", user.id).maybeSingle();
+  const { data } = await supabase.from("profiles").select("full_name, role").eq("id", user.id).maybeSingle();
   const profile: Profile = {
     id: user.id,
     full_name: (data?.full_name as string | undefined) ?? "",
-    email: (data?.email as string | undefined) || user.email || "",
+    email: user.email ?? "",
     role: isRole(data?.role) ? data.role : "viewer",
   };
 
@@ -55,16 +58,7 @@ export async function getSessionInfo(): Promise<SessionInfo> {
     return SIGNED_OUT;
   }
 
-  return {
-    user: {
-      id: user.id,
-      name: profile.full_name.trim() || profile.email.split("@")[0] || "User",
-      email: profile.email,
-      role: profile.role,
-    },
-    role: profile.role,
-    isStaff: isStaffRole(profile.role),
-  };
+  return sessionFromAuth(user, profile);
 }
 
 /**

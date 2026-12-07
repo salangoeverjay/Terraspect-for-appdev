@@ -115,15 +115,18 @@ export function SessionProvider({ initialSession, children }: { initialSession: 
     if (invalid) throw new Error(invalid);
     const supabase = createClient();
     if (!supabase) throw notConfigured();
-    if (!session.user) throw new Error('Unauthenticated.');
+
+    // The sign-in email from Supabase Auth itself (the profile's copy can be out of date)
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user?.email) throw new Error('Unauthenticated.');
 
     // Laravel's current_password rule: the current password must be right before it can change
-    const check = await supabase.auth.signInWithPassword({ email: session.user.email, password: current });
+    const check = await supabase.auth.signInWithPassword({ email: user.email, password: current });
     if (check.error) throw new Error('The password is incorrect.');
 
     const { error } = await supabase.auth.updateUser({ password });
     if (error) throw new Error(error.message);
-  }, [session.user]);
+  }, []);
 
   const value = useMemo<SessionValue>(
     () => ({ ...session, refresh, signIn, signUp, signOut, changePassword }),
