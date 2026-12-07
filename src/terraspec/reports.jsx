@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { PANABO } from './data.js';
 import { apiRequest, getJson } from './http.js';
-import { Btn, Card, CardHeader, CardBody, Badge, Inp } from './components.jsx';
+import { Btn, Card, CardHeader, CardBody, Badge, Inp, Icon } from './components.jsx';
 
 const REPORT_TYPES = [
   'Suitability Summary',
@@ -77,31 +77,33 @@ export function ReportsScreen({ role }) {
   // Staff see who generated each report; the public archive shows CPDO
   useEffect(() => { loadArchive(); }, [role]);
 
-  // Downloads the PDF with the staff session; validation or permission errors are shown as text
+  // Generates and saves the report, then opens its print page (/print/report/{id}) in a new tab, where
+  // the browser saves it as PDF. The tab is opened during the click so pop-up blockers allow it.
   async function generateReport(params = { type, barangay, landUse, sections: [...sections] }) {
     const body = { type: params.type, sections: params.sections ?? [] };
     if (params.type !== 'Comparative Analysis') body.barangay = params.barangay;
     if (params.type !== 'Reforestation Plan' && params.landUse) body.land_use = params.landUse;
 
+    const tab = window.open('', '_blank');
+    tab?.document.write('<p style="font-family:sans-serif;padding:24px;color:#374151">Generating report…</p>');
     setGenerating(true);
     setError('');
     try {
-      // POST with the XSRF token: generating saves a report, so it is never a plain link
-      const res = await apiRequest('/api/reports/generate', { method: 'POST', body, accept: 'application/json, application/pdf' });
+      // POST: generating saves a report and calls Gemini, so it is never a plain link
+      const res = await apiRequest('/api/reports/generate', { method: 'POST', body });
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const json = await res.json().catch(() => ({}));
         const firstError = Object.values(json.errors ?? {}).flat()[0];
         throw new Error(res.status === 429
           ? 'Too many reports in a minute. Please wait and try again.'
           : firstError ?? json.message ?? `Could not generate the report (HTTP ${res.status}).`);
       }
-      const blob = await res.blob();
-      const name = /filename="?([^";]+)"?/.exec(res.headers.get('content-disposition') ?? '')?.[1] ?? 'terraspec-report.pdf';
-      const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
-      link.click();
-      URL.revokeObjectURL(link.href);
+      const url = json.data?.url ?? `/print/report/${json.data?.id}`;
+      if (tab) tab.location.href = url;
+      else window.open(url, '_blank');
       loadArchive();
     } catch (e) {
+      tab?.close();
       setError(e.message);
     } finally {
       setGenerating(false);
@@ -254,16 +256,22 @@ export function ReportsScreen({ role }) {
                   <td><Badge variant={statusVariant(r.status)}>{r.status}</Badge></td>
                   <td>{r.generated_by}</td>
                   <td>
-                    {role === 'admin' && (
-                      <div className="row" style={{ gap: 4 }} title="Generate this report again with current data">
-                        <Btn sz="xs" variant="ghost" icon="download" disabled={generating} onClick={() => generateReport({
-                          type: r.report_type,
-                          barangay: r.barangay === 'All Barangays' ? '' : r.barangay,
-                          landUse: r.analysis_type ?? 'commercial',
-                          sections: SECTIONS,
-                        })}/>
-                      </div>
-                    )}
+                    <div className="row" style={{ gap: 4 }}>
+                      {/* The saved report as it was generated, ready to print or save as PDF */}
+                      <a className="btn btn-ghost btn-xs btn-icon" href={`/print/report/${r.id}`} target="_blank" rel="noopener" title="Open this report to print or save as PDF">
+                        <Icon name="eye" size={13}/>
+                      </a>
+                      {role === 'admin' && (
+                        <span title="Generate this report again with current data">
+                          <Btn sz="xs" variant="ghost" icon="download" disabled={generating} onClick={() => generateReport({
+                            type: r.report_type,
+                            barangay: r.barangay === 'All Barangays' ? '' : r.barangay,
+                            landUse: r.analysis_type ?? 'commercial',
+                            sections: SECTIONS,
+                          })}/>
+                        </span>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
