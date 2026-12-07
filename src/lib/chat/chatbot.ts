@@ -50,7 +50,7 @@ async function requestInput(request: Request): Promise<unknown> {
   return Object.keys(query).length > 0 ? query : body;
 }
 
-/** Errors in our own code are not the AI being unavailable: let them surface as a 500. */
+/** Errors in our own code are not the AI being unavailable: they get Laravel's production 500. */
 const isProgrammingError = (error: unknown) =>
   error instanceof TypeError || error instanceof ReferenceError || error instanceof RangeError || error instanceof SyntaxError;
 
@@ -73,7 +73,10 @@ export async function handleChatbot(request: Request, dependencies: ChatbotDepen
     return Response.json(await service.reply(validation.data.prompt, validation.data.context));
   } catch (error) {
     if (isProgrammingError(error)) {
-      throw error;
+      // Logged, then Laravel's JSON 500 (`{"message":"Server Error"}`) instead of Next.js's HTML error page
+      console.error(error);
+
+      return Response.json({ message: "Server Error" }, { status: 500 });
     }
 
     // GeminiRuntimeError (out of quota on every model, no API key, Gemini rejected the request) or a

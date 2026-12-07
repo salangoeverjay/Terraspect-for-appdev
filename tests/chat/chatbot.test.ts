@@ -2,7 +2,7 @@
 // fetch and the seeded PGlite database. Ports laravel/tests/Feature/ChatbotTest.php and
 // ChatbotBuildingKnowledgeTest.php.
 import type { PGlite } from "@electric-sql/pglite";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { handleChatbot, type ChatbotDependencies } from "@/lib/chat/chatbot";
 import { OFF_TOPIC_REPLY } from "@/lib/chat/prompt-builder";
 import { ALL_MODELS_BUSY_REPLY, BLOCKED_REPLY, TRUNCATED_NOTE } from "@/lib/core/gemini-chat";
@@ -287,6 +287,23 @@ describe("POST /api/chatbot when the AI is unavailable", () => {
 
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ message: ALL_MODELS_BUSY_REPLY });
+  });
+
+  it("answers a bug in our own code with Laravel's JSON 500 and logs it, not Next's HTML error page", async () => {
+    const failing: ChatbotDependencies = {
+      ...dependencies({ "*": answer("ok") }),
+      data: () => ({ ...sqlChatData(db), zonesWithRelations: () => Promise.reject(new TypeError("x is undefined")) }),
+    };
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const response = await handleChatbot(post({ prompt: "What is the population of Panabo?" }), failing);
+
+      expect(response.status).toBe(500);
+      expect(await response.json()).toEqual({ message: "Server Error" });
+      expect(logged).toHaveBeenCalledWith(expect.any(TypeError));
+    } finally {
+      logged.mockRestore();
+    }
   });
 });
 
