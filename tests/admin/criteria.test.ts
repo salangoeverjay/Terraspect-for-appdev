@@ -8,10 +8,11 @@ vi.mock("@/lib/server/auth", async () => (await import("./support/auth-mock")).a
 
 let db: PGlite;
 
+// PGlite loads the schema and seed in a few seconds, more when other test files run alongside
 beforeAll(async () => {
   db = await seededDatabase();
   await addTestUsers(db);
-});
+}, 60_000);
 
 afterAll(async () => {
   await db.close();
