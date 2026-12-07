@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPhpInteger, laravelTrim, parseQuery, phpIsNumeric, PhpArray, ValidationErrors } from "@/lib/places/laravel-request";
+import { isPhpInteger, laravelTrim, parseQuery, phpIsNumeric, PhpArray, readInput, ValidationErrors } from "@/lib/places/laravel-request";
 
 const parse = (query: string) => JSON.parse(JSON.stringify(parseQuery(new URLSearchParams(query))));
 
@@ -47,10 +47,10 @@ describe("PHP value checks", () => {
   });
 
   it("isPhpInteger follows filter_var(FILTER_VALIDATE_INT)", () => {
-    for (const yes of ["12", "+12", "-3", "0", "9223372036854775807", 4]) {
+    for (const yes of ["12", "+12", "-3", "0", "9223372036854775807", "-9223372036854775808", 4]) {
       expect(isPhpInteger(yes)).toBe(true);
     }
-    for (const no of ["012", "1.0", "1e2", "abc", "9223372036854775808", 1.5, null]) {
+    for (const no of ["012", "1.0", "1e2", "abc", "9223372036854775808", "-9223372036854775809", 1.5, null]) {
       expect(isPhpInteger(no)).toBe(false);
     }
   });
@@ -74,5 +74,30 @@ describe("ValidationErrors", () => {
         },
       },
     });
+  });
+});
+
+describe("readInput (the POST body Laravel reads)", () => {
+  // An empty PHP array encodes as []
+  const read = async (contentType: string | null, body: string, query = "") => {
+    const headers = contentType === null ? undefined : { "Content-Type": contentType };
+    return JSON.parse(JSON.stringify(await readInput(new Request(`http://localhost/api/map/interpret${query}`, { method: "POST", headers, body }))));
+  };
+
+  it("reads JSON when the Content-Type contains /json or +json, case-sensitively like isJson()", async () => {
+    expect(await read("application/json", '{"question":" hi there "}')).toEqual({ question: "hi there" });
+    expect(await read("application/vnd.api+json; charset=utf-8", '{"question":"x"}')).toEqual({ question: "x" });
+    expect(await read("Application/JSON", '{"question":"x"}')).toEqual([]);
+  });
+
+  it("reads a form body only for application/x-www-form-urlencoded", async () => {
+    expect(await read("application/x-www-form-urlencoded; charset=UTF-8", "question=show+farmland")).toEqual({ question: "show farmland" });
+    expect(await read("text/plain", "question=show+farmland")).toEqual([]);
+    expect(await read(null, "question=show+farmland")).toEqual([]);
+  });
+
+  it("fills keys the body lacks from the query string", async () => {
+    expect(await read("text/plain", "ignored", "?question=from+query")).toEqual({ question: "from query" });
+    expect(await read("application/json", '{"question":"body"}', "?question=query&extra=1")).toEqual({ question: "body", extra: "1" });
   });
 });

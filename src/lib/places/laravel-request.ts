@@ -181,15 +181,21 @@ export function parseQuery(search: URLSearchParams): PhpArray {
 }
 
 /**
- * `$request->all()` for a POST: the JSON body (a Content-Type with /json or +json; invalid JSON reads as
- * empty) or the form body, with query string values for keys the body lacks, then TrimStrings and
- * ConvertEmptyStringsToNull.
+ * `$request->all()` for a POST, with query string values for keys the body lacks, then TrimStrings and
+ * ConvertEmptyStringsToNull. The body is read as:
+ * - JSON when the Content-Type contains "/json" or "+json" (case-sensitive, like Request::isJson());
+ *   invalid JSON reads as empty,
+ * - a form when it starts with application/x-www-form-urlencoded or multipart/form-data (PHP fills
+ *   $_POST only for these, matching the type case-insensitively),
+ * - nothing otherwise.
  */
 export async function readInput(request: Request): Promise<PhpArray> {
   const contentType = request.headers.get("content-type") ?? "";
   const body = new PhpArray();
 
-  if (/\/json|\+json/i.test(contentType)) {
+  const mediaType = contentType.trimStart().toLowerCase();
+
+  if (contentType.includes("/json") || contentType.includes("+json")) {
     let parsed: unknown = null;
     try {
       parsed = JSON.parse(await request.text());
@@ -201,7 +207,7 @@ export async function readInput(request: Request): Promise<PhpArray> {
     if (cleaned instanceof PhpArray) {
       cleaned.entries.forEach((value, key) => body.set(key, value));
     }
-  } else if (/multipart\/form-data/i.test(contentType)) {
+  } else if (mediaType.startsWith("multipart/form-data")) {
     const form = await request.formData();
     const params = new URLSearchParams();
     form.forEach((value, key) => {
@@ -210,7 +216,7 @@ export async function readInput(request: Request): Promise<PhpArray> {
       }
     });
     parseQuery(params).entries.forEach((value, key) => body.set(key, value));
-  } else {
+  } else if (mediaType.startsWith("application/x-www-form-urlencoded")) {
     parseQuery(new URLSearchParams(await request.text())).entries.forEach((value, key) => body.set(key, value));
   }
 
