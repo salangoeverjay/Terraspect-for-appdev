@@ -8,7 +8,6 @@ import { phpRound, toFloat } from "./php";
 import { ReforestationStudyArea } from "./study-area";
 import { SUITABILITY_CONFIG, type ConstraintRules } from "./suitability-config";
 import { resolveDataSource, type DataSourceInput } from "./supabase-data";
-import { inLaravelZoneOrder } from "./zone-order";
 import type {
   AnalysisType,
   StudyAreaDataSource,
@@ -431,18 +430,18 @@ export class SuitabilityScoreService {
 
   /**
    * Every zone with hazard data (only the study area for reforestation), highest score first, with rank.
-   * Ties keep the order Laravel reads the zones in (LARAVEL_ZONE_ROW_ORDER), as on the live site.
+   * Ties are broken by zone_unit_id ascending (Ruling R8): Laravel leaves them in the table's physical
+   * row order, which is undefined. Contract tests normalise ties with tests/helpers/normalize-ties.
    */
   async calculateAll(analysisType: string, useSubtype: string | null = null): Promise<RankedSuitabilityResult[]> {
     const zoneUnitIds = this.studyArea.appliesTo(analysisType) ? await this.studyArea.zoneIds() : undefined;
-    const zones = inLaravelZoneOrder(await this.data.zonesWithData(zoneUnitIds ? { zoneUnitIds } : {}));
+    const zones = await this.data.zonesWithData(zoneUnitIds ? { zoneUnitIds } : {});
     // Weights are read once per run, not once per barangay
     const criteria = await this.data.criteria();
     const results = zones.map((zone) => scoreZone(zone, analysisType, criteria, useSubtype));
 
     return results
-      .map((result, index) => ({ result, index }))
-      .sort((a, b) => b.result.total_score - a.result.total_score || a.index - b.index)
-      .map(({ result }, index) => ({ ...result, rank: index + 1 }));
+      .sort((a, b) => b.total_score - a.total_score || Number(a.zone.zone_unit_id) - Number(b.zone.zone_unit_id))
+      .map((result, index) => ({ ...result, rank: index + 1 }));
   }
 }

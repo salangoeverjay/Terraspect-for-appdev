@@ -5,6 +5,7 @@ import { toFloat } from "@/lib/core/php";
 import { ReforestationStudyArea } from "@/lib/core/study-area";
 import { SuitabilityScoreService } from "@/lib/core/suitability-score";
 import { ANALYSIS_TYPES, type SuitabilityAnalysis, type ZoneUnit } from "@/lib/core/types";
+import { normalizeTies } from "../helpers/normalize-ties";
 import { seededDatabase, sqlCoreData } from "./pglite";
 
 let db: PGlite;
@@ -92,9 +93,7 @@ describe("parity with laravel.suitability_analyses (seeded in public.suitability
     expect(mismatches).toEqual([]);
   });
 
-  it("ranks each land use like the stored rows (stored in rank order), apart from the order of tied scores", async () => {
-    // The rows were stored when laravel.zone_units was still in zone_unit_id order; ties now follow
-    // LARAVEL_ZONE_ROW_ORDER, as the live rankings fixtures show (checked in "fixture spot checks").
+  it("ranks each land use in the stored order (rows were stored in rank order, ties by zone_unit_id)", async () => {
     const service = new SuitabilityScoreService(sqlCoreData(db));
 
     for (const type of ANALYSIS_TYPES) {
@@ -107,7 +106,7 @@ describe("parity with laravel.suitability_analyses (seeded in public.suitability
       const ranked = await service.calculateAll(type);
       expect(ranked.map((r) => r.total_score), type).toEqual(stored.map((r) => toFloat(r.total_score)));
       expect(ranked.map((r) => r.rank)).toEqual(stored.map((_, index) => index + 1));
-      expect(new Set(ranked.map((r) => r.zone.zone_unit_id))).toEqual(new Set(stored.map((r) => r.zone_unit_id)));
+      expect(ranked.map((r) => r.zone.zone_unit_id), type).toEqual(stored.map((r) => r.zone_unit_id));
     }
   });
 });
@@ -132,7 +131,7 @@ describe("fixture spot checks", () => {
     }
   });
 
-  it("matches every 200 /suitability/rankings fixture row (rank, scores, level, weights)", async () => {
+  it("matches every 200 /suitability/rankings fixture row (rank, scores, level, weights), ties normalised", async () => {
     const service = new SuitabilityScoreService(sqlCoreData(db));
     const checked = fixtures("suitability__rankings").filter((f) => f.status === 200);
     expect(checked.length).toBe(6);
@@ -172,7 +171,8 @@ describe("fixture spot checks", () => {
         zoning_score: d.zoning_score,
         applied_weights: d.applied_weights,
       }));
-      expect(rows, body.analysis_type).toStrictEqual(expected);
+      // Ruling R8: the live site orders tied scores by physical row order; compare with ties normalised
+      expect(normalizeTies(rows, "total_score"), body.analysis_type).toStrictEqual(normalizeTies(expected, "total_score"));
     }
   });
 });
