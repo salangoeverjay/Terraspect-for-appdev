@@ -11,7 +11,6 @@ import type { ReforestationSite, ZoneUnit } from "@/lib/core/types";
 import {
   createSupabaseReforestationSource,
   type ReforestationSource,
-  type SiteWithZone,
   type ZoneRestrictionRow,
 } from "./data";
 import { dateTimeString, percentText, planTimestamp } from "./format";
