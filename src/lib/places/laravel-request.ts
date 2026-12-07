@@ -209,9 +209,11 @@ export function isPhpInteger(value: unknown): boolean {
     return false;
   }
 
-  const n = BigInt(trimmed);
+  // Within PHP_INT_MIN..PHP_INT_MAX (compared as digit strings of equal length)
+  const digits = trimmed.replace(/^[+-]/, "");
+  const limit = trimmed.startsWith("-") ? "9223372036854775808" : "9223372036854775807";
 
-  return n >= -(2n ** 63n) && n <= 2n ** 63n - 1n;
+  return digits.length < limit.length || (digits.length === limit.length && digits <= limit);
 }
 
 /** Laravel's displayable attribute name: `min_area_ha` → `min area ha`, `zones.0` stays. */
