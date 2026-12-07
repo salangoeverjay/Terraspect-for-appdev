@@ -448,7 +448,7 @@ export function LandingPage({ go }) {
             </div>
             <div className="lp-footer-bottom">
               <span>© 2026 TERRASPEC</span>
-              <span>BUILT WITH LARAVEL · GEMINI 2.5 FLASH · MAPLIBRE · MYSQL</span>
+              <span>BUILT WITH NEXT.JS · SUPABASE (POSTGRESQL) · MAPLIBRE · GEMINI</span>
             </div>
           </div>
         </footer>
