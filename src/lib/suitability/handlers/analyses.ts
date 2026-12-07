@@ -21,7 +21,7 @@ import {
 
 type RankedOrNot = SuitabilityResult & { rank?: number };
 
-function analysisRow(result: SuitabilityResult, userId: string | null, timestamp: string): NewSuitabilityAnalysis {
+function analysisRow(result: SuitabilityResult, userId: string | null, createdAt: string): NewSuitabilityAnalysis {
   const { zone, scores } = result;
 
   return {
@@ -39,8 +39,8 @@ function analysisRow(result: SuitabilityResult, userId: string | null, timestamp
     suitability_level: result.suitability_level,
     criteria_breakdown: result.criteria_breakdown,
     applied_weights: result.applied_weights,
-    created_at: timestamp,
-    updated_at: timestamp,
+    created_at: createdAt,
+    updated_at: createdAt,
   };
 }
 
