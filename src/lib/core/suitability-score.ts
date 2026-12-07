@@ -271,7 +271,7 @@ export function scoreZone(zone: ZoneWithData, analysisType: string, criteria: Su
   const hazard = zone.hazard_data;
   const area = toFloat(zone.total_area_ha);
 
-  if (hazard === null) {
+  if (hazard == null) {
     return notAssessed(zone, analysisType, useSubtype, criteria);
   }
 
