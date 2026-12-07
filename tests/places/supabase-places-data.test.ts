@@ -10,6 +10,11 @@ function stubClient(answer: (table: string, steps: Step[]) => Answer) {
   const queries: { table: string; steps: Step[] }[] = [];
   const client = {
     auth: {},
+    rpc(name: string, ...args: unknown[]) {
+      const steps: Step[] = [["rpc", name, ...args]];
+      queries.push({ table: `rpc:${name}`, steps });
+      return Promise.resolve(answer(`rpc:${name}`, steps));
+    },
     from(table: string) {
       const steps: Step[] = [];
       queries.push({ table, steps });
@@ -148,26 +153,34 @@ describe("createSupabasePlacesData", () => {
     ]);
   });
 
-  it("reads hazard rows, true mangroves and counts", async () => {
-    const { client, queries } = stubClient((table) => (table === "reports" || table === "zone_units" ? { data: null, error: null, count: 7 } : { data: [{ id: 1 }], error: null }));
+  it("reads hazard rows, true mangroves and counts, the report count through active_report_count()", async () => {
+    const { client, queries } = stubClient((table) =>
+      table === "rpc:active_report_count" ? { data: 3, error: null } : table === "zone_units" ? { data: null, error: null, count: 40 } : { data: [{ id: 1 }], error: null },
+    );
     const data = createSupabasePlacesData(client);
 
     expect(await data.hazardRows()).toEqual([{ id: 1 }]);
     expect(await data.trueMangroveSpecies()).toEqual([{ id: 1 }]);
-    expect(await data.activeReportCount()).toBe(7);
-    expect(await data.zoneCount()).toBe(7);
+    expect(await data.activeReportCount()).toBe(3);
+    expect(await data.zoneCount()).toBe(40);
     expect(queries.map((q) => [q.table, q.steps])).toEqual([
       ["zone_hazard_data", [["select", "*"], ["order", "id"]]],
       ["mangrove_species", [["select", "*"], ["eq", "category", "true_mangrove"], ["order", "list_order"]]],
-      ["reports", [["select", "id", { count: "exact", head: true }], ["neq", "status", "Archived"]]],
+      ["rpc:active_report_count", [["rpc", "active_report_count"]]],
       ["zone_units", [["select", "zone_unit_id", { count: "exact", head: true }]]],
     ]);
+  });
+
+  it("reads a bigint count returned as a string", async () => {
+    const { client } = stubClient(() => ({ data: "12", error: null }));
+    expect(await createSupabasePlacesData(client).activeReportCount()).toBe(12);
   });
 
   it("throws Supabase errors", async () => {
     const { client } = stubClient(() => ({ data: null, error: { message: "permission denied" }, count: null }));
     await expect(createSupabasePlacesData(client).barangayList()).rejects.toThrow("permission denied");
     await expect(createSupabasePlacesData(client).zoneCount()).rejects.toThrow("permission denied");
+    await expect(createSupabasePlacesData(client).activeReportCount()).rejects.toThrow("permission denied");
   });
 
   it("combines the core and places reads", () => {

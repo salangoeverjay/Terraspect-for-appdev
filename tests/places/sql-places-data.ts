@@ -91,7 +91,8 @@ export function sqlPlacesSource(db: PGlite): PlacesSource {
     },
 
     async activeReportCount() {
-      return scalar(db, "select count(*) as n from reports where status <> 'Archived'");
+      // The same SECURITY DEFINER function the Supabase source calls with rpc(), in the caller's role
+      return scalar(db, "select public.active_report_count() as n");
     },
 
     async zoneCount() {

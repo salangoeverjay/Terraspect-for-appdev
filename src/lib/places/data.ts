@@ -59,7 +59,7 @@ export interface PlacesDataSource {
   hazardRows(): Promise<ZoneHazardData[]>;
   /** True mangrove species (category 'true_mangrove') by list_order. */
   trueMangroveSpecies(): Promise<MangroveSpecies[]>;
-  /** Reports whose status is not Archived (as many as the caller may read under RLS). */
+  /** Reports whose status is not Archived, all of them whoever asks (public.active_report_count()). */
   activeReportCount(): Promise<number>;
   /** Number of zone_units rows. */
   zoneCount(): Promise<number>;
@@ -193,7 +193,13 @@ export function createSupabasePlacesData(client: SupabaseClient): PlacesDataSour
     },
 
     async activeReportCount() {
-      return count(await client.from("reports").select("id", { count: "exact", head: true }).neq("status", "Archived"));
+      // SECURITY DEFINER function (supabase/schema.sql): RLS hides reports from visitors, not their count
+      const { data, error } = await client.rpc("active_report_count");
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      return Number(data ?? 0);
     },
 
     async zoneCount() {
