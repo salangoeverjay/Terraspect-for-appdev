@@ -297,23 +297,18 @@ const TAB_CONFIG = {
     ],
     canAdd: true, canDelete: true,
   },
+  // Accounts come from sign-up (Supabase Auth); an admin sets each account's name and role here
   users: {
     pk: 'id',
-    headers: ['Name', 'Email', 'Role', 'Status'],
-    display: r => [r.name, r.email, r.role, r.must_change_password ? 'Temporary password' : 'Active'],
+    headers: ['Name', 'Email', 'Role'],
+    display: r => [r.name, r.email, r.role],
     searchKeys: ['name', 'email', 'role'],
     fields: [
-      { key: 'name',     label: 'Full Name', type: 'text',     required: true },
-      { key: 'email',    label: 'Email',     type: 'text',     required: true },
-      { key: 'role',     label: 'Role',      type: 'select',   opts: ['planner','admin'], required: true },
-      {
-        key: 'password', type: 'password',
-        label: 'New Temporary Password', placeholder: 'Leave blank to keep current',
-        addLabel: 'Temporary Password', addPlaceholder: 'Leave blank to generate one',
-        hint: 'At least 10 characters with upper- and lowercase letters and a number. The user must change it at first login.',
-      },
+      { key: 'name',  label: 'Full Name', type: 'text',   required: true },
+      { key: 'email', label: 'Email',     type: 'text',   readOnly: true, hint: 'The sign-in email belongs to the account and cannot be changed here.' },
+      { key: 'role',  label: 'Role',      type: 'select', opts: ['viewer','planner','admin'], required: true, hint: 'Viewers browse like the public; planners manage the planning data and reports; admins also manage accounts.' },
     ],
-    canAdd: true, canDelete: true,
+    canAdd: false, canDelete: true,
   },
 };
 
@@ -330,7 +325,6 @@ export function AdminScreen({ staffRole }) {
   const [loadErr, setLoadErr] = useState('');
   const [filter, setFilter] = useState('');
   const [modal, setModal]   = useState(null); // { mode:'add'|'edit', record:{} }
-  const [newAccount, setNewAccount] = useState(null); // { email, password } after creating a user
   const [draft, setDraft]   = useState({});
   const [saving, setSaving] = useState(false);
   const [saveErr, setSaveErr] = useState('');
@@ -392,10 +386,7 @@ export function AdminScreen({ staffRole }) {
     setSaving(true); setSaveErr('');
     try {
       if (modal.mode === 'add') {
-        const created = await apiFetch('POST', `/${tab}`, draft);
-        if (tab === 'users') {
-          setNewAccount({ email: created.data?.email, password: created.temporary_password ?? null });
-        }
+        await apiFetch('POST', `/${tab}`, draft);
       } else {
         const id = modal.record[cfg.pk];
         await apiFetch('PUT', `/${tab}/${id}`, draft);
@@ -495,30 +486,11 @@ export function AdminScreen({ staffRole }) {
         </div>
       )}
 
-      {tab === 'users' && newAccount && (
+      {tab === 'users' && (
         <div style={{ marginBottom: 16, padding: '12px 14px', borderRadius: 8, background: 'hsl(var(--brand) / 0.08)', border: '1px solid hsl(var(--brand) / 0.3)', fontSize: 13 }}>
-          <div className="row-between" style={{ gap: 12 }}>
-            <div>
-              <div style={{ fontWeight: 600, marginBottom: 4 }}>Account created for {newAccount.email}</div>
-              {newAccount.password ? (
-                <div>
-                  Temporary password: <span className="mono" style={{ fontWeight: 600, padding: '1px 6px', borderRadius: 4, background: 'hsl(var(--background))' }}>{newAccount.password}</span>
-                  <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>
-                    Shown only once. Give it to the user privately; they must set their own password at first login.
-                  </div>
-                </div>
-              ) : (
-                <div className="muted" style={{ fontSize: 12 }}>
-                  They sign in with the temporary password you entered and must set their own password at first login.
-                </div>
-              )}
-            </div>
-            <div className="row" style={{ gap: 6, flexShrink: 0 }}>
-              {newAccount.password && (
-                <Btn sz="sm" variant="outline" icon="copy" onClick={() => navigator.clipboard?.writeText(newAccount.password)}>Copy</Btn>
-              )}
-              <Btn sz="sm" variant="outline" onClick={() => setNewAccount(null)}>Dismiss</Btn>
-            </div>
+          <div style={{ fontWeight: 600, marginBottom: 4 }}>Adding a user</div>
+          <div className="muted" style={{ fontSize: 12.5 }}>
+            TerraSpec cannot create accounts for others. Ask the person to create their own account in the sign-in dialog (“No account yet? Create one”). It then appears in this list as a viewer: edit it to give them the planner or admin role.
           </div>
         </div>
       )}
