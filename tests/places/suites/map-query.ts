@@ -183,7 +183,8 @@ describe("POST /api/map/interpret", () => {
   });
 
   describe("validation (MapQueryRequest)", () => {
-    const { client, calls } = fakeGemini(() => answer("{}"));
+    // A fresh fake Gemini per test, so no test depends on what another one sent
+    const newGemini = () => fakeGemini(() => answer("{}"));
 
     const cases: [string, unknown, Record<string, string[]>, string][] = [
       ["missing", {}, { question: ["The question field is required."] }, "The question field is required."],
@@ -208,19 +209,24 @@ describe("POST /api/map/interpret", () => {
 
     for (const [name, body, errors, message] of cases) {
       it(`rejects a question that is ${name}`, async () => {
+        const { client, calls } = newGemini();
         const result = await call(post(body), client);
         expect(result.status).toBe(422);
         expect(result.body).toStrictEqual({ message, errors });
+        expect(calls).toHaveLength(0);
       });
     }
 
     it("counts characters, not UTF-16 units, and never calls Gemini for an invalid question", async () => {
+      const { client, calls } = newGemini();
       expect((await call(post({ question: "🌳".repeat(500) }), client)).status).toBe(200);
+      expect(calls).toHaveLength(1);
       expect((await call(post({ question: "🌳".repeat(501) }), client)).status).toBe(422);
       expect(calls).toHaveLength(1);
     });
 
     it("reads invalid JSON as an empty body and accepts form posts", async () => {
+      const { client } = newGemini();
       expect((await call(post("{oops", {}), client)).body.errors).toEqual({ question: ["The question field is required."] });
       expect((await call(post("question=show+farmland", { contentType: "application/x-www-form-urlencoded" }), client)).status).toBe(200);
     });
