@@ -3,6 +3,7 @@
 // Supabase stub acting as the signed-in user, so RLS applies to everything the route writes.
 //
 //   vi.mock("@/lib/server/auth", async () => (await import("./support/auth-mock")).authModule);
+// (tests/admin/admin-reports.test.ts does this for every admin and report suite)
 import type { PGlite } from "@electric-sql/pglite";
 import { NextResponse } from "next/server";
 import { pgliteSupabase } from "./pglite-supabase";
