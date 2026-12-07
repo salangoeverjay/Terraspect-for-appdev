@@ -4,7 +4,7 @@
  * grounder) into the core GeminiChatService.
  */
 import { GeminiChatService, ALL_MODELS_BUSY_REPLY } from "@/lib/core/gemini-chat";
-import { GeminiRuntimeError, type GeminiGenerator } from "@/lib/core/gemini-client";
+import type { GeminiGenerator } from "@/lib/core/gemini-client";
 import { RATE_LIMITS, rateLimit, rateLimitKey } from "@/lib/core/rate-limit";
 import { ReforestationStudyArea } from "@/lib/core/study-area";
 import { SuitabilityScoreService } from "@/lib/core/suitability-score";
@@ -72,11 +72,12 @@ export async function handleChatbot(request: Request, dependencies: ChatbotDepen
 
     return Response.json(await service.reply(validation.data.prompt, validation.data.context));
   } catch (error) {
-    if (isProgrammingError(error) && !(error instanceof GeminiRuntimeError)) {
+    if (isProgrammingError(error)) {
       throw error;
     }
 
-    // Out of quota on every model, or a configuration or database problem: tell the user plainly
+    // GeminiRuntimeError (out of quota on every model, no API key, Gemini rejected the request) or a
+    // database error, which Laravel also catches as a RuntimeException: tell the user plainly
     console.warn("AI assistant unavailable", { error: error instanceof Error ? error.message : String(error) });
 
     return Response.json({ message: ALL_MODELS_BUSY_REPLY }, { status: 503 });

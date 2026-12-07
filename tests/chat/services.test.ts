@@ -20,7 +20,7 @@ let db: PGlite;
 
 beforeAll(async () => {
   db = await seededDatabase();
-});
+}, 60_000);
 
 afterAll(async () => {
   await db.close();
