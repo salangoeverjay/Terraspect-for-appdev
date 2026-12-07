@@ -1,0 +1,561 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/zoning/query",
+    "query": {
+      "zones": [
+        "GR",
+        "R-1",
+        "C",
+        "GC",
+        "I",
+        "INS"
+      ],
+      "hazard": "flood"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "filters": {
+        "zones": [
+          "GR",
+          "R-1",
+          "C",
+          "GC",
+          "I",
+          "INS"
+        ],
+        "barangays": [],
+        "hazard": "flood",
+        "hazard_label": "Very high flood susceptibility",
+        "min_area_ha": 0
+      },
+      "total_ha": 164.83,
+      "barangay_count": 18,
+      "by_zone": [
+        {
+          "zone": "I",
+          "zone_label": "Industrial",
+          "matched_ha": 50.09
+        },
+        {
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "matched_ha": 43.47
+        },
+        {
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "matched_ha": 42.41
+        },
+        {
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "matched_ha": 21.84
+        },
+        {
+          "zone": "C",
+          "zone_label": "Commercial",
+          "matched_ha": 7.02
+        }
+      ],
+      "by_barangay": [
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "matched_ha": 75.57
+        },
+        {
+          "zone_unit_id": 31,
+          "barangay": "New Malitbog",
+          "matched_ha": 23.39
+        },
+        {
+          "zone_unit_id": 13,
+          "barangay": "Datu Abdul Dadia",
+          "matched_ha": 17.81
+        },
+        {
+          "zone_unit_id": 11,
+          "barangay": "San Pedro",
+          "matched_ha": 17.39
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "matched_ha": 7.47
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "matched_ha": 5.86
+        },
+        {
+          "zone_unit_id": 32,
+          "barangay": "San Nicolas",
+          "matched_ha": 3.64
+        },
+        {
+          "zone_unit_id": 29,
+          "barangay": "Nanyo",
+          "matched_ha": 3.47
+        },
+        {
+          "zone_unit_id": 18,
+          "barangay": "Kasilak",
+          "matched_ha": 3.07
+        },
+        {
+          "zone_unit_id": 6,
+          "barangay": "New Pandan",
+          "matched_ha": 1.81
+        },
+        {
+          "zone_unit_id": 35,
+          "barangay": "Sindaton",
+          "matched_ha": 1.67
+        },
+        {
+          "zone_unit_id": 28,
+          "barangay": "Manay",
+          "matched_ha": 1.24
+        },
+        {
+          "zone_unit_id": 2,
+          "barangay": "Cagangohan",
+          "matched_ha": 1.07
+        },
+        {
+          "zone_unit_id": 5,
+          "barangay": "New Visayas",
+          "matched_ha": 0.39
+        },
+        {
+          "zone_unit_id": 12,
+          "barangay": "A.O. Floirendo",
+          "matched_ha": 0.36
+        },
+        {
+          "zone_unit_id": 26,
+          "barangay": "Maduao",
+          "matched_ha": 0.26
+        },
+        {
+          "zone_unit_id": 23,
+          "barangay": "Little Panay",
+          "matched_ha": 0.22
+        },
+        {
+          "zone_unit_id": 37,
+          "barangay": "Tagpore",
+          "matched_ha": 0.14
+        }
+      ],
+      "rows": [
+        {
+          "zone_unit_id": 31,
+          "barangay": "New Malitbog",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 146.15,
+          "flood_very_high_ha": 23.39,
+          "landslide_high_ha": 0,
+          "matched_ha": 23.39
+        },
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 155.56,
+          "flood_very_high_ha": 19.67,
+          "landslide_high_ha": 0,
+          "matched_ha": 19.67
+        },
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 129.14,
+          "flood_very_high_ha": 19.54,
+          "landslide_high_ha": 0,
+          "matched_ha": 19.54
+        },
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 52.01,
+          "flood_very_high_ha": 18.59,
+          "landslide_high_ha": 0,
+          "matched_ha": 18.59
+        },
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "zone_area_ha": 60.33,
+          "flood_very_high_ha": 17.77,
+          "landslide_high_ha": 0,
+          "matched_ha": 17.77
+        },
+        {
+          "zone_unit_id": 11,
+          "barangay": "San Pedro",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 153.5,
+          "flood_very_high_ha": 16.76,
+          "landslide_high_ha": 0,
+          "matched_ha": 16.76
+        },
+        {
+          "zone_unit_id": 13,
+          "barangay": "Datu Abdul Dadia",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 282.69,
+          "flood_very_high_ha": 15.26,
+          "landslide_high_ha": 0,
+          "matched_ha": 15.26
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 47.46,
+          "flood_very_high_ha": 5.05,
+          "landslide_high_ha": 0,
+          "matched_ha": 5.05
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 124,
+          "flood_very_high_ha": 3.98,
+          "landslide_high_ha": 0,
+          "matched_ha": 3.98
+        },
+        {
+          "zone_unit_id": 29,
+          "barangay": "Nanyo",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 47.68,
+          "flood_very_high_ha": 3.47,
+          "landslide_high_ha": 0,
+          "matched_ha": 3.47
+        },
+        {
+          "zone_unit_id": 32,
+          "barangay": "San Nicolas",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 26.98,
+          "flood_very_high_ha": 3.37,
+          "landslide_high_ha": 0,
+          "matched_ha": 3.37
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 71.56,
+          "flood_very_high_ha": 1.86,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.86
+        },
+        {
+          "zone_unit_id": 13,
+          "barangay": "Datu Abdul Dadia",
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "zone_area_ha": 69.49,
+          "flood_very_high_ha": 1.75,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.75
+        },
+        {
+          "zone_unit_id": 35,
+          "barangay": "Sindaton",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 109.88,
+          "flood_very_high_ha": 1.67,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.67
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 259.93,
+          "flood_very_high_ha": 1.62,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.62
+        },
+        {
+          "zone_unit_id": 18,
+          "barangay": "Kasilak",
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "zone_area_ha": 34.06,
+          "flood_very_high_ha": 1.55,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.55
+        },
+        {
+          "zone_unit_id": 28,
+          "barangay": "Manay",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 11.75,
+          "flood_very_high_ha": 1.24,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.24
+        },
+        {
+          "zone_unit_id": 6,
+          "barangay": "New Pandan",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 39.82,
+          "flood_very_high_ha": 1.1,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.1
+        },
+        {
+          "zone_unit_id": 18,
+          "barangay": "Kasilak",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 35.91,
+          "flood_very_high_ha": 1.07,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.07
+        },
+        {
+          "zone_unit_id": 2,
+          "barangay": "Cagangohan",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 53.71,
+          "flood_very_high_ha": 1,
+          "landslide_high_ha": 0,
+          "matched_ha": 1
+        },
+        {
+          "zone_unit_id": 13,
+          "barangay": "Datu Abdul Dadia",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 6.74,
+          "flood_very_high_ha": 0.8,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.8
+        },
+        {
+          "zone_unit_id": 6,
+          "barangay": "New Pandan",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 20.2,
+          "flood_very_high_ha": 0.71,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.71
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 13.53,
+          "flood_very_high_ha": 0.45,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.45
+        },
+        {
+          "zone_unit_id": 18,
+          "barangay": "Kasilak",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 10.99,
+          "flood_very_high_ha": 0.42,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.42
+        },
+        {
+          "zone_unit_id": 12,
+          "barangay": "A.O. Floirendo",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 12.93,
+          "flood_very_high_ha": 0.36,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.36
+        },
+        {
+          "zone_unit_id": 11,
+          "barangay": "San Pedro",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 20.09,
+          "flood_very_high_ha": 0.34,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.34
+        },
+        {
+          "zone_unit_id": 11,
+          "barangay": "San Pedro",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 1.49,
+          "flood_very_high_ha": 0.29,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.29
+        },
+        {
+          "zone_unit_id": 32,
+          "barangay": "San Nicolas",
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "zone_area_ha": 9.12,
+          "flood_very_high_ha": 0.27,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.27
+        },
+        {
+          "zone_unit_id": 5,
+          "barangay": "New Visayas",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 13.49,
+          "flood_very_high_ha": 0.22,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.22
+        },
+        {
+          "zone_unit_id": 23,
+          "barangay": "Little Panay",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 19.27,
+          "flood_very_high_ha": 0.19,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.19
+        },
+        {
+          "zone_unit_id": 26,
+          "barangay": "Maduao",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 27.19,
+          "flood_very_high_ha": 0.18,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.18
+        },
+        {
+          "zone_unit_id": 5,
+          "barangay": "New Visayas",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 223.54,
+          "flood_very_high_ha": 0.17,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.17
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "zone_area_ha": 45.65,
+          "flood_very_high_ha": 0.17,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.17
+        },
+        {
+          "zone_unit_id": 37,
+          "barangay": "Tagpore",
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "zone_area_ha": 31.59,
+          "flood_very_high_ha": 0.14,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.14
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "zone_area_ha": 2.43,
+          "flood_very_high_ha": 0.11,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.11
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "zone": "I",
+          "zone_label": "Industrial",
+          "zone_area_ha": 67.88,
+          "flood_very_high_ha": 0.09,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.09
+        },
+        {
+          "zone_unit_id": 26,
+          "barangay": "Maduao",
+          "zone": "R-1",
+          "zone_label": "Residential-1",
+          "zone_area_ha": 28.7,
+          "flood_very_high_ha": 0.08,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.08
+        },
+        {
+          "zone_unit_id": 2,
+          "barangay": "Cagangohan",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 123.5,
+          "flood_very_high_ha": 0.07,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.07
+        },
+        {
+          "zone_unit_id": 18,
+          "barangay": "Kasilak",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 4.31,
+          "flood_very_high_ha": 0.03,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.03
+        },
+        {
+          "zone_unit_id": 23,
+          "barangay": "Little Panay",
+          "zone": "GR",
+          "zone_label": "General Residential",
+          "zone_area_ha": 17.86,
+          "flood_very_high_ha": 0.03,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.03
+        }
+      ],
+      "source": "Integrated Zoning Map C.Y. 2020-2029 (digitized) within PSA 2023 barangay boundaries; MGB 2020 flood and landslide susceptibility",
+      "note": null
+    }
+  }
+}

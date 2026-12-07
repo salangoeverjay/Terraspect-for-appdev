@@ -1,0 +1,823 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/zoning/query",
+    "query": {
+      "zones": [
+        "C",
+        "GC"
+      ],
+      "hazard": "any"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "filters": {
+        "zones": [
+          "C",
+          "GC"
+        ],
+        "barangays": [],
+        "hazard": "any",
+        "hazard_label": "All land in the zone",
+        "min_area_ha": 0
+      },
+      "total_ha": 1376.18,
+      "barangay_count": 37,
+      "by_zone": [
+        {
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "matched_ha": 1096.3
+        },
+        {
+          "zone": "C",
+          "zone_label": "Commercial",
+          "matched_ha": 279.88
+        }
+      ],
+      "by_barangay": [
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "matched_ha": 155.56
+        },
+        {
+          "zone_unit_id": 11,
+          "barangay": "San Pedro",
+          "matched_ha": 153.5
+        },
+        {
+          "zone_unit_id": 2,
+          "barangay": "Cagangohan",
+          "matched_ha": 136.17
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "matched_ha": 124
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "matched_ha": 119.02
+        },
+        {
+          "zone_unit_id": 31,
+          "barangay": "New Malitbog",
+          "matched_ha": 61.52
+        },
+        {
+          "zone_unit_id": 6,
+          "barangay": "New Pandan",
+          "matched_ha": 60.02
+        },
+        {
+          "zone_unit_id": 3,
+          "barangay": "Gredu",
+          "matched_ha": 58.78
+        },
+        {
+          "zone_unit_id": 29,
+          "barangay": "Nanyo",
+          "matched_ha": 57.89
+        },
+        {
+          "zone_unit_id": 5,
+          "barangay": "New Visayas",
+          "matched_ha": 55.83
+        },
+        {
+          "zone_unit_id": 36,
+          "barangay": "Southern Davao",
+          "matched_ha": 47.57
+        },
+        {
+          "zone_unit_id": 9,
+          "barangay": "San Francisco",
+          "matched_ha": 44.93
+        },
+        {
+          "zone_unit_id": 18,
+          "barangay": "Kasilak",
+          "matched_ha": 40.22
+        },
+        {
+          "zone_unit_id": 28,
+          "barangay": "Manay",
+          "matched_ha": 36.95
+        },
+        {
+          "zone_unit_id": 15,
+          "barangay": "Cacao",
+          "matched_ha": 24
+        },
+        {
+          "zone_unit_id": 23,
+          "barangay": "Little Panay",
+          "matched_ha": 21.45
+        },
+        {
+          "zone_unit_id": 8,
+          "barangay": "Salvacion",
+          "matched_ha": 19.01
+        },
+        {
+          "zone_unit_id": 19,
+          "barangay": "Katipunan",
+          "matched_ha": 18.59
+        },
+        {
+          "zone_unit_id": 16,
+          "barangay": "Consolacion",
+          "matched_ha": 17.3
+        },
+        {
+          "zone_unit_id": 39,
+          "barangay": "Upper Licanan",
+          "matched_ha": 16.89
+        },
+        {
+          "zone_unit_id": 32,
+          "barangay": "San Nicolas",
+          "matched_ha": 16.66
+        },
+        {
+          "zone_unit_id": 13,
+          "barangay": "Datu Abdul Dadia",
+          "matched_ha": 13.76
+        },
+        {
+          "zone_unit_id": 21,
+          "barangay": "Kauswagan",
+          "matched_ha": 10.8
+        },
+        {
+          "zone_unit_id": 26,
+          "barangay": "Maduao",
+          "matched_ha": 10.64
+        },
+        {
+          "zone_unit_id": 7,
+          "barangay": "Quezon",
+          "matched_ha": 10.38
+        },
+        {
+          "zone_unit_id": 27,
+          "barangay": "Malativas",
+          "matched_ha": 9.67
+        },
+        {
+          "zone_unit_id": 22,
+          "barangay": "Kiotoy",
+          "matched_ha": 9.35
+        },
+        {
+          "zone_unit_id": 30,
+          "barangay": "New Malaga",
+          "matched_ha": 6.88
+        },
+        {
+          "zone_unit_id": 14,
+          "barangay": "Buenavista",
+          "matched_ha": 5.73
+        },
+        {
+          "zone_unit_id": 37,
+          "barangay": "Tagpore",
+          "matched_ha": 5.56
+        },
+        {
+          "zone_unit_id": 25,
+          "barangay": "Mabunao",
+          "matched_ha": 2.84
+        },
+        {
+          "zone_unit_id": 40,
+          "barangay": "Waterfall",
+          "matched_ha": 2.16
+        },
+        {
+          "zone_unit_id": 34,
+          "barangay": "Santa Cruz",
+          "matched_ha": 0.88
+        },
+        {
+          "zone_unit_id": 12,
+          "barangay": "A.O. Floirendo",
+          "matched_ha": 0.54
+        },
+        {
+          "zone_unit_id": 33,
+          "barangay": "San Roque",
+          "matched_ha": 0.52
+        },
+        {
+          "zone_unit_id": 17,
+          "barangay": "Dapco",
+          "matched_ha": 0.33
+        },
+        {
+          "zone_unit_id": 38,
+          "barangay": "Tibungol",
+          "matched_ha": 0.28
+        }
+      ],
+      "rows": [
+        {
+          "zone_unit_id": 4,
+          "barangay": "J.P. Laurel",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 155.56,
+          "flood_very_high_ha": 19.67,
+          "landslide_high_ha": 0,
+          "matched_ha": 155.56
+        },
+        {
+          "zone_unit_id": 11,
+          "barangay": "San Pedro",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 153.5,
+          "flood_very_high_ha": 16.76,
+          "landslide_high_ha": 0,
+          "matched_ha": 153.5
+        },
+        {
+          "zone_unit_id": 10,
+          "barangay": "San Vicente",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 124,
+          "flood_very_high_ha": 3.98,
+          "landslide_high_ha": 0,
+          "matched_ha": 124
+        },
+        {
+          "zone_unit_id": 2,
+          "barangay": "Cagangohan",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 123.5,
+          "flood_very_high_ha": 0.07,
+          "landslide_high_ha": 0,
+          "matched_ha": 123.5
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 71.56,
+          "flood_very_high_ha": 1.86,
+          "landslide_high_ha": 0,
+          "matched_ha": 71.56
+        },
+        {
+          "zone_unit_id": 31,
+          "barangay": "New Malitbog",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 61.52,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 61.52
+        },
+        {
+          "zone_unit_id": 3,
+          "barangay": "Gredu",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 58.76,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 58.76
+        },
+        {
+          "zone_unit_id": 29,
+          "barangay": "Nanyo",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 57.89,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 57.89
+        },
+        {
+          "zone_unit_id": 5,
+          "barangay": "New Visayas",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 55.83,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 55.83
+        },
+        {
+          "zone_unit_id": 36,
+          "barangay": "Southern Davao",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 47.57,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 47.57
+        },
+        {
+          "zone_unit_id": 1,
+          "barangay": "Santo Nino",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 47.46,
+          "flood_very_high_ha": 5.05,
+          "landslide_high_ha": 0,
+          "matched_ha": 47.46
+        },
+        {
+          "zone_unit_id": 9,
+          "barangay": "San Francisco",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 44.93,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 44.93
+        },
+        {
+          "zone_unit_id": 6,
+          "barangay": "New Pandan",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 39.82,
+          "flood_very_high_ha": 1.1,
+          "landslide_high_ha": 0,
+          "matched_ha": 39.82
+        },
+        {
+          "zone_unit_id": 18,
+          "barangay": "Kasilak",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 35.91,
+          "flood_very_high_ha": 1.07,
+          "landslide_high_ha": 0,
+          "matched_ha": 35.91
+        },
+        {
+          "zone_unit_id": 28,
+          "barangay": "Manay",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 31.42,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 31.42
+        },
+        {
+          "zone_unit_id": 15,
+          "barangay": "Cacao",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 23.02,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0.45,
+          "matched_ha": 23.02
+        },
+        {
+          "zone_unit_id": 6,
+          "barangay": "New Pandan",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 20.2,
+          "flood_very_high_ha": 0.71,
+          "landslide_high_ha": 0,
+          "matched_ha": 20.2
+        },
+        {
+          "zone_unit_id": 23,
+          "barangay": "Little Panay",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 19.27,
+          "flood_very_high_ha": 0.19,
+          "landslide_high_ha": 0,
+          "matched_ha": 19.27
+        },
+        {
+          "zone_unit_id": 8,
+          "barangay": "Salvacion",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 19.01,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 19.01
+        },
+        {
+          "zone_unit_id": 19,
+          "barangay": "Katipunan",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 18.47,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 18.47
+        },
+        {
+          "zone_unit_id": 39,
+          "barangay": "Upper Licanan",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 15.87,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 15.87
+        },
+        {
+          "zone_unit_id": 16,
+          "barangay": "Consolacion",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 15.33,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 15.33
+        },
+        {
+          "zone_unit_id": 32,
+          "barangay": "San Nicolas",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 14.09,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 14.09
+        },
+        {
+          "zone_unit_id": 13,
+          "barangay": "Datu Abdul Dadia",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 13.76,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 13.76
+        },
+        {
+          "zone_unit_id": 2,
+          "barangay": "Cagangohan",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 12.67,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 12.67
+        },
+        {
+          "zone_unit_id": 7,
+          "barangay": "Quezon",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 10.38,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 10.38
+        },
+        {
+          "zone_unit_id": 27,
+          "barangay": "Malativas",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 9.67,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 9.67
+        },
+        {
+          "zone_unit_id": 26,
+          "barangay": "Maduao",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 9.13,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 9.13
+        },
+        {
+          "zone_unit_id": 21,
+          "barangay": "Kauswagan",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 8.78,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 8.78
+        },
+        {
+          "zone_unit_id": 22,
+          "barangay": "Kiotoy",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 7.48,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 7.48
+        },
+        {
+          "zone_unit_id": 28,
+          "barangay": "Manay",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 5.53,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 5.53
+        },
+        {
+          "zone_unit_id": 14,
+          "barangay": "Buenavista",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 5.46,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0.5,
+          "matched_ha": 5.46
+        },
+        {
+          "zone_unit_id": 37,
+          "barangay": "Tagpore",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 4.84,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 4.84
+        },
+        {
+          "zone_unit_id": 18,
+          "barangay": "Kasilak",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 4.31,
+          "flood_very_high_ha": 0.03,
+          "landslide_high_ha": 0,
+          "matched_ha": 4.31
+        },
+        {
+          "zone_unit_id": 30,
+          "barangay": "New Malaga",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 4.13,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 4.13
+        },
+        {
+          "zone_unit_id": 30,
+          "barangay": "New Malaga",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 2.75,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 2.75
+        },
+        {
+          "zone_unit_id": 32,
+          "barangay": "San Nicolas",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 2.57,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 2.57
+        },
+        {
+          "zone_unit_id": 23,
+          "barangay": "Little Panay",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 2.18,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 2.18
+        },
+        {
+          "zone_unit_id": 21,
+          "barangay": "Kauswagan",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 2.02,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 2.02
+        },
+        {
+          "zone_unit_id": 16,
+          "barangay": "Consolacion",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 1.97,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.97
+        },
+        {
+          "zone_unit_id": 22,
+          "barangay": "Kiotoy",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 1.87,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.87
+        },
+        {
+          "zone_unit_id": 25,
+          "barangay": "Mabunao",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 1.52,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.52
+        },
+        {
+          "zone_unit_id": 26,
+          "barangay": "Maduao",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 1.51,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.51
+        },
+        {
+          "zone_unit_id": 25,
+          "barangay": "Mabunao",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 1.32,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.32
+        },
+        {
+          "zone_unit_id": 40,
+          "barangay": "Waterfall",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 1.16,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.16
+        },
+        {
+          "zone_unit_id": 39,
+          "barangay": "Upper Licanan",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 1.02,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1.02
+        },
+        {
+          "zone_unit_id": 40,
+          "barangay": "Waterfall",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 1,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 1
+        },
+        {
+          "zone_unit_id": 15,
+          "barangay": "Cacao",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 0.98,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.98
+        },
+        {
+          "zone_unit_id": 37,
+          "barangay": "Tagpore",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 0.72,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.72
+        },
+        {
+          "zone_unit_id": 34,
+          "barangay": "Santa Cruz",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 0.65,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.65
+        },
+        {
+          "zone_unit_id": 33,
+          "barangay": "San Roque",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 0.52,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.52
+        },
+        {
+          "zone_unit_id": 17,
+          "barangay": "Dapco",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 0.33,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.33
+        },
+        {
+          "zone_unit_id": 12,
+          "barangay": "A.O. Floirendo",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 0.28,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.28
+        },
+        {
+          "zone_unit_id": 38,
+          "barangay": "Tibungol",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 0.28,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.28
+        },
+        {
+          "zone_unit_id": 14,
+          "barangay": "Buenavista",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 0.27,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.27
+        },
+        {
+          "zone_unit_id": 12,
+          "barangay": "A.O. Floirendo",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 0.26,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.26
+        },
+        {
+          "zone_unit_id": 34,
+          "barangay": "Santa Cruz",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 0.23,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.23
+        },
+        {
+          "zone_unit_id": 19,
+          "barangay": "Katipunan",
+          "zone": "GC",
+          "zone_label": "General Commercial",
+          "zone_area_ha": 0.12,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.12
+        },
+        {
+          "zone_unit_id": 3,
+          "barangay": "Gredu",
+          "zone": "C",
+          "zone_label": "Commercial",
+          "zone_area_ha": 0.02,
+          "flood_very_high_ha": 0,
+          "landslide_high_ha": 0,
+          "matched_ha": 0.02
+        }
+      ],
+      "source": "Integrated Zoning Map C.Y. 2020-2029 (digitized) within PSA 2023 barangay boundaries; MGB 2020 flood and landslide susceptibility",
+      "note": null
+    }
+  }
+}

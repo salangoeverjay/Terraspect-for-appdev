@@ -1,0 +1,76 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/4",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "analysis_id": 4,
+      "zone": {
+        "zone_unit_id": 16,
+        "unit_name": "Consolacion",
+        "unit_type": "Rural"
+      },
+      "analysis_type": "commercial",
+      "use_subtype": null,
+      "flood_score": "0.9993",
+      "slope_score": "1.0000",
+      "soil_score": "0.5500",
+      "population_score": "0.0362",
+      "saturation_score": "0.9000",
+      "liquefaction_score": "0.8000",
+      "total_score": "0.7014",
+      "total_pct": 70.1,
+      "suitability_level": "Moderately Suitable",
+      "criteria_breakdown": {
+        "Flood Risk": {
+          "score": 0.9993,
+          "weight": 0.25,
+          "weighted": 0.2498
+        },
+        "Slope Suitability": {
+          "score": 1,
+          "weight": 0.2,
+          "weighted": 0.2
+        },
+        "Liquefaction Risk": {
+          "score": 0.8,
+          "weight": 0.1,
+          "weighted": 0.08
+        },
+        "Population Density": {
+          "score": 0.0362,
+          "weight": 0.25,
+          "weighted": 0.0091
+        },
+        "Market Saturation": {
+          "score": 0.9,
+          "weight": 0.15,
+          "weighted": 0.135
+        },
+        "Soil Suitability": {
+          "score": 0.55,
+          "weight": 0.05,
+          "weighted": 0.0275
+        },
+        "Zoning Compliance": {
+          "score": 0.5653,
+          "weight": 0,
+          "weighted": 0
+        }
+      },
+      "applied_weights": {
+        "Flood Risk": 0.25,
+        "Slope Suitability": 0.2,
+        "Liquefaction Risk": 0.1,
+        "Population Density": 0.25,
+        "Market Saturation": 0.15,
+        "Soil Suitability": 0.05,
+        "Zoning Compliance": 0
+      },
+      "date_created": "2026-12-05T18:30:43.000000Z"
+    }
+  }
+}

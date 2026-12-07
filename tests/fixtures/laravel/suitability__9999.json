@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/9999",
+    "query": {}
+  },
+  "status": 404,
+  "body": {
+    "message": "No query results for model [App\\Models\\SuitabilityAnalysis] 9999"
+  }
+}

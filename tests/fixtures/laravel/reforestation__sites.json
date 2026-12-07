@@ -1,0 +1,287 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/reforestation/sites",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "summary": {
+        "site_count": 13,
+        "total_ha": 12.96,
+        "planted": {
+          "count": 9,
+          "area_ha": 9.57,
+          "statuses": [
+            "rehabilitated",
+            "adopted"
+          ]
+        },
+        "by_status": {
+          "rehabilitated": {
+            "count": 5,
+            "area_ha": 5.01
+          },
+          "adopted": {
+            "count": 4,
+            "area_ha": 4.56
+          },
+          "proposed": {
+            "count": 4,
+            "area_ha": 3.39
+          }
+        },
+        "by_barangay": [
+          {
+            "barangay": "J.P. Laurel",
+            "count": 12,
+            "area_ha": 11.32
+          },
+          {
+            "barangay": "San Pedro",
+            "count": 1,
+            "area_ha": 1.64
+          }
+        ],
+        "source": "Mangrove Reforestation and Rehabilitation (KML); barangay = containing or nearest PSA 2023 boundary"
+      },
+      "sites": [
+        {
+          "id": 1,
+          "name": "Mangrove Rehabilitation 2020",
+          "status": "rehabilitated",
+          "year": 2020,
+          "adopter": null,
+          "area_ha": 1.26,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 1,
+          "other_zone_share": 0,
+          "unzoned_share": 0,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 2,
+          "name": "Mangrove Rehabilitation 2021",
+          "status": "rehabilitated",
+          "year": 2021,
+          "adopter": null,
+          "area_ha": 1.49,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 1,
+          "other_zone_share": 0,
+          "unzoned_share": 0,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 3,
+          "name": "Mangrove Rehabilitation 2022 P1",
+          "status": "rehabilitated",
+          "year": 2022,
+          "adopter": null,
+          "area_ha": 0.8,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 1,
+          "other_zone_share": 0,
+          "unzoned_share": 0,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 4,
+          "name": "Mangrove Rehabilitation 2022 P2",
+          "status": "rehabilitated",
+          "year": 2022,
+          "adopter": null,
+          "area_ha": 0.46,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0.5829,
+          "other_zone_share": 0,
+          "unzoned_share": 0.4171,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 5,
+          "name": "Mangrove Rehabilitation 2023",
+          "status": "rehabilitated",
+          "year": 2023,
+          "adopter": null,
+          "area_ha": 1,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0.2399,
+          "other_zone_share": 0,
+          "unzoned_share": 0.7601,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 6,
+          "name": "DICT_Adopted Site",
+          "status": "adopted",
+          "year": null,
+          "adopter": "DICT",
+          "area_ha": 1.64,
+          "barangay": "San Pedro",
+          "zone_unit_id": 11,
+          "mangrove_zone_share": 0.1108,
+          "other_zone_share": 0.0112,
+          "unzoned_share": 0.878,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 7,
+          "name": "HCBI_Adopted Site",
+          "status": "adopted",
+          "year": null,
+          "adopter": "HCBI",
+          "area_ha": 0.94,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0.1941,
+          "other_zone_share": 0,
+          "unzoned_share": 0.8059,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 8,
+          "name": "MCPI_Adopted Site",
+          "status": "adopted",
+          "year": null,
+          "adopter": "MCPI",
+          "area_ha": 0.98,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0.1469,
+          "other_zone_share": 0,
+          "unzoned_share": 0.8531,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 9,
+          "name": "PMPC_Adopted Site",
+          "status": "adopted",
+          "year": null,
+          "adopter": "PMPC",
+          "area_ha": 1,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0.2616,
+          "other_zone_share": 0,
+          "unzoned_share": 0.7384,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 10,
+          "name": "Proposal MOA 3",
+          "status": "proposed",
+          "year": null,
+          "adopter": null,
+          "area_ha": 0.6,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0.1458,
+          "other_zone_share": 0,
+          "unzoned_share": 0.8542,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 11,
+          "name": "Proposed MOA 1",
+          "status": "proposed",
+          "year": null,
+          "adopter": null,
+          "area_ha": 1,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0,
+          "other_zone_share": 0,
+          "unzoned_share": 1,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 12,
+          "name": "Proposed MOA 2",
+          "status": "proposed",
+          "year": null,
+          "adopter": null,
+          "area_ha": 1.04,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0,
+          "other_zone_share": 0,
+          "unzoned_share": 1,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        },
+        {
+          "id": 13,
+          "name": "Proposed MOA 3",
+          "status": "proposed",
+          "year": null,
+          "adopter": null,
+          "area_ha": 0.75,
+          "barangay": "J.P. Laurel",
+          "zone_unit_id": 4,
+          "mangrove_zone_share": 0,
+          "other_zone_share": 0,
+          "unzoned_share": 1,
+          "zoning_agrees": true,
+          "terrestrial_pct": 0,
+          "terrestrial_level": "Not Suitable",
+          "terrestrial_excluded": true
+        }
+      ],
+      "checks": {
+        "zoning": {
+          "label": "Zoning agreement",
+          "agreement": 1,
+          "detail": "38% of the site area is in the Mangrove sub-zone and 62% is seaward of the zoning map (intertidal); 0% falls in other land-use zones."
+        },
+        "terrestrial": {
+          "label": "Terrestrial AHP-WLC model",
+          "agreement": null,
+          "excluded_share": 1,
+          "detail": "100% of the site area is in barangays the terrestrial reforestation model excludes, because their land is mostly mangrove or built-up zones. This is by design (mangroves are assessed separately), so the AHP-WLC score cannot rank mangrove sites; mangrove species are recommended by tidal zone instead."
+        }
+      }
+    }
+  }
+}

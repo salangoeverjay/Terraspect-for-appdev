@@ -1,0 +1,292 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/barangays",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "data": [
+      {
+        "zone_unit_id": 12,
+        "unit_name": "A.O. Floirendo",
+        "unit_type": "Rural",
+        "settlement_tier": "Minor_Growth",
+        "total_area_ha": 3867
+      },
+      {
+        "zone_unit_id": 14,
+        "unit_name": "Buenavista",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 411
+      },
+      {
+        "zone_unit_id": 15,
+        "unit_name": "Cacao",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 774
+      },
+      {
+        "zone_unit_id": 2,
+        "unit_name": "Cagangohan",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "total_area_ha": 412
+      },
+      {
+        "zone_unit_id": 16,
+        "unit_name": "Consolacion",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 280
+      },
+      {
+        "zone_unit_id": 17,
+        "unit_name": "Dapco",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 934
+      },
+      {
+        "zone_unit_id": 13,
+        "unit_name": "Datu Abdul Dadia",
+        "unit_type": "Rural",
+        "settlement_tier": "Emerging",
+        "total_area_ha": 875
+      },
+      {
+        "zone_unit_id": 3,
+        "unit_name": "Gredu",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "total_area_ha": 109
+      },
+      {
+        "zone_unit_id": 4,
+        "unit_name": "J.P. Laurel",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "total_area_ha": 609
+      },
+      {
+        "zone_unit_id": 18,
+        "unit_name": "Kasilak",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 821
+      },
+      {
+        "zone_unit_id": 19,
+        "unit_name": "Katipunan",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 829
+      },
+      {
+        "zone_unit_id": 20,
+        "unit_name": "Katualan",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 658
+      },
+      {
+        "zone_unit_id": 21,
+        "unit_name": "Kauswagan",
+        "unit_type": "Rural",
+        "settlement_tier": "Emerging",
+        "total_area_ha": 921
+      },
+      {
+        "zone_unit_id": 22,
+        "unit_name": "Kiotoy",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 696
+      },
+      {
+        "zone_unit_id": 23,
+        "unit_name": "Little Panay",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 732
+      },
+      {
+        "zone_unit_id": 24,
+        "unit_name": "Lower Panaga",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 1249
+      },
+      {
+        "zone_unit_id": 25,
+        "unit_name": "Mabunao",
+        "unit_type": "Rural",
+        "settlement_tier": "Emerging",
+        "total_area_ha": 100
+      },
+      {
+        "zone_unit_id": 26,
+        "unit_name": "Maduao",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 528
+      },
+      {
+        "zone_unit_id": 27,
+        "unit_name": "Malativas",
+        "unit_type": "Rural",
+        "settlement_tier": "Emerging",
+        "total_area_ha": 911
+      },
+      {
+        "zone_unit_id": 28,
+        "unit_name": "Manay",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 770
+      },
+      {
+        "zone_unit_id": 29,
+        "unit_name": "Nanyo",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 582
+      },
+      {
+        "zone_unit_id": 30,
+        "unit_name": "New Malaga",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 376
+      },
+      {
+        "zone_unit_id": 31,
+        "unit_name": "New Malitbog",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 821
+      },
+      {
+        "zone_unit_id": 6,
+        "unit_name": "New Pandan",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "total_area_ha": 138
+      },
+      {
+        "zone_unit_id": 5,
+        "unit_name": "New Visayas",
+        "unit_type": "Urban",
+        "settlement_tier": "Minor_Growth",
+        "total_area_ha": 368
+      },
+      {
+        "zone_unit_id": 7,
+        "unit_name": "Quezon",
+        "unit_type": "Urban",
+        "settlement_tier": "Minor_Growth",
+        "total_area_ha": 260
+      },
+      {
+        "zone_unit_id": 8,
+        "unit_name": "Salvacion",
+        "unit_type": "Urban",
+        "settlement_tier": "Minor_Growth",
+        "total_area_ha": 152
+      },
+      {
+        "zone_unit_id": 9,
+        "unit_name": "San Francisco",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "total_area_ha": 192
+      },
+      {
+        "zone_unit_id": 32,
+        "unit_name": "San Nicolas",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 625
+      },
+      {
+        "zone_unit_id": 11,
+        "unit_name": "San Pedro",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "total_area_ha": 224
+      },
+      {
+        "zone_unit_id": 33,
+        "unit_name": "San Roque",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 543
+      },
+      {
+        "zone_unit_id": 10,
+        "unit_name": "San Vicente",
+        "unit_type": "Urban",
+        "settlement_tier": "Minor_Growth",
+        "total_area_ha": 470
+      },
+      {
+        "zone_unit_id": 34,
+        "unit_name": "Santa Cruz",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 760
+      },
+      {
+        "zone_unit_id": 1,
+        "unit_name": "Santo Nino",
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "total_area_ha": 98
+      },
+      {
+        "zone_unit_id": 35,
+        "unit_name": "Sindaton",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 383
+      },
+      {
+        "zone_unit_id": 36,
+        "unit_name": "Southern Davao",
+        "unit_type": "Rural",
+        "settlement_tier": "Emerging",
+        "total_area_ha": 690
+      },
+      {
+        "zone_unit_id": 37,
+        "unit_name": "Tagpore",
+        "unit_type": "Rural",
+        "settlement_tier": "Emerging",
+        "total_area_ha": 616
+      },
+      {
+        "zone_unit_id": 38,
+        "unit_name": "Tibungol",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 548
+      },
+      {
+        "zone_unit_id": 39,
+        "unit_name": "Upper Licanan",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 397
+      },
+      {
+        "zone_unit_id": 40,
+        "unit_name": "Waterfall",
+        "unit_type": "Rural",
+        "settlement_tier": "Satellite",
+        "total_area_ha": 394
+      }
+    ]
+  }
+}

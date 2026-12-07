@@ -1,0 +1,1102 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/summary",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "data": [
+      {
+        "zone_unit_id": 12,
+        "unit_name": "A.O. Floirendo",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 31
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 31
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 31
+          },
+          "agricultural": {
+            "pct": 84.4,
+            "level": "Highly Suitable",
+            "rank": 10
+          }
+        }
+      },
+      {
+        "zone_unit_id": 14,
+        "unit_name": "Buenavista",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 35
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 35
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 35
+          },
+          "agricultural": {
+            "pct": 74.4,
+            "level": "Moderately Suitable",
+            "rank": 28
+          }
+        }
+      },
+      {
+        "zone_unit_id": 15,
+        "unit_name": "Cacao",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 69.6,
+            "level": "Moderately Suitable",
+            "rank": 5
+          },
+          "residential": {
+            "pct": 77.8,
+            "level": "Highly Suitable",
+            "rank": 4
+          },
+          "industrial": {
+            "pct": 79.1,
+            "level": "Highly Suitable",
+            "rank": 4
+          },
+          "agricultural": {
+            "pct": 79.8,
+            "level": "Highly Suitable",
+            "rank": 16
+          }
+        }
+      },
+      {
+        "zone_unit_id": 2,
+        "unit_name": "Cagangohan",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 51.2,
+            "level": "Moderately Suitable",
+            "rank": 27
+          },
+          "residential": {
+            "pct": 59.6,
+            "level": "Moderately Suitable",
+            "rank": 25
+          },
+          "industrial": {
+            "pct": 65.5,
+            "level": "Moderately Suitable",
+            "rank": 16
+          },
+          "agricultural": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 37
+          }
+        }
+      },
+      {
+        "zone_unit_id": 16,
+        "unit_name": "Consolacion",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 70.1,
+            "level": "Moderately Suitable",
+            "rank": 4
+          },
+          "residential": {
+            "pct": 78.9,
+            "level": "Highly Suitable",
+            "rank": 3
+          },
+          "industrial": {
+            "pct": 77.7,
+            "level": "Highly Suitable",
+            "rank": 6
+          },
+          "agricultural": {
+            "pct": 78.5,
+            "level": "Highly Suitable",
+            "rank": 23
+          }
+        }
+      },
+      {
+        "zone_unit_id": 17,
+        "unit_name": "Dapco",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 33
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 33
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 33
+          },
+          "agricultural": {
+            "pct": 78.7,
+            "level": "Highly Suitable",
+            "rank": 20
+          }
+        }
+      },
+      {
+        "zone_unit_id": 13,
+        "unit_name": "Datu Abdul Dadia",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 55.2,
+            "level": "Moderately Suitable",
+            "rank": 24
+          },
+          "residential": {
+            "pct": 60,
+            "level": "Moderately Suitable",
+            "rank": 24
+          },
+          "industrial": {
+            "pct": 60.2,
+            "level": "Moderately Suitable",
+            "rank": 26
+          },
+          "agricultural": {
+            "pct": 79.8,
+            "level": "Highly Suitable",
+            "rank": 15
+          }
+        }
+      },
+      {
+        "zone_unit_id": 3,
+        "unit_name": "Gredu",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 74.4,
+            "level": "Moderately Suitable",
+            "rank": 1
+          },
+          "residential": {
+            "pct": 77.4,
+            "level": "Highly Suitable",
+            "rank": 5
+          },
+          "industrial": {
+            "pct": 70.5,
+            "level": "Moderately Suitable",
+            "rank": 14
+          },
+          "agricultural": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 36
+          }
+        }
+      },
+      {
+        "zone_unit_id": 4,
+        "unit_name": "J.P. Laurel",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 46.8,
+            "level": "Low Suitability",
+            "rank": 29
+          },
+          "residential": {
+            "pct": 55.4,
+            "level": "Moderately Suitable",
+            "rank": 28
+          },
+          "industrial": {
+            "pct": 63.1,
+            "level": "Moderately Suitable",
+            "rank": 19
+          },
+          "agricultural": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 34
+          },
+          "reforestation": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 1
+          }
+        }
+      },
+      {
+        "zone_unit_id": 18,
+        "unit_name": "Kasilak",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 66.6,
+            "level": "Moderately Suitable",
+            "rank": 7
+          },
+          "residential": {
+            "pct": 72.4,
+            "level": "Moderately Suitable",
+            "rank": 10
+          },
+          "industrial": {
+            "pct": 77.2,
+            "level": "Highly Suitable",
+            "rank": 8
+          },
+          "agricultural": {
+            "pct": 78.2,
+            "level": "Highly Suitable",
+            "rank": 24
+          }
+        }
+      },
+      {
+        "zone_unit_id": 19,
+        "unit_name": "Katipunan",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 66.4,
+            "level": "Moderately Suitable",
+            "rank": 9
+          },
+          "residential": {
+            "pct": 73.8,
+            "level": "Moderately Suitable",
+            "rank": 8
+          },
+          "industrial": {
+            "pct": 73.6,
+            "level": "Moderately Suitable",
+            "rank": 11
+          },
+          "agricultural": {
+            "pct": 85.3,
+            "level": "Highly Suitable",
+            "rank": 7
+          }
+        }
+      },
+      {
+        "zone_unit_id": 20,
+        "unit_name": "Katualan",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 34
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 34
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 34
+          },
+          "agricultural": {
+            "pct": 66.2,
+            "level": "Moderately Suitable",
+            "rank": 32
+          }
+        }
+      },
+      {
+        "zone_unit_id": 21,
+        "unit_name": "Kauswagan",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 66.6,
+            "level": "Moderately Suitable",
+            "rank": 8
+          },
+          "residential": {
+            "pct": 76.2,
+            "level": "Highly Suitable",
+            "rank": 6
+          },
+          "industrial": {
+            "pct": 80.2,
+            "level": "Highly Suitable",
+            "rank": 3
+          },
+          "agricultural": {
+            "pct": 78.7,
+            "level": "Highly Suitable",
+            "rank": 21
+          }
+        }
+      },
+      {
+        "zone_unit_id": 22,
+        "unit_name": "Kiotoy",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 71.2,
+            "level": "Moderately Suitable",
+            "rank": 3
+          },
+          "residential": {
+            "pct": 81.2,
+            "level": "Highly Suitable",
+            "rank": 1
+          },
+          "industrial": {
+            "pct": 80.4,
+            "level": "Highly Suitable",
+            "rank": 2
+          },
+          "agricultural": {
+            "pct": 83.2,
+            "level": "Highly Suitable",
+            "rank": 12
+          }
+        }
+      },
+      {
+        "zone_unit_id": 23,
+        "unit_name": "Little Panay",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 55.8,
+            "level": "Moderately Suitable",
+            "rank": 23
+          },
+          "residential": {
+            "pct": 57.8,
+            "level": "Moderately Suitable",
+            "rank": 26
+          },
+          "industrial": {
+            "pct": 59.5,
+            "level": "Moderately Suitable",
+            "rank": 28
+          },
+          "agricultural": {
+            "pct": 76.3,
+            "level": "Highly Suitable",
+            "rank": 26
+          }
+        }
+      },
+      {
+        "zone_unit_id": 24,
+        "unit_name": "Lower Panaga",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 32
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 32
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 32
+          },
+          "agricultural": {
+            "pct": 86.7,
+            "level": "Highly Suitable",
+            "rank": 5
+          }
+        }
+      },
+      {
+        "zone_unit_id": 25,
+        "unit_name": "Mabunao",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 36
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 36
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 36
+          },
+          "agricultural": {
+            "pct": 72.2,
+            "level": "Moderately Suitable",
+            "rank": 29
+          }
+        }
+      },
+      {
+        "zone_unit_id": 26,
+        "unit_name": "Maduao",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 62.6,
+            "level": "Moderately Suitable",
+            "rank": 14
+          },
+          "residential": {
+            "pct": 65.3,
+            "level": "Moderately Suitable",
+            "rank": 14
+          },
+          "industrial": {
+            "pct": 70.9,
+            "level": "Moderately Suitable",
+            "rank": 13
+          },
+          "agricultural": {
+            "pct": 86.9,
+            "level": "Highly Suitable",
+            "rank": 4
+          }
+        }
+      },
+      {
+        "zone_unit_id": 27,
+        "unit_name": "Malativas",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 37
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 37
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 37
+          },
+          "agricultural": {
+            "pct": 79.1,
+            "level": "Highly Suitable",
+            "rank": 19
+          }
+        }
+      },
+      {
+        "zone_unit_id": 28,
+        "unit_name": "Manay",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 66,
+            "level": "Moderately Suitable",
+            "rank": 11
+          },
+          "residential": {
+            "pct": 71.5,
+            "level": "Moderately Suitable",
+            "rank": 11
+          },
+          "industrial": {
+            "pct": 74,
+            "level": "Moderately Suitable",
+            "rank": 10
+          },
+          "agricultural": {
+            "pct": 80.4,
+            "level": "Highly Suitable",
+            "rank": 14
+          }
+        }
+      },
+      {
+        "zone_unit_id": 29,
+        "unit_name": "Nanyo",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 59.1,
+            "level": "Moderately Suitable",
+            "rank": 17
+          },
+          "residential": {
+            "pct": 60.4,
+            "level": "Moderately Suitable",
+            "rank": 21
+          },
+          "industrial": {
+            "pct": 67.1,
+            "level": "Moderately Suitable",
+            "rank": 15
+          },
+          "agricultural": {
+            "pct": 83.1,
+            "level": "Highly Suitable",
+            "rank": 13
+          }
+        }
+      },
+      {
+        "zone_unit_id": 30,
+        "unit_name": "New Malaga",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 67.6,
+            "level": "Moderately Suitable",
+            "rank": 6
+          },
+          "residential": {
+            "pct": 75.1,
+            "level": "Highly Suitable",
+            "rank": 7
+          },
+          "industrial": {
+            "pct": 75.5,
+            "level": "Highly Suitable",
+            "rank": 9
+          },
+          "agricultural": {
+            "pct": 76.7,
+            "level": "Highly Suitable",
+            "rank": 25
+          }
+        }
+      },
+      {
+        "zone_unit_id": 31,
+        "unit_name": "New Malitbog",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 64.6,
+            "level": "Moderately Suitable",
+            "rank": 12
+          },
+          "residential": {
+            "pct": 67.6,
+            "level": "Moderately Suitable",
+            "rank": 13
+          },
+          "industrial": {
+            "pct": 77.5,
+            "level": "Highly Suitable",
+            "rank": 7
+          },
+          "agricultural": {
+            "pct": 84.7,
+            "level": "Highly Suitable",
+            "rank": 9
+          }
+        }
+      },
+      {
+        "zone_unit_id": 6,
+        "unit_name": "New Pandan",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 54.1,
+            "level": "Moderately Suitable",
+            "rank": 26
+          },
+          "residential": {
+            "pct": 60.1,
+            "level": "Moderately Suitable",
+            "rank": 23
+          },
+          "industrial": {
+            "pct": 61.2,
+            "level": "Moderately Suitable",
+            "rank": 22
+          },
+          "agricultural": {
+            "pct": 72,
+            "level": "Moderately Suitable",
+            "rank": 30
+          }
+        }
+      },
+      {
+        "zone_unit_id": 5,
+        "unit_name": "New Visayas",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 59.5,
+            "level": "Moderately Suitable",
+            "rank": 15
+          },
+          "residential": {
+            "pct": 63.4,
+            "level": "Moderately Suitable",
+            "rank": 16
+          },
+          "industrial": {
+            "pct": 62.8,
+            "level": "Moderately Suitable",
+            "rank": 20
+          },
+          "agricultural": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 33
+          }
+        }
+      },
+      {
+        "zone_unit_id": 7,
+        "unit_name": "Quezon",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 57.4,
+            "level": "Moderately Suitable",
+            "rank": 19
+          },
+          "residential": {
+            "pct": 64.5,
+            "level": "Moderately Suitable",
+            "rank": 15
+          },
+          "industrial": {
+            "pct": 63.6,
+            "level": "Moderately Suitable",
+            "rank": 17
+          },
+          "agricultural": {
+            "pct": 85.4,
+            "level": "Highly Suitable",
+            "rank": 6
+          }
+        }
+      },
+      {
+        "zone_unit_id": 8,
+        "unit_name": "Salvacion",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 59.3,
+            "level": "Moderately Suitable",
+            "rank": 16
+          },
+          "residential": {
+            "pct": 61,
+            "level": "Moderately Suitable",
+            "rank": 19
+          },
+          "industrial": {
+            "pct": 58.9,
+            "level": "Moderately Suitable",
+            "rank": 29
+          },
+          "agricultural": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 35
+          }
+        }
+      },
+      {
+        "zone_unit_id": 9,
+        "unit_name": "San Francisco",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 56.7,
+            "level": "Moderately Suitable",
+            "rank": 21
+          },
+          "residential": {
+            "pct": 62.4,
+            "level": "Moderately Suitable",
+            "rank": 18
+          },
+          "industrial": {
+            "pct": 60.4,
+            "level": "Moderately Suitable",
+            "rank": 24
+          },
+          "agricultural": {
+            "pct": 76,
+            "level": "Highly Suitable",
+            "rank": 27
+          }
+        }
+      },
+      {
+        "zone_unit_id": 32,
+        "unit_name": "San Nicolas",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 71.4,
+            "level": "Moderately Suitable",
+            "rank": 2
+          },
+          "residential": {
+            "pct": 78.9,
+            "level": "Highly Suitable",
+            "rank": 2
+          },
+          "industrial": {
+            "pct": 83.7,
+            "level": "Highly Suitable",
+            "rank": 1
+          },
+          "agricultural": {
+            "pct": 90.6,
+            "level": "Highly Suitable",
+            "rank": 1
+          }
+        }
+      },
+      {
+        "zone_unit_id": 11,
+        "unit_name": "San Pedro",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 43.1,
+            "level": "Low Suitability",
+            "rank": 30
+          },
+          "residential": {
+            "pct": 50.4,
+            "level": "Moderately Suitable",
+            "rank": 30
+          },
+          "industrial": {
+            "pct": 59.9,
+            "level": "Moderately Suitable",
+            "rank": 27
+          },
+          "agricultural": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 38
+          },
+          "reforestation": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 2
+          }
+        }
+      },
+      {
+        "zone_unit_id": 33,
+        "unit_name": "San Roque",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 38
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 38
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 38
+          },
+          "agricultural": {
+            "pct": 79.7,
+            "level": "Highly Suitable",
+            "rank": 17
+          }
+        }
+      },
+      {
+        "zone_unit_id": 10,
+        "unit_name": "San Vicente",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 54.1,
+            "level": "Moderately Suitable",
+            "rank": 25
+          },
+          "residential": {
+            "pct": 57.5,
+            "level": "Moderately Suitable",
+            "rank": 27
+          },
+          "industrial": {
+            "pct": 60.2,
+            "level": "Moderately Suitable",
+            "rank": 25
+          },
+          "agricultural": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 39
+          }
+        }
+      },
+      {
+        "zone_unit_id": 34,
+        "unit_name": "Santa Cruz",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 39
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 39
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 39
+          },
+          "agricultural": {
+            "pct": 66.2,
+            "level": "Moderately Suitable",
+            "rank": 31
+          }
+        }
+      },
+      {
+        "zone_unit_id": 1,
+        "unit_name": "Santo Nino",
+        "unit_type": "Urban",
+        "scores": {
+          "commercial": {
+            "pct": 47.4,
+            "level": "Low Suitability",
+            "rank": 28
+          },
+          "residential": {
+            "pct": 51.7,
+            "level": "Moderately Suitable",
+            "rank": 29
+          },
+          "industrial": {
+            "pct": 55.6,
+            "level": "Moderately Suitable",
+            "rank": 30
+          },
+          "agricultural": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 40
+          }
+        }
+      },
+      {
+        "zone_unit_id": 35,
+        "unit_name": "Sindaton",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 57.5,
+            "level": "Moderately Suitable",
+            "rank": 18
+          },
+          "residential": {
+            "pct": 60.3,
+            "level": "Moderately Suitable",
+            "rank": 22
+          },
+          "industrial": {
+            "pct": 61.4,
+            "level": "Moderately Suitable",
+            "rank": 21
+          },
+          "agricultural": {
+            "pct": 85.1,
+            "level": "Highly Suitable",
+            "rank": 8
+          }
+        }
+      },
+      {
+        "zone_unit_id": 36,
+        "unit_name": "Southern Davao",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 57,
+            "level": "Moderately Suitable",
+            "rank": 20
+          },
+          "residential": {
+            "pct": 60.7,
+            "level": "Moderately Suitable",
+            "rank": 20
+          },
+          "industrial": {
+            "pct": 63.4,
+            "level": "Moderately Suitable",
+            "rank": 18
+          },
+          "agricultural": {
+            "pct": 84.1,
+            "level": "Highly Suitable",
+            "rank": 11
+          }
+        }
+      },
+      {
+        "zone_unit_id": 37,
+        "unit_name": "Tagpore",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 62.9,
+            "level": "Moderately Suitable",
+            "rank": 13
+          },
+          "residential": {
+            "pct": 69,
+            "level": "Moderately Suitable",
+            "rank": 12
+          },
+          "industrial": {
+            "pct": 78,
+            "level": "Highly Suitable",
+            "rank": 5
+          },
+          "agricultural": {
+            "pct": 88.8,
+            "level": "Highly Suitable",
+            "rank": 2
+          }
+        }
+      },
+      {
+        "zone_unit_id": 38,
+        "unit_name": "Tibungol",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 66,
+            "level": "Moderately Suitable",
+            "rank": 10
+          },
+          "residential": {
+            "pct": 72.6,
+            "level": "Moderately Suitable",
+            "rank": 9
+          },
+          "industrial": {
+            "pct": 73.1,
+            "level": "Moderately Suitable",
+            "rank": 12
+          },
+          "agricultural": {
+            "pct": 87.5,
+            "level": "Highly Suitable",
+            "rank": 3
+          }
+        }
+      },
+      {
+        "zone_unit_id": 39,
+        "unit_name": "Upper Licanan",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 56,
+            "level": "Moderately Suitable",
+            "rank": 22
+          },
+          "residential": {
+            "pct": 62.5,
+            "level": "Moderately Suitable",
+            "rank": 17
+          },
+          "industrial": {
+            "pct": 60.6,
+            "level": "Moderately Suitable",
+            "rank": 23
+          },
+          "agricultural": {
+            "pct": 79.5,
+            "level": "Highly Suitable",
+            "rank": 18
+          }
+        }
+      },
+      {
+        "zone_unit_id": 40,
+        "unit_name": "Waterfall",
+        "unit_type": "Rural",
+        "scores": {
+          "commercial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 40
+          },
+          "residential": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 40
+          },
+          "industrial": {
+            "pct": 0,
+            "level": "Not Suitable",
+            "rank": 40
+          },
+          "agricultural": {
+            "pct": 78.6,
+            "level": "Highly Suitable",
+            "rank": 22
+          }
+        }
+      }
+    ]
+  }
+}

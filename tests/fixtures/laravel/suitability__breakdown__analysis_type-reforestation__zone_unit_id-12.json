@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/breakdown",
+    "query": {
+      "analysis_type": "reforestation",
+      "zone_unit_id": 12
+    }
+  },
+  "status": 422,
+  "body": {
+    "message": "A.O. Floirendo is outside the reforestation study area. Reforestation study area: J.P. Laurel and San Pedro (barangays with mapped reforestation or mangrove sites, including proposed ones). Other barangays are not part of the reforestation study."
+  }
+}
