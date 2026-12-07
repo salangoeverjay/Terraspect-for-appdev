@@ -7,8 +7,9 @@ How to read these records:
 
 - **Prompt** is the team's exact words to the AI.
 - Where one prompt led to several separate pieces of work, the record names the sub-task Claude Code carried out under that prompt, and says so.
-- Records 1–4 come from building this Next.js + Supabase version (December 2026).
+- Records 1–4 (and 4b) come from building the first Next.js + Supabase version (December 2026).
 - Records 5–8 come from building the original TerraSpec capstone in Laravel. That code was ported into this repository.
+- Record 9 comes from rebuilding the whole Laravel system in Next.js + Supabase (the full port, December 2026). It replaced most of the code described in Records 1–4.
 
 > **Team: before submitting**
 > Add your own ChatGPT records using the blank template at the end. The course requires ChatGPT plus Claude Code or Codex. Only record prompts you actually used.
@@ -222,6 +223,43 @@ It also added four feature tests.
 **What the AI did.** It found that Esri's imagery has no tiles past zoom 18 for Panabo. It set `maxzoom: 18` on the satellite source, so MapLibre over-zooms the last real tiles instead of requesting empty ones.
 
 **Evaluation: correct.** Verified at maximum zoom.
+
+---
+
+## Record 9: Full port of the Laravel system to Next.js + Supabase
+
+| Field | Entry |
+|---|---|
+| Phase | Scaffolding, backend / database, frontend, debugging (the whole system) |
+| AI tool | Claude Code |
+| Prompt | "I want to add duplicate terraSpec same to my system laravel but added next.js and supabase", then "Yes, build it" once Claude Code had described the port, then "Parallel subagents" as the way to run the plan |
+| Purpose | Make the Next.js + Supabase version a full copy of the Laravel TerraSpec (same screens, data and behaviour) instead of the smaller first version in Records 1–4 |
+
+**What the AI did.** It wrote a plan and worked through it on the `full-port` branch, with one review per task before merging:
+
+1. **Golden fixtures (Task 0).** A script captured the JSON responses of the live Laravel site as fixtures (51 in `tests/fixtures/laravel/`). Every ported route is tested against them.
+2. **Schema with RLS (Task 1).** It rebuilt `supabase/schema.sql` around the Laravel tables (same names, columns and ids) plus `profiles`, with Row Level Security on every table, role triggers and `admin_delete_user()`. A script generated `seed.sql` from the Laravel tables. PGlite tests check the rules for each role.
+3. **App shell and auth (Task 2).** It copied the Laravel React screens, gave each one a Next.js page, and replaced Laravel's login with Supabase Auth (sign-up gives a viewer; staff pages are checked on the server).
+4. **Shared core (Task 2b).** It ported the services every domain uses (suitability scoring, study area, mangrove matcher, Gemini client and chat service, rate limits) into `src/lib/core/`. The scoring matches all 162 stored Laravel analyses (162/162).
+5. **Five domains in parallel (Tasks 3–7).** Five subagents each ported one domain in its own git worktree: suitability, places and map, reforestation, AI assistant, and admin and reports. Laravel's three PDFs became print pages.
+6. **Reviews.** Each task got its own review; problems were fixed and re-reviewed before the merge. A final review of the whole branch answered "Yes with fixes", and a last fix wave handled its findings and the documentation.
+
+At the end, `npm test` gave 465 passing tests (1 skipped: the live Gemini test), `npx eslint .` had no errors and `npm run build` succeeded.
+
+**Evaluation: partially correct; reviews caught real problems.**
+- **Open redirect.** The first `/auth/callback` only checked that `next` started with `/` and not `//`, so a link with `next=/\evil.com` (a backslash, which browsers treat like a slash) could send a user to another site after confirming their email. The Task 2 review found it.
+- **Profile emails exposed.** The Task 1 schema let planners read every profile, including the email of every account, public sign-ups too. It was flagged in Task 1 and deferred; the final review raised it to Important.
+- **AHP upsert tested against a stand-in.** The Task 3 test for applying AHP weights checked a helper's refusal, not the real database upsert under RLS. The review marked it Important.
+- **Tie order.** Laravel lists barangays with equal scores in the database's physical row order, which is not defined. Copying one captured order would have been brittle.
+- **PHP rounding.** The first port of PHP's `round()` followed PHP 8.4 and failed 7 of the 162 rows. In each one the stored value is an exact decimal midpoint that a double stores just below .5. Only the PHP 8.3 algorithm (pre-rounding to 15 significant digits) gives the stored results, so the Laravel site's PHP runtime is evidently PHP 8.3. The epsilon helper from Record 4 was a different approximation.
+
+**What we changed.**
+- `/auth/callback` now resolves `next` against the site's own origin and falls back to the dashboard (`src/lib/safe-redirect.ts`, with tests for `/\evil.com`, `//evil.com` and others).
+- Only the owner and admins read profiles now. The Report Archive gets names (never emails) from a staff-only `profile_names()` function. The SQL for the hosted database is in `supabase/pending-hosted.sql`, for the team to run in the Supabase SQL Editor; the AI was not allowed to change the hosted database.
+- The PGlite test store now runs the same `INSERT ... ON CONFLICT` statement that PostgREST sends for the weight upsert, built from the production payload, under RLS: a planner's write succeeds and keeps the other columns, a viewer's hits the RLS error and no row changes.
+- Ruling R8: tied scores are ordered by `zone_unit_id`, and the contract tests put ties in the same order on both sides before comparing.
+- Every domain uses the PHP 8.3 `phpRound` in `src/lib/core/php.ts`.
+- Two decisions stay with the team: deleting the unused first scoring port (`src/lib/suitability.ts` and its test) needs approval, and so does applying `pending-hosted.sql` to the hosted database.
 
 ---
 
