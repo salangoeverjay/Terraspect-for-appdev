@@ -5,6 +5,16 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // The TerraSpec screens moved over from the Laravel app (laravel/resources/js) as they were:
+    // React Compiler rules and copy-text escaping are not enforced on them.
+    files: ["src/terraspec/**/*.js", "src/terraspec/**/*.jsx", "src/terraspec/components/**"],
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/refs": "off",
+      "react/no-unescaped-entities": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

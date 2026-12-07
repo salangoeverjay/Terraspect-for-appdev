@@ -1,33 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { SiteHeader } from "@/components/site-header";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { getSessionInfo } from "@/lib/server/auth";
+import { Providers } from "@/terraspec/providers";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: { default: "TerraSpec — Land Suitability for Panabo City", template: "%s · TerraSpec" },
+  title: "TERRASPEC — Geospatial Decision Support · Panabo City",
   description: "Geospatial decision support for land-use suitability in the 40 barangays of Panabo City.",
+  icons: { icon: { url: "/favicon-64.png", type: "image/png" }, shortcut: "/favicon-64.png" },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap";
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const session = await getSessionInfo();
+
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
-        <SiteHeader />
-        {!isSupabaseConfigured && (
-          <p className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
-            Supabase is not configured. Copy <code>.env.example</code> to <code>.env.local</code> and add your project keys.
-          </p>
-        )}
-        <main className="flex-1">{children}</main>
-        <footer className="border-t border-line bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-5 text-xs text-muted">
-            TerraSpec · Data: Panabo City Comprehensive Land Use Plan 2020 · Basemap © OpenStreetMap contributors, © CARTO
-          </div>
-        </footer>
+    <html lang="en" className="light" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* The same web fonts as the Laravel page head (welcome.blade.php) */}
+        <link href={FONTS_URL} rel="stylesheet" />
+      </head>
+      <body>
+        <Providers initialSession={session}>{children}</Providers>
       </body>
     </html>
   );

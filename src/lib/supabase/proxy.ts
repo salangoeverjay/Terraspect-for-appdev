@@ -2,9 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured, supabaseKey, supabaseUrl } from "./config";
 
-const SIGNED_IN_ONLY = ["/proposals", "/admin", "/account", "/chat"];
-
-/** Refreshes the Supabase session cookie on every request and sends signed-out visitors away from private pages. */
+/**
+ * Refreshes the Supabase session cookie on every request. Pages are not guarded here: the public
+ * screens are open to everyone, and the staff pages (/reports, /admin) check the role in the page.
+ */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   if (!isSupabaseConfigured) {
@@ -24,17 +25,8 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const path = request.nextUrl.pathname;
-  if (!user && SIGNED_IN_ONLY.some((prefix) => path.startsWith(prefix))) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-    url.searchParams.set("next", path);
-    return NextResponse.redirect(url);
-  }
+  // Do not remove: getUser() refreshes an expired session and writes the new cookies
+  await supabase.auth.getUser();
 
   return response;
 }
