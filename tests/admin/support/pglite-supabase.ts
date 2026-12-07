@@ -3,8 +3,8 @@
 // limit, single, maybeSingle, and rpc) into SQL and runs each request in its own transaction as the
 // signed-in user (role "authenticated" with request.jwt.claim.sub set) or as "anon", so Row Level
 // Security, column grants and triggers apply as they do behind PostgREST. Rows come back as
-// to_json() JSON in column order, like PostgREST (numeric columns as JSON numbers). Embedded relations are not
-// supported: the domain code reads related tables with separate queries.
+// to_json() JSON in column order, like PostgREST (numeric columns as JSON numbers). Selects may embed
+// one-to-many relations of zone_units the way the core data source does ("*, zone_hazard_data!inner(*)").
 import type { PGlite, Transaction } from "@electric-sql/pglite";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -19,15 +19,50 @@ function ident(name: string): string {
   return `"${name}"`;
 }
 
-function columnList(columns: string): string {
+function columnList(columns: string, alias = ""): string {
   const trimmed = columns.trim();
+  const prefix = alias ? `${alias}.` : "";
   if (trimmed === "*" || trimmed === "") {
-    return "*";
+    return `${prefix}*`;
   }
   return trimmed
     .split(",")
-    .map((c) => ident(c.trim()))
+    .map((c) => `${prefix}${ident(c.trim())}`)
     .join(", ");
+}
+
+/** The column that links an embedded table to its parent (PostgREST finds it from the foreign key). */
+const EMBED_KEYS: Record<string, string> = { zone_units: "zone_unit_id" };
+
+type Embed = { table: string; inner: boolean; columns: string };
+
+/** Splits "*, a, rel!inner(*), rel2(id)" into plain columns and embeds (commas inside parentheses kept). */
+function parseSelect(select: string): { columns: string; embeds: Embed[] } {
+  const items: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (const ch of select) {
+    if (ch === "," && depth === 0) {
+      items.push(current.trim());
+      current = "";
+      continue;
+    }
+    depth += ch === "(" ? 1 : ch === ")" ? -1 : 0;
+    current += ch;
+  }
+  items.push(current.trim());
+
+  const columns: string[] = [];
+  const embeds: Embed[] = [];
+  for (const item of items) {
+    const match = /^([a-z_][a-z0-9_]*)(!inner)?\((.*)\)$/.exec(item);
+    if (match) {
+      embeds.push({ table: match[1], inner: match[2] !== undefined, columns: match[3] });
+    } else {
+      columns.push(item);
+    }
+  }
+  return { columns: columns.join(", "), embeds };
 }
 
 /** JSON and json columns take objects and arrays as JSON text. */
@@ -135,10 +170,35 @@ class Query implements PromiseLike<Result> {
       return "";
     }
     const parts = this.filters.map((f) => {
-      params.push(param(f.value));
+      params.push(f.op === "in" ? f.value : param(f.value));
       return f.op === "in" ? `${ident(f.column)} = any($${params.length})` : `${ident(f.column)} ${f.op} $${params.length}`;
     });
     return ` where ${parts.join(" and ")}`;
+  }
+
+  /** A select with embeds: each embed becomes a JSON array subquery, !inner also an exists() filter. */
+  private selectWithEmbeds(table: string, params: unknown[], order: string, limit: string): string {
+    const { columns, embeds } = parseSelect(this.columns);
+    const key = EMBED_KEYS[this.table];
+    if (!key) {
+      throw new Error(`The PGlite Supabase stub cannot embed relations of ${this.table}`);
+    }
+    const fk = ident(key);
+    const embedColumns = embeds.map(
+      (e) =>
+        `(select coalesce(json_agg(to_json(e)), '[]'::json) from (select ${columnList(e.columns, "x")} from public.${ident(e.table)} x where x.${fk} = base.${fk}) e) as ${ident(e.table)}`,
+    );
+    const conditions = this.filters.map((f) => {
+      params.push(f.op === "in" ? f.value : param(f.value));
+      return f.op === "in" ? `base.${ident(f.column)} = any($${params.length})` : `base.${ident(f.column)} ${f.op} $${params.length}`;
+    });
+    for (const e of embeds.filter((e) => e.inner)) {
+      conditions.push(`exists (select 1 from public.${ident(e.table)} x where x.${fk} = base.${fk})`);
+    }
+    const where = conditions.length > 0 ? ` where ${conditions.join(" and ")}` : "";
+    const baseOrder = order.replace(/"([a-z0-9_]+)"/g, 'base."$1"');
+    const select = [columns ? columnList(columns, "base") : null, ...embedColumns].filter(Boolean).join(", ");
+    return `select ${select} from ${table} base${where}${baseOrder}${limit}`;
   }
 
   private build(): { sql: string; params: unknown[]; returnsRows: boolean } {
@@ -151,7 +211,9 @@ class Query implements PromiseLike<Result> {
       }
       const order = this.orders.length > 0 ? ` order by ${this.orders.map((o) => `${ident(o.column)} ${o.ascending ? "asc" : "desc"}`).join(", ")}` : "";
       const limit = this.limitCount !== null ? ` limit ${Number(this.limitCount)}` : "";
-      const inner = `select ${columnList(this.columns)} from ${table}${this.where(params)}${order}${limit}`;
+      const inner = this.columns.includes("(")
+        ? this.selectWithEmbeds(table, params, order, limit)
+        : `select ${columnList(this.columns)} from ${table}${this.where(params)}${order}${limit}`;
       return { sql: `select to_json(t) as row from (${inner}) t`, params, returnsRows: true };
     }
 
