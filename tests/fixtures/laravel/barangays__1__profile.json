@@ -1,0 +1,234 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/barangays/1/profile",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "zone_unit_id": 1,
+      "unit_name": "Santo Nino",
+      "overview": {
+        "unit_type": "Urban",
+        "settlement_tier": "CBD",
+        "total_area_ha": 98,
+        "population_2020": 5156,
+        "household_count": 1289,
+        "dominant_soil_type": "Cabangan Clay Loam",
+        "dominant_slope_class": "0-8",
+        "land_capability_class": "A"
+      },
+      "zoning": {
+        "source": "Integrated Zoning Map C.Y. 2020-2029 (digitized) within PSA 2023 barangay boundary",
+        "zoned_area_ha": 141.81,
+        "unzoned_area_ha": 0.01,
+        "classes": [
+          {
+            "code": "GC",
+            "label": "General Commercial",
+            "area_ha": 71.56,
+            "share": 0.5046,
+            "flood_very_high_ha": 1.86,
+            "landslide_high_ha": 0
+          },
+          {
+            "code": "C",
+            "label": "Commercial",
+            "area_ha": 47.46,
+            "share": 0.3347,
+            "flood_very_high_ha": 5.05,
+            "landslide_high_ha": 0
+          },
+          {
+            "code": "GR",
+            "label": "General Residential",
+            "area_ha": 13.53,
+            "share": 0.0954,
+            "flood_very_high_ha": 0.45,
+            "landslide_high_ha": 0
+          },
+          {
+            "code": "R-1",
+            "label": "Residential-1",
+            "area_ha": 2.43,
+            "share": 0.0171,
+            "flood_very_high_ha": 0.11,
+            "landslide_high_ha": 0
+          },
+          {
+            "code": "INS",
+            "label": "Institutional",
+            "area_ha": 2.32,
+            "share": 0.0164,
+            "flood_very_high_ha": 0,
+            "landslide_high_ha": 0
+          },
+          {
+            "code": "MG",
+            "label": "Mangrove",
+            "area_ha": 2.23,
+            "share": 0.0157,
+            "flood_very_high_ha": 0,
+            "landslide_high_ha": 0
+          },
+          {
+            "code": "UTS",
+            "label": "Utilities / Transport",
+            "area_ha": 0.99,
+            "share": 0.007,
+            "flood_very_high_ha": 0,
+            "landslide_high_ha": 0
+          },
+          {
+            "code": "I",
+            "label": "Industrial",
+            "area_ha": 0.68,
+            "share": 0.0048,
+            "flood_very_high_ha": 0,
+            "landslide_high_ha": 0
+          },
+          {
+            "code": "TZ",
+            "label": "Tourism",
+            "area_ha": 0.61,
+            "share": 0.0043,
+            "flood_very_high_ha": 0,
+            "landslide_high_ha": 0
+          }
+        ],
+        "mapped_flood_very_high_ha": 7.47,
+        "mapped_landslide_high_ha": 0
+      },
+      "hazards": {
+        "flood": {
+          "source": "CLUP Table PF-19 (DENR-MGB XI, 2020)",
+          "total_ha": 117.04,
+          "classes": [
+            {
+              "label": "High",
+              "area_ha": 51.08,
+              "share": 0.4364
+            },
+            {
+              "label": "Moderate",
+              "area_ha": 54.81,
+              "share": 0.4683
+            },
+            {
+              "label": "Low",
+              "area_ha": 11.15,
+              "share": 0.0953
+            },
+            {
+              "label": "None",
+              "area_ha": 0,
+              "share": 0
+            }
+          ]
+        },
+        "liquefaction": {
+          "source": "CLUP Table PF-26 (MGB-XI and CDRRMO, 2020)",
+          "total_ha": 117.03,
+          "classes": [
+            {
+              "label": "High (HSA)",
+              "area_ha": 4.97,
+              "share": 0.0425
+            },
+            {
+              "label": "Moderate (MSA)",
+              "area_ha": 105.09,
+              "share": 0.898
+            },
+            {
+              "label": "Low (LSA)",
+              "area_ha": 0,
+              "share": 0
+            },
+            {
+              "label": "None",
+              "area_ha": 6.97,
+              "share": 0.0596
+            }
+          ]
+        },
+        "storm_surge": {
+          "source": "CLUP Table PF-24",
+          "total_ha": 0,
+          "classes": [
+            {
+              "label": "High",
+              "area_ha": 0,
+              "share": 0
+            },
+            {
+              "label": "Moderate",
+              "area_ha": 0,
+              "share": 0
+            },
+            {
+              "label": "Low",
+              "area_ha": 0,
+              "share": 0
+            }
+          ]
+        },
+        "landslide": {
+          "source": "MGB 2020 landslide map within the PSA 2023 barangay boundary",
+          "high_ha": 0,
+          "moderate_ha": 0
+        },
+        "flags": {
+          "flood": true,
+          "landslide": false,
+          "storm_surge": null,
+          "drought": null,
+          "sea_level_rise": null
+        }
+      },
+      "soil": [
+        {
+          "soil": "Cabangan Clay Loam",
+          "area_ha": 119.8
+        }
+      ],
+      "restrictions": [],
+      "suitability": {
+        "commercial": {
+          "pct": 47.4,
+          "level": "Low Suitability",
+          "excluded": false,
+          "available_area_ha": 91.3,
+          "main_constraint": "Very high flood susceptibility"
+        },
+        "residential": {
+          "pct": 51.7,
+          "level": "Moderately Suitable",
+          "excluded": false,
+          "available_area_ha": 91.3,
+          "main_constraint": "Very high flood susceptibility"
+        },
+        "industrial": {
+          "pct": 55.6,
+          "level": "Moderately Suitable",
+          "excluded": false,
+          "available_area_ha": 91.3,
+          "main_constraint": "Very high flood susceptibility"
+        },
+        "agricultural": {
+          "pct": 0,
+          "level": "Not Suitable",
+          "excluded": true,
+          "available_area_ha": 0.42,
+          "main_constraint": "General Commercial"
+        },
+        "reforestation": {
+          "outside_study_area": true,
+          "note": "Reforestation study area: J.P. Laurel and San Pedro (barangays with mapped reforestation or mangrove sites, including proposed ones). Other barangays are not part of the reforestation study."
+        }
+      },
+      "reforestation_sites": []
+    }
+  }
+}

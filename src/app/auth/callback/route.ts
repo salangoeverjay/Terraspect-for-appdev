@@ -1,12 +1,13 @@
 import { type EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
+import { confirmFailedUrl } from "@/lib/confirm-notice";
+import { safeRedirectUrl } from "@/lib/safe-redirect";
 import { createClient } from "@/lib/supabase/server";
 
 /** Finishes email confirmation links sent by Supabase Auth. */
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
-  const nextParam = searchParams.get("next") ?? "/proposals";
-  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/proposals";
+  const next = safeRedirectUrl(searchParams.get("next"), origin);
   const supabase = await createClient();
 
   const code = searchParams.get("code");
@@ -19,5 +20,6 @@ export async function GET(request: NextRequest) {
       ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
       : { error: new Error("Missing confirmation code") };
 
-  return NextResponse.redirect(new URL(error ? "/login?confirm=failed" : next, origin));
+  // A failed link shows CONFIRM_FAILED_NOTICE in the shell's sign-in dialog
+  return NextResponse.redirect(error ? confirmFailedUrl(origin) : next);
 }

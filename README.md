@@ -1,129 +1,173 @@
 # TerraSpec Web
 
-Land-use suitability decision support for the 40 barangays of **Panabo City, Davao del Norte**, built with **Next.js** and **Supabase** and deployed on **Vercel**.
+TerraSpec is a land-use suitability decision support system (DSS) for the 40 barangays of **Panabo City, Davao del Norte**. It scores every barangay for commercial, residential, industrial, agricultural and reforestation use from the city's Comprehensive Land Use Plan (CLUP) data, shows the results on a map, and helps the City Planning and Development Office (CPDO) produce reports.
 
-## The problem
+This repository is the **Next.js + Supabase** version of TerraSpec. It rebuilds the original Laravel capstone (kept read-only in [`laravel/`](laravel)) with the same screens, data and behaviour.
 
-Panabo City's planners decide where commercial, residential, industrial, agricultural and reforestation projects should go. The evidence (flood and landslide hazards, liquefaction, slope, soil, population, market saturation, zoning) sits in the 247-page Comprehensive Land Use Plan (CLUP 2020). Comparing barangays by hand is slow, and the result is hard to explain.
+- This app: https://terraspec-web.vercel.app
+- The Laravel original: https://terraspec-laravel.vercel.app (source in `laravel/`)
 
-TerraSpec turns that data into a score for every barangay and land use, shows it on a map, and gives planners a place to receive and review site proposals.
+## Screens and who can use them
 
-## Intended users
+There are four kinds of user. **Public** means signed out. A **viewer** is anyone who signed up. **Planner** and **admin** are CPDO staff; together they are "staff" and use the **LGU Admin** mode (the tab at the top right).
 
-| Role | Who | What they can do |
-|---|---|---|
-| Visitor (signed out) | Residents, investors | View the suitability map and ranking |
-| Viewer | Anyone who signs up | Everything above, plus file, edit and delete their own site proposals while they are pending |
-| Planner | City planning office staff | Everything above, plus see and review (approve or reject) every proposal |
-| Admin | System administrator | Everything above, plus change AHP criterion weights and user roles |
+| Screen | What it does | Public | Viewer | Planner | Admin |
+|---|---|---|---|---|---|
+| Landing (`/`) | Introduction, zoning map preview, how to use TerraSpec | ✓ | ✓ | ✓ | ✓ |
+| Dashboard | Top suitability scores, best land use per barangay, restrictions, mangrove species, map overview | ✓ | ✓ | ✓ | ✓ |
+| Map Viewer | MapLibre map with zoning, flood, landslide, suitability and mangrove layers; barangay search; zoning query with CSV export; "Ask the map" (Gemini turns a question into map filters) | ✓ | ✓ | ✓ | ✓ |
+| Suitability | AHP-WLC ranking per land use with criteria breakdown, method comparison (AHP-TOPSIS, EWM-WLC, EWM-TOPSIS) and sensitivity analysis. Staff also see "Export PDF" and "Export All Types" | ✓ | ✓ | ✓ | ✓ |
+| Barangay Profiles | Zoning, usable land, hazards, restrictions, soil, suitability and mangrove sites of one barangay | ✓ | ✓ | ✓ | ✓ |
+| Environmental | Hazard susceptibility, restrictions, hazards per barangay, CLUP sub-watersheds; "Export Report" opens `/print/environmental` | ✓ | ✓ | ✓ | ✓ |
+| Reforestation | Mangrove species matched to a barangay, restrictions, existing mangrove sites; the plan opens at `/print/reforestation/[id]` | ✓ | ✓ | ✓ | ✓ |
+| AI Assistant | TerraSpec AI (Gemini), grounded in the knowledge files in `src/knowledge` (CLUP, zoning map and building permit notes, the user guide) and TerraSpec's data; conversations are kept in the browser only | ✓ | ✓ | ✓ | ✓ |
+| Reports | Report Builder (six report types) and Report Archive; each report opens at `/print/report/[id]` | | | ✓ | ✓ |
+| Admin | Zones, AHP pairwise matrix (consistency ratio checked before applying), criteria weights, environmental restrictions, mangrove species | | | ✓ | ✓ |
+| Admin > Users | List accounts, change name and role, delete accounts | | | | ✓ |
 
-## Modules
+Reports, the environmental report and the reforestation plan are **print pages**: they open in a new tab with a "Print / Save as PDF" button, and the browser saves them as PDF. Nothing is downloaded from the server.
 
-1. **User authentication**: sign up, sign in, sign out and email confirmation with Supabase Auth. Every new account gets a Viewer profile.
-2. **Suitability map**: a MapLibre choropleth of the 40 barangays, coloured by suitability class for the selected land use. Tap a barangay to see its score and rank.
-3. **Suitability ranking**: every assessed barangay ranked by score, with the seven-criterion breakdown (score × weight) behind each result.
-4. **Site proposals**: full CRUD. Users file proposals, planners review them, and each proposal shows the barangay's suitability for that use.
-5. **Admin: AHP weights**: edit the seven criterion weights per land use. Weights must total 1.00, and saving re-scores every barangay.
-6. **Admin: users and roles**: promote users to Planner or Admin.
-7. **TerraSpec AI** (signed-in users): a chatbot powered by Google Gemini. It answers questions such as "Where should I build a store?" or "Is Cagangohan good for a subdivision?" using only TerraSpec's data and the current AHP weights. It refuses off-topic questions. The API key stays on the server (`src/app/api/chat/route.ts`). If a model is out of quota, the app falls back to the next one.
-8. **Account**: change your display name.
+A signed-in viewer sees the same screens as the public, plus the account menu (change password, sign out).
 
-## How a score is made
-
-A constraint-masked AHP weighted linear combination, ported from the TerraSpec capstone (Laravel) engine. The tests prove it gives the same 162 results.
-
-1. **Constraint sieve**: remove land the zoning plan excludes for the land use, plus very-high flood and high landslide land. Under 5% usable land means *Not Suitable* (score 0).
-2. **Criterion scores**: each of the seven criteria is normalised to 0–1 (stored in `criterion_scores`).
-3. **Weighted sum**: `S = Σ weightᵢ × scoreᵢ`, using the AHP weights in `criterion_weights`.
-4. **Classes**: ≥ 0.75 Highly Suitable, ≥ 0.50 Moderately Suitable, ≥ 0.25 Low Suitability, otherwise Not Suitable.
-
-The code is in [`src/lib/suitability.ts`](src/lib/suitability.ts).
-
-## Technology
+## Stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js 16 (App Router, Server Components, Server Actions), React 19, TypeScript, Tailwind CSS 4, MapLibre GL |
-| Backend / database | Supabase: PostgreSQL, Supabase Auth, Row Level Security |
-| AI | Google Gemini API (`gemini-2.5-flash` with fallbacks), grounded in the Supabase data |
-| Deployment | Vercel, connected to this GitHub repository |
-| Testing | Vitest, PGlite (in-memory Postgres for testing the RLS rules) |
+| Frontend | Next.js 16.5 (App Router), React 19, the Laravel React screens (JSX) plus TypeScript, Tailwind CSS 4, MapLibre GL 6 |
+| Backend | Next.js route handlers in `src/app/api/**`; domain logic in `src/lib/<domain>/` |
+| Database and auth | Supabase: PostgreSQL, Supabase Auth, Row Level Security |
+| AI | Google Gemini API (`gemini-2.5-flash` first, then fallback models), called only from the server |
+| Hosting | Vercel |
+| Tests | Vitest, PGlite (in-memory PostgreSQL) |
+
+## How a score is made
+
+A constraint-masked AHP weighted linear combination (AHP-WLC), ported from the Laravel engine ([`src/lib/core/suitability-score.ts`](src/lib/core/suitability-score.ts), settings in [`src/lib/core/suitability-config.ts`](src/lib/core/suitability-config.ts)):
+
+1. **Constraint sieve**: remove land the zoning plan excludes for the land use, plus very high flood and high landslide land. Under 5% usable land means *Not Suitable* (score 0).
+2. **Criterion scores**: seven criteria (flood risk, slope, liquefaction, population density, market saturation, soil, zoning compliance), each normalised to 0–1.
+3. **Weighted sum** with the AHP weights of that land use (`suitability_criteria`).
+4. **Classes**: ≥ 0.75 Highly Suitable, ≥ 0.50 Moderately Suitable, ≥ 0.25 Low Suitability, otherwise Not Suitable.
+
+Rounding follows PHP's `round()` ([`src/lib/core/php.ts`](src/lib/core/php.ts)), so the results equal the Laravel results exactly.
 
 ## Database
 
-Seven tables in the `public` schema, all with Row Level Security turned on:
+Fourteen tables in the `public` schema ([`supabase/schema.sql`](supabase/schema.sql)), all with Row Level Security turned on. Apart from `profiles`, they mirror the Laravel tables: same names, columns and ids. "Staff" below means a profile whose role is `admin` or `planner`.
 
-| Table | Purpose | Key relationships |
+| Table | Foreign keys | RLS |
 |---|---|---|
-| `profiles` | Name, email and role of each user | `id` → `auth.users.id` |
-| `barangays` | The 40 barangays (area, population, density, tier) | |
-| `criteria` | The seven suitability criteria | |
-| `criterion_weights` | AHP weight per criterion and land use | `criterion_id` → `criteria`, `updated_by` → `profiles` |
-| `land_assessments` | Usable land per barangay and land use (constraint sieve) | `barangay_id` → `barangays` |
-| `criterion_scores` | Normalised 0–1 score per barangay, land use and criterion | (`barangay_id`, `land_use`) → `land_assessments`, `criterion_id` → `criteria` |
-| `site_proposals` | Proposed sites and their review status | `barangay_id` → `barangays`, `created_by` / `reviewed_by` → `profiles` |
+| `profiles` (name, email, role) | `id` → `auth.users` | Read: your own row; an admin reads every row. Update: your own row, or any row for an admin; only `full_name` and `role`. No insert or delete policy |
+| `zone_units` (the 40 barangays) | | Anyone reads; staff insert, update, delete |
+| `population_projections` | `zone_unit_id` → `zone_units` | Anyone reads; no write policy (read-only) |
+| `zone_hazard_data` | `zone_unit_id` → `zone_units` | Anyone reads; staff write |
+| `zone_soil_data` | `zone_unit_id` → `zone_units` | Anyone reads; staff write |
+| `zone_zoning_data` | `zone_unit_id` → `zone_units` | Anyone reads; staff write |
+| `suitability_criteria` (AHP weights) | | Anyone reads; staff write |
+| `suitability_analyses` | `zone_unit_id` → `zone_units`, `user_id` → `profiles` | Anyone reads; staff write; a new row is credited to the signed-in user or to nobody |
+| `tree_species` | | Anyone reads; staff write |
+| `environmental_restrictions` | | Anyone reads; staff write |
+| `zone_restrictions` | `restriction_id` → `environmental_restrictions`, `zone_unit_id` → `zone_units` | Anyone reads; staff write |
+| `reports` | `zone_unit_id` → `zone_units`, `generated_by` → `profiles` | Staff only, for reading and writing; a new report is credited to the signed-in user or to nobody |
+| `reforestation_sites` | `zone_unit_id` → `zone_units` | Anyone reads; no write policy (read-only) |
+| `mangrove_species` | | Anyone reads; staff write |
 
-**Access control.** The rules are enforced in the database by RLS policies and triggers, not only in the UI:
+Functions and triggers:
 
-- Anyone can read the reference data: barangays, criteria, scores and weights.
-- Only admins can update weights or change roles. A trigger blocks role changes by anyone else.
-- Users see and change only their own proposals, and only while they are pending. Planners and admins see all of them. Only planners and admins can set a status.
+- `current_user_role()`: the signed-in user's role, used by the policies.
+- `handle_new_user()` (trigger on `auth.users`): every new account gets a `viewer` profile.
+- `guard_profile_role()` (trigger): only an admin changes a role, the last admin can never lose the admin role, and email, id and created_at cannot be changed through the API.
+- `admin_delete_user(target)`: admins delete accounts (never their own, never the last admin).
+- `profile_names(ids)`: the names (never emails) of the given profiles, for staff only. The Report Archive uses it to show who generated each report.
+- `active_report_count()`: the number of reports that are not archived, for the public dashboard; the reports themselves stay staff-only.
 
-The full schema is in [`supabase/schema.sql`](supabase/schema.sql). The data comes from the TerraSpec capstone database (CLUP 2020). [`scripts/build-seed.mjs`](scripts/build-seed.mjs) generates [`supabase/seed.sql`](supabase/seed.sql) from `data/terraspec-export.json`.
+[`supabase/seed.sql`](supabase/seed.sql) holds the data, generated from the Laravel tables by [`scripts/export-seed.mjs`](scripts/export-seed.mjs) (`npm run db:seed`).
+
+## Auth and roles
+
+- Accounts are Supabase Auth email + password accounts. Anyone can sign up ("Create one" in the sign-in dialog); the confirmation link comes back through `/auth/callback`.
+- Every new account is a **viewer**. An admin gives an account the **planner** or **admin** role in Admin > Users. The app has no service-role key, so admins cannot create accounts; people sign up first.
+- There is no forced password change at first sign-in. Any signed-in user can change their password from the account menu.
+- Staff pages (Reports, Admin, the report print page) are checked on the server, and the staff API routes answer 401 or 403 to everyone else. RLS enforces the same rules in the database.
+- The first admin is set in the Supabase SQL Editor (see "Running it locally").
+
+## Environment variables
+
+| Variable | Used by | Notes |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | app | Supabase → Project Settings → Data API → Project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | app | Supabase → Project Settings → API Keys → Publishable key. The legacy `anon` key also works, as `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
+| `GEMINI_API_KEY` | app (server only) | Google AI Studio → API keys. Never prefix it with `NEXT_PUBLIC_`. Without it the AI Assistant and "Ask the map" answer with a message that the AI is unavailable, and reports have no AI summary; everything else works |
+| `GEMINI_MODEL` | app, optional | Default `gemini-2.5-flash` |
+| `GEMINI_FALLBACK_MODELS` | app, optional | Comma-separated. Default `gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.8-flash` |
+| `SUPABASE_DB_PASSWORD` | `scripts/export-seed.mjs` only | The database owner's password. Put it in `.env.local` only when you regenerate the seed. **Never** set it as a Vercel environment variable |
+| `LARAVEL_BASE_URL` | `scripts/capture-laravel-fixtures.mjs` only | Overrides the Laravel site the golden fixtures are captured from (default https://terraspec-laravel.vercel.app) |
+
+Copy [`.env.example`](.env.example) to `.env.local` and fill in the values. Never commit `.env.local`, and never use the Supabase `service_role` or secret key in this app.
 
 ## Running it locally
 
-Requirements: Node.js 20 or later, and a free Supabase project.
+Requirements: Node.js 20 or later and a Supabase project.
 
-1. **Create the database.** In the Supabase dashboard, open **SQL Editor** and run [`supabase/schema.sql`](supabase/schema.sql), then [`supabase/seed.sql`](supabase/seed.sql).
-2. **Set environment variables.** Copy `.env.example` to `.env.local` and fill in the values below.
-3. **Install and start:**
+1. Set up the database (next section).
+2. Copy `.env.example` to `.env.local` and fill in the Supabase URL and key and, for the AI features, `GEMINI_API_KEY`.
+3. Install and start:
    ```bash
    npm install
    npm run dev
    ```
-   Then open http://localhost:3000.
-4. **Make yourself admin.** Sign up in the app, then run this in the SQL Editor:
+   Then open http://localhost:3000. (`npm run dev` and `npm run build` first copy the MapLibre worker into `public/`.)
+4. Sign up in the app, then make yourself admin in the SQL Editor:
    ```sql
    update public.profiles set role = 'admin'
    where id = (select id from auth.users where email = 'you@example.com');
    ```
 
-### Environment variables
+## Setting up the database
 
-| Variable | Where to find it |
-|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API → Project URL |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys → Publishable key. The legacy `anon` key also works, set as `NEXT_PUBLIC_SUPABASE_ANON_KEY`. |
+- **New database:** in the Supabase dashboard, open **SQL Editor** and run [`supabase/schema.sql`](supabase/schema.sql), then [`supabase/seed.sql`](supabase/seed.sql). Both can be run again safely.
+- **Existing database** (one set up with an earlier `schema.sql`): run [`supabase/pending-hosted.sql`](supabase/pending-hosted.sql) once in the SQL Editor. It holds the later changes: the admin-only profiles policy, `profile_names()` and `active_report_count()`.
 
-| `GEMINI_API_KEY` | Google AI Studio → API keys. Server-side only, so never prefix it with `NEXT_PUBLIC_`. Without it, TerraSpec AI shows a "not set up" message and the rest of the app still works. |
-| `GEMINI_MODEL`, `GEMINI_FALLBACK_MODELS` | Optional. Default: `gemini-2.5-flash`, then `gemini-3.5-flash-lite,gemini-3.5-flash`. |
+`schema.sql` starts with a block that drops the tables of the first TerraSpec Web version (between `BEGIN old-app drops` and `END old-app drops`). Leave that block out on a database where something still uses those tables.
 
-Never commit `.env.local`. Never use the `service_role` or secret key in this app.
+### Supabase Auth settings
+
+In Supabase → **Authentication → URL Configuration**:
+
+- **Site URL**: the production URL, `https://terraspec-web.vercel.app`.
+- **Redirect URLs**: add `https://terraspec-web.vercel.app/auth/callback` for production, a pattern that matches your Vercel preview URLs plus `/auth/callback` (for example `https://terraspec-web-*.vercel.app/auth/callback`), and `http://localhost:3000/auth/callback` for local work.
 
 ## Tests
 
 ```bash
-npm test
+npm test          # vitest run
+npx eslint .
+npm run build
 ```
 
-- `tests/suitability.test.ts`: class cut-offs, the weighted sum, the constraint rule, weight validation, and parity with all 162 results from the TerraSpec Laravel engine.
-- `tests/chat.test.ts`: message validation, the grounded system prompt, and the Gemini client's fallback, invalid-key, blocked and cut-off handling, using a fake `fetch`. One live test calls the real Gemini API, and runs only when `GEMINI_API_KEY` is set.
-- `tests/database.test.ts`: runs `schema.sql` and `seed.sql` in an in-memory Postgres and checks every RLS rule. For example, a viewer can't approve their own proposal, can't see others' proposals and can't change weights.
+- **Database rules**: [`tests/database.test.ts`](tests/database.test.ts) runs `schema.sql` and `seed.sql` in PGlite (in-memory PostgreSQL, with Supabase's auth schema stubbed) and checks the RLS policies, triggers and functions for each role. Many route tests use PGlite too ([`tests/helpers/pglite.ts`](tests/helpers/pglite.ts), [`tests/admin/support/pglite-supabase.ts`](tests/admin/support/pglite-supabase.ts)), so the real queries run under RLS.
+- **Golden fixtures**: [`tests/fixtures/laravel/`](tests/fixtures/laravel) holds 51 JSON responses captured from the live Laravel site by [`scripts/capture-laravel-fixtures.mjs`](scripts/capture-laravel-fixtures.mjs). The contract tests call the new handlers with the same input and compare the status and body.
+- **Parity**: [`tests/core/suitability-score.test.ts`](tests/core/suitability-score.test.ts) recomputes all 162 stored Laravel suitability analyses and requires every score, level, breakdown and applied weight to match exactly.
+- **Gemini**: the AI tests use a fake `fetch`. One live test calls the real Gemini API and runs only when `GEMINI_API_KEY` is set.
+- **Knowledge base**: [`tests/chat/knowledge-base.test.ts`](tests/chat/knowledge-base.test.ts) checks that `src/lib/chat/knowledge-files.ts` is generated from `src/knowledge/**`. After editing a knowledge file, regenerate it with `UPDATE_KNOWLEDGE=1 npx vitest run tests/chat/knowledge-base.test.ts`.
+
+`src/lib/suitability.ts` and `tests/suitability.test.ts` are the first port of the scoring engine. The app no longer uses them (it uses `src/lib/core/`); they stay until their removal is approved.
 
 ## Deploying to Vercel
 
-1. Push this repository to GitHub.
-2. In Vercel, choose **Add New → Project** and import the repository. Vercel detects Next.js automatically.
-3. Add the environment variables (above) under **Settings → Environment Variables**: the two Supabase values and `GEMINI_API_KEY`. Then deploy.
-4. In Supabase, go to **Authentication → URL Configuration**. Set **Site URL** to your Vercel URL and add `https://<your-app>.vercel.app/auth/callback` to the **Redirect URLs**.
+1. Import the GitHub repository in Vercel (**Add New → Project**). Vercel detects Next.js.
+2. Under **Settings → Environment Variables**, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `GEMINI_API_KEY` (and `GEMINI_MODEL` / `GEMINI_FALLBACK_MODELS` for other models) for Production and Preview. Do not add `SUPABASE_DB_PASSWORD`.
+3. Set the Supabase Auth Site URL and Redirect URLs as above.
+4. Deploy. Every push to the production branch redeploys.
 
-Every push to `main` then redeploys automatically.
+The Gemini routes (chatbot, map interpret, report generate) keep Laravel's rate limits, counted in memory per server instance.
 
 ## Data sources
 
-- Panabo City Comprehensive Land Use Plan 2020 (hazard, soil, zoning, population and settlement tables)
-- Barangay boundaries: `public/panabo_barangays.geojson`, from the TerraSpec capstone
-- Basemap © OpenStreetMap contributors, © CARTO
+- Panabo City Comprehensive Land Use Plan 2020–2029 (hazard, soil, zoning, population and settlement data)
+- Barangay boundaries and the zoning, hazard and mangrove site layers in `public/data/`, from the TerraSpec capstone
+- Basemaps: © OpenStreetMap contributors, © CARTO, Esri World Imagery
 
-AI-assisted development records are in [`docs/AI_PROMPTS.md`](docs/AI_PROMPTS.md).
+## How this was built
+
+TerraSpec Web was built with AI assistance (Claude Code). The prompts, what the AI did, what went wrong and what we changed are in [`docs/AI_PROMPTS.md`](docs/AI_PROMPTS.md); Record 9 covers this full port.

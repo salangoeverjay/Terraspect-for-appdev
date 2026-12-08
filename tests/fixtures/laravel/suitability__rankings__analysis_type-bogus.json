@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/rankings",
+    "query": {
+      "analysis_type": "bogus"
+    }
+  },
+  "status": 422,
+  "body": {
+    "message": "The selected analysis type is invalid.",
+    "errors": {
+      "analysis_type": [
+        "The selected analysis type is invalid."
+      ]
+    }
+  }
+}

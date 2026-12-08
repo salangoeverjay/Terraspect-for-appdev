@@ -1,0 +1,80 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/compare",
+    "query": {
+      "analysis_type": "reforestation"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "analysis_type": "reforestation",
+      "comparable": false,
+      "minimum_units": 3,
+      "level_basis": {
+        "ahp_wlc": "score",
+        "ahp_topsis": "rank",
+        "ewm_wlc": "score",
+        "ewm_topsis": "rank"
+      },
+      "criteria": [
+        "Flood Risk",
+        "Slope Suitability",
+        "Liquefaction Risk",
+        "Soil Suitability",
+        "Zoning Compliance"
+      ],
+      "weights": {
+        "ahp": {
+          "Flood Risk": 0.15,
+          "Slope Suitability": 0.2,
+          "Liquefaction Risk": 0.05,
+          "Soil Suitability": 0.4,
+          "Zoning Compliance": 0.2
+        },
+        "ewm": null
+      },
+      "units": [
+        {
+          "zone_unit_id": 4,
+          "unit_name": "J.P. Laurel",
+          "unit_type": "Urban",
+          "excluded": true,
+          "available_area_ha": 29.41,
+          "exclusion_reason": "General Commercial",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 11,
+          "unit_name": "San Pedro",
+          "unit_type": "Urban",
+          "excluded": true,
+          "available_area_ha": 3.31,
+          "exclusion_reason": "General Commercial",
+          "methods": null
+        }
+      ],
+      "agreement": {
+        "eligible_units": 0,
+        "spearman": null,
+        "top5_overlap": null,
+        "mean_rank_shift": null,
+        "level_agreement": null
+      }
+    },
+    "methods": {
+      "ahp_wlc": "AHP-WLC",
+      "ahp_topsis": "AHP-TOPSIS",
+      "ewm_wlc": "EWM-WLC",
+      "ewm_topsis": "EWM-TOPSIS"
+    },
+    "study_area": {
+      "barangays": [
+        "J.P. Laurel",
+        "San Pedro"
+      ],
+      "note": "Reforestation study area: J.P. Laurel and San Pedro (barangays with mapped reforestation or mangrove sites, including proposed ones). Other barangays are not part of the reforestation study."
+    }
+  }
+}

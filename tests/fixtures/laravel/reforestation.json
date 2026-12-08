@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/reforestation",
+    "query": {}
+  },
+  "status": 200,
+  "body": {
+    "zones": [
+      {
+        "zone_unit_id": 4,
+        "unit_name": "J.P. Laurel",
+        "unit_type": "Urban",
+        "total_area_ha": "609.00",
+        "settlement_tier": "CBD",
+        "dominant_soil_type": "San Manuel Silty Clay Loam",
+        "dominant_slope_class": "0-8",
+        "land_capability_class": "A",
+        "elevation_min": 0,
+        "elevation_max": 20,
+        "salinity_level": "High"
+      },
+      {
+        "zone_unit_id": 11,
+        "unit_name": "San Pedro",
+        "unit_type": "Urban",
+        "total_area_ha": "224.00",
+        "settlement_tier": "CBD",
+        "dominant_soil_type": "Cabangan Clay Loam",
+        "dominant_slope_class": "0-8",
+        "land_capability_class": "A",
+        "elevation_min": 0,
+        "elevation_max": 20,
+        "salinity_level": "High"
+      }
+    ],
+    "study_area": {
+      "barangays": [
+        "J.P. Laurel",
+        "San Pedro"
+      ],
+      "note": "Reforestation study area: J.P. Laurel and San Pedro (barangays with mapped reforestation or mangrove sites, including proposed ones). Other barangays are not part of the reforestation study."
+    }
+  }
+}

@@ -1,0 +1,1098 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/compare",
+    "query": {
+      "analysis_type": "residential"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "analysis_type": "residential",
+      "comparable": true,
+      "minimum_units": 3,
+      "level_basis": {
+        "ahp_wlc": "score",
+        "ahp_topsis": "rank",
+        "ewm_wlc": "score",
+        "ewm_topsis": "rank"
+      },
+      "criteria": [
+        "Flood Risk",
+        "Slope Suitability",
+        "Liquefaction Risk",
+        "Population Density",
+        "Market Saturation",
+        "Soil Suitability",
+        "Zoning Compliance"
+      ],
+      "weights": {
+        "ahp": {
+          "Flood Risk": 0.35,
+          "Slope Suitability": 0.2,
+          "Liquefaction Risk": 0.15,
+          "Population Density": 0.15,
+          "Market Saturation": 0.05,
+          "Soil Suitability": 0.05,
+          "Zoning Compliance": 0.05
+        },
+        "ewm": {
+          "Flood Risk": 0.0323,
+          "Slope Suitability": 0.0037,
+          "Liquefaction Risk": 0.2777,
+          "Population Density": 0.5217,
+          "Market Saturation": 0.1302,
+          "Soil Suitability": 0.0076,
+          "Zoning Compliance": 0.0267
+        }
+      },
+      "units": [
+        {
+          "zone_unit_id": 22,
+          "unit_name": "Kiotoy",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 39.69,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.8117,
+              "rank": 1,
+              "level": "Highly Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4403,
+              "rank": 4,
+              "level": "Top quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.4564,
+              "rank": 2,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.2036,
+              "rank": 10,
+              "level": "Second quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 32,
+          "unit_name": "San Nicolas",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 81.29,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.789,
+              "rank": 2,
+              "level": "Highly Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4339,
+              "rank": 6,
+              "level": "Top quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.4186,
+              "rank": 5,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1846,
+              "rank": 11,
+              "level": "Second quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 16,
+          "unit_name": "Consolacion",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 44.4,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.7887,
+              "rank": 3,
+              "level": "Highly Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4351,
+              "rank": 5,
+              "level": "Top quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.4203,
+              "rank": 4,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1823,
+              "rank": 13,
+              "level": "Second quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 15,
+          "unit_name": "Cacao",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 61.77,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.778,
+              "rank": 4,
+              "level": "Highly Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4276,
+              "rank": 8,
+              "level": "Top quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.4035,
+              "rank": 8,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1775,
+              "rank": 16,
+              "level": "Third quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 3,
+          "unit_name": "Gredu",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 105.03,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.7744,
+              "rank": 5,
+              "level": "Highly Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.7828,
+              "rank": 1,
+              "level": "Top quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.7292,
+              "rank": 1,
+              "level": "Moderately Suitable"
+            },
+            "ewm_topsis": {
+              "score": 0.8785,
+              "rank": 1,
+              "level": "Top quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 21,
+          "unit_name": "Kauswagan",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 127.44,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.7619,
+              "rank": 6,
+              "level": "Highly Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4272,
+              "rank": 9,
+              "level": "Second quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.375,
+              "rank": 11,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1737,
+              "rank": 17,
+              "level": "Third quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 30,
+          "unit_name": "New Malaga",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 25.53,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.7505,
+              "rank": 7,
+              "level": "Highly Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4131,
+              "rank": 11,
+              "level": "Second quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.416,
+              "rank": 6,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1824,
+              "rank": 12,
+              "level": "Second quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 19,
+          "unit_name": "Katipunan",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 135.25,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.7384,
+              "rank": 8,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3916,
+              "rank": 13,
+              "level": "Second quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3511,
+              "rank": 17,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1418,
+              "rank": 20,
+              "level": "Third quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 38,
+          "unit_name": "Tibungol",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 30.01,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.7261,
+              "rank": 9,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.386,
+              "rank": 15,
+              "level": "Second quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.318,
+              "rank": 18,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1217,
+              "rank": 22,
+              "level": "Third quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 18,
+          "unit_name": "Kasilak",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 108.37,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.7242,
+              "rank": 10,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3997,
+              "rank": 12,
+              "level": "Second quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3996,
+              "rank": 9,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1788,
+              "rank": 15,
+              "level": "Second quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 28,
+          "unit_name": "Manay",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 137.81,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.7146,
+              "rank": 11,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.39,
+              "rank": 14,
+              "level": "Second quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3666,
+              "rank": 12,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1539,
+              "rank": 19,
+              "level": "Third quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 37,
+          "unit_name": "Tagpore",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 176.7,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6895,
+              "rank": 12,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.38,
+              "rank": 16,
+              "level": "Third quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.2758,
+              "rank": 23,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1134,
+              "rank": 24,
+              "level": "Bottom quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 31,
+          "unit_name": "New Malitbog",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 302.04,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6764,
+              "rank": 13,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3711,
+              "rank": 19,
+              "level": "Third quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3006,
+              "rank": 22,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1205,
+              "rank": 23,
+              "level": "Third quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 26,
+          "unit_name": "Maduao",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 148.41,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6533,
+              "rank": 14,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3636,
+              "rank": 21,
+              "level": "Third quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.2008,
+              "rank": 26,
+              "level": "Not Suitable"
+            },
+            "ewm_topsis": {
+              "score": 0.0791,
+              "rank": 26,
+              "level": "Bottom quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 7,
+          "unit_name": "Quezon",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 149.83,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6447,
+              "rank": 15,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3794,
+              "rank": 17,
+              "level": "Third quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.215,
+              "rank": 24,
+              "level": "Not Suitable"
+            },
+            "ewm_topsis": {
+              "score": 0.167,
+              "rank": 18,
+              "level": "Third quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 5,
+          "unit_name": "New Visayas",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 356.07,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6341,
+              "rank": 16,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4214,
+              "rank": 10,
+              "level": "Second quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3029,
+              "rank": 20,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.3262,
+              "rank": 6,
+              "level": "Top quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 39,
+          "unit_name": "Upper Licanan",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 31.52,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6251,
+              "rank": 17,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3732,
+              "rank": 18,
+              "level": "Third quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3164,
+              "rank": 19,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.122,
+              "rank": 21,
+              "level": "Third quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 9,
+          "unit_name": "San Francisco",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 184.75,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6243,
+              "rank": 18,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4796,
+              "rank": 2,
+              "level": "Top quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3537,
+              "rank": 16,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.4603,
+              "rank": 2,
+              "level": "Top quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 8,
+          "unit_name": "Salvacion",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 142.34,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6099,
+              "rank": 19,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4513,
+              "rank": 3,
+              "level": "Top quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3605,
+              "rank": 15,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.4448,
+              "rank": 3,
+              "level": "Top quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 36,
+          "unit_name": "Southern Davao",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 289.74,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6074,
+              "rank": 20,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3285,
+              "rank": 24,
+              "level": "Bottom quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.1973,
+              "rank": 27,
+              "level": "Not Suitable"
+            },
+            "ewm_topsis": {
+              "score": 0.099,
+              "rank": 25,
+              "level": "Bottom quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 29,
+          "unit_name": "Nanyo",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 183.31,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6039,
+              "rank": 21,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3227,
+              "rank": 25,
+              "level": "Bottom quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.1953,
+              "rank": 28,
+              "level": "Not Suitable"
+            },
+            "ewm_topsis": {
+              "score": 0.0781,
+              "rank": 27,
+              "level": "Bottom quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 35,
+          "unit_name": "Sindaton",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 56.71,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6032,
+              "rank": 22,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.2958,
+              "rank": 29,
+              "level": "Bottom quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.2122,
+              "rank": 25,
+              "level": "Not Suitable"
+            },
+            "ewm_topsis": {
+              "score": 0.076,
+              "rank": 28,
+              "level": "Bottom quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 6,
+          "unit_name": "New Pandan",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 126.14,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.6007,
+              "rank": 23,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.4334,
+              "rank": 7,
+              "level": "Top quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.4334,
+              "rank": 3,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.4181,
+              "rank": 4,
+              "level": "Top quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 13,
+          "unit_name": "Datu Abdul Dadia",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 553.15,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.5997,
+              "rank": 24,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3126,
+              "rank": 26,
+              "level": "Bottom quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.182,
+              "rank": 30,
+              "level": "Not Suitable"
+            },
+            "ewm_topsis": {
+              "score": 0.0706,
+              "rank": 30,
+              "level": "Bottom quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 2,
+          "unit_name": "Cagangohan",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 395.99,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.5964,
+              "rank": 25,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3708,
+              "rank": 20,
+              "level": "Third quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.412,
+              "rank": 7,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.2767,
+              "rank": 8,
+              "level": "Top quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 23,
+          "unit_name": "Little Panay",
+          "unit_type": "Rural",
+          "excluded": false,
+          "available_area_ha": 159.35,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.5775,
+              "rank": 26,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.2901,
+              "rank": 30,
+              "level": "Bottom quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.1881,
+              "rank": 29,
+              "level": "Not Suitable"
+            },
+            "ewm_topsis": {
+              "score": 0.0714,
+              "rank": 29,
+              "level": "Bottom quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 10,
+          "unit_name": "San Vicente",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 454.25,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.5751,
+              "rank": 27,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3342,
+              "rank": 23,
+              "level": "Third quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3629,
+              "rank": 13,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.2791,
+              "rank": 7,
+              "level": "Top quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 4,
+          "unit_name": "J.P. Laurel",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 400.13,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.5537,
+              "rank": 28,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3058,
+              "rank": 28,
+              "level": "Bottom quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3018,
+              "rank": 21,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.1816,
+              "rank": 14,
+              "level": "Second quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 1,
+          "unit_name": "Santo Nino",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 91.3,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.517,
+              "rank": 29,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3472,
+              "rank": 22,
+              "level": "Third quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3755,
+              "rank": 10,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.3553,
+              "rank": 5,
+              "level": "Top quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 11,
+          "unit_name": "San Pedro",
+          "unit_type": "Urban",
+          "excluded": false,
+          "available_area_ha": 193.44,
+          "exclusion_reason": null,
+          "methods": {
+            "ahp_wlc": {
+              "score": 0.5042,
+              "rank": 30,
+              "level": "Moderately Suitable"
+            },
+            "ahp_topsis": {
+              "score": 0.3109,
+              "rank": 27,
+              "level": "Bottom quarter"
+            },
+            "ewm_wlc": {
+              "score": 0.3616,
+              "rank": 14,
+              "level": "Low Suitability"
+            },
+            "ewm_topsis": {
+              "score": 0.2204,
+              "rank": 9,
+              "level": "Second quarter"
+            }
+          }
+        },
+        {
+          "zone_unit_id": 12,
+          "unit_name": "A.O. Floirendo",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 56.45,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 24,
+          "unit_name": "Lower Panaga",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 59.66,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 17,
+          "unit_name": "Dapco",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 42.65,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 20,
+          "unit_name": "Katualan",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 11.92,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 14,
+          "unit_name": "Buenavista",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 6.26,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 25,
+          "unit_name": "Mabunao",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 2.4,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 27,
+          "unit_name": "Malativas",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 39.68,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 33,
+          "unit_name": "San Roque",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 10.07,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 34,
+          "unit_name": "Santa Cruz",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 6.22,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        },
+        {
+          "zone_unit_id": 40,
+          "unit_name": "Waterfall",
+          "unit_type": "Rural",
+          "excluded": true,
+          "available_area_ha": 17.68,
+          "exclusion_reason": "Production Agricultural / SAFDZ",
+          "methods": null
+        }
+      ],
+      "agreement": {
+        "eligible_units": 30,
+        "spearman": {
+          "ahp_wlc": {
+            "ahp_wlc": 1,
+            "ahp_topsis": 0.717,
+            "ewm_wlc": 0.458,
+            "ewm_topsis": 0.021
+          },
+          "ahp_topsis": {
+            "ahp_wlc": 0.717,
+            "ahp_topsis": 1,
+            "ewm_wlc": 0.701,
+            "ewm_topsis": 0.609
+          },
+          "ewm_wlc": {
+            "ahp_wlc": 0.458,
+            "ahp_topsis": 0.701,
+            "ewm_wlc": 1,
+            "ewm_topsis": 0.743
+          },
+          "ewm_topsis": {
+            "ahp_wlc": 0.021,
+            "ahp_topsis": 0.609,
+            "ewm_wlc": 0.743,
+            "ewm_topsis": 1
+          }
+        },
+        "top5_overlap": {
+          "ahp_wlc": 5,
+          "ahp_topsis": 3,
+          "ewm_wlc": 4,
+          "ewm_topsis": 1
+        },
+        "mean_rank_shift": {
+          "ahp_wlc": 0,
+          "ahp_topsis": 5.13,
+          "ewm_wlc": 7.07,
+          "ewm_topsis": 10.73
+        },
+        "level_agreement": {
+          "ahp_wlc": 100,
+          "ahp_topsis": 43.3,
+          "ewm_wlc": 0,
+          "ewm_topsis": 16.7
+        }
+      }
+    },
+    "methods": {
+      "ahp_wlc": "AHP-WLC",
+      "ahp_topsis": "AHP-TOPSIS",
+      "ewm_wlc": "EWM-WLC",
+      "ewm_topsis": "EWM-TOPSIS"
+    },
+    "study_area": null
+  }
+}

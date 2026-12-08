@@ -1,0 +1,287 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/suitability/sensitivity",
+    "query": {
+      "analysis_type": "agricultural"
+    }
+  },
+  "status": 200,
+  "body": {
+    "data": {
+      "analysis_type": "agricultural",
+      "eligible_units": 32,
+      "total_area_ha": 18766.26,
+      "steps": [
+        -0.2,
+        -0.1,
+        0.1,
+        0.2
+      ],
+      "criteria": [
+        {
+          "criterion": "Flood Risk",
+          "base_weight": 0.2,
+          "max_area_changed_pct": 2.2,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.16,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.984,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": -0.1,
+              "weight": 0.18,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.993,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.22,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.994,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.24,
+              "units_changed": 1,
+              "area_changed_ha": 404.39,
+              "area_changed_pct": 2.2,
+              "spearman": 0.986,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Buenavista"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Slope Suitability",
+          "base_weight": 0.15,
+          "max_area_changed_pct": 2.2,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.12,
+              "units_changed": 1,
+              "area_changed_ha": 404.39,
+              "area_changed_pct": 2.2,
+              "spearman": 0.996,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Buenavista"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.135,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.996,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.165,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.997,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.18,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.992,
+              "top5_overlap": 5,
+              "changed_units": []
+            }
+          ]
+        },
+        {
+          "criterion": "Liquefaction Risk",
+          "base_weight": 0.05,
+          "max_area_changed_pct": 0,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.04,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.995,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": -0.1,
+              "weight": 0.045,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.998,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.055,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.996,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.06,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.991,
+              "top5_overlap": 5,
+              "changed_units": []
+            }
+          ]
+        },
+        {
+          "criterion": "Soil Suitability",
+          "base_weight": 0.45,
+          "max_area_changed_pct": 9.2,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.36,
+              "units_changed": 3,
+              "area_changed_ha": 512.12,
+              "area_changed_pct": 2.7,
+              "spearman": 0.945,
+              "top5_overlap": 4,
+              "changed_units": [
+                "San Francisco",
+                "Buenavista",
+                "Mabunao"
+              ]
+            },
+            {
+              "step": -0.1,
+              "weight": 0.405,
+              "units_changed": 1,
+              "area_changed_ha": 404.39,
+              "area_changed_pct": 2.2,
+              "spearman": 0.971,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Buenavista"
+              ]
+            },
+            {
+              "step": 0.1,
+              "weight": 0.495,
+              "units_changed": 1,
+              "area_changed_ha": 319.65,
+              "area_changed_pct": 1.7,
+              "spearman": 0.984,
+              "top5_overlap": 5,
+              "changed_units": [
+                "New Malaga"
+              ]
+            },
+            {
+              "step": 0.2,
+              "weight": 0.54,
+              "units_changed": 4,
+              "area_changed_ha": 1724.3,
+              "area_changed_pct": 9.2,
+              "spearman": 0.949,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Kauswagan",
+                "Waterfall",
+                "Consolacion",
+                "New Malaga"
+              ]
+            }
+          ]
+        },
+        {
+          "criterion": "Zoning Compliance",
+          "base_weight": 0.15,
+          "max_area_changed_pct": 2.2,
+          "results": [
+            {
+              "step": -0.2,
+              "weight": 0.12,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": -0.1,
+              "weight": 0.135,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.1,
+              "weight": 0.165,
+              "units_changed": 0,
+              "area_changed_ha": 0,
+              "area_changed_pct": 0,
+              "spearman": 0.999,
+              "top5_overlap": 5,
+              "changed_units": []
+            },
+            {
+              "step": 0.2,
+              "weight": 0.18,
+              "units_changed": 1,
+              "area_changed_ha": 404.39,
+              "area_changed_pct": 2.2,
+              "spearman": 0.998,
+              "top5_overlap": 5,
+              "changed_units": [
+                "Buenavista"
+              ]
+            }
+          ]
+        }
+      ],
+      "max_area_changed_pct": 9.2,
+      "max_area_changed_pct_at_10": 2.2,
+      "rank_comparable": true,
+      "min_spearman": 0.945,
+      "most_sensitive": "Soil Suitability",
+      "robust": false,
+      "robust_at_10": true
+    },
+    "study_area": null
+  }
+}
